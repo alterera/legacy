@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import LogoSlider from "@/ui/LogoWall";
-import ShinyText from "@/ui/ShinyText";
+// import ShinyText from "@/ui/ShinyText";
 
 const logoImgs = [
   {
