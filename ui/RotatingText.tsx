@@ -8,39 +8,71 @@ import {
   useMemo,
   useState,
 } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, TargetAndTransition } from "framer-motion";
 
 
 
-function cn(...classes) {
+function cn(...classes: (string | undefined | null | false)[]): string {
   return classes.filter(Boolean).join(" ");
 }
 
-const RotatingText = forwardRef((props, ref) => {
-  const {
-    texts = [],
-    transition = { type: "spring", damping: 25, stiffness: 300 },
-    initial = { y: "100%", opacity: 0 },
-    animate = { y: 0, opacity: 1 },
-    exit = { y: "-120%", opacity: 0 },
-    animatePresenceMode = "wait",
-    animatePresenceInitial = false,
-    rotationInterval = 2000,
-    staggerDuration = 0,
-    staggerFrom = "first",
-    loop = true,
-    auto = true,
-    splitBy = "characters",
-    onNext,
-    mainClassName,
-    splitLevelClassName,
-    elementLevelClassName,
-    ...rest
-  } = props;
+interface RotatingTextProps {
+  texts: string[];
+  transition?: object;
+  initial?: TargetAndTransition;
+  animate?: TargetAndTransition;
+  exit?: TargetAndTransition;
+  animatePresenceMode?: "wait" | "popLayout" | "sync";
+  animatePresenceInitial?: boolean;
+  rotationInterval?: number;
+  staggerDuration?: number;
+  staggerFrom?: "first" | "last" | "center" | "random" | number;
+  loop?: boolean;
+  auto?: boolean;
+  splitBy?: "characters" | "words" | "lines" | string;
+  onNext?: (index: number) => void;
+  mainClassName?: string;
+  splitLevelClassName?: string;
+  elementLevelClassName?: string;
+}
+
+const RotatingText = forwardRef<HTMLSpanElement, RotatingTextProps>(
+  (
+    {
+      texts = [],
+      transition = { type: "spring", damping: 25, stiffness: 300 },
+      initial = { y: "100%", opacity: 0 },
+      animate = { y: 0, opacity: 1 },
+      exit = { y: "-120%", opacity: 0 },
+      animatePresenceMode = "wait",
+      animatePresenceInitial = false,
+      rotationInterval = 2000,
+      staggerDuration = 0,
+      staggerFrom = "first",
+      loop = true,
+      auto = true,
+      splitBy = "characters",
+      onNext,
+      mainClassName,
+      splitLevelClassName,
+      elementLevelClassName,
+      ...rest
+    },
+    ref
+  ) => {
+    // const [currentTextIndex, setCurrentTextIndex] = useState(0);
 
   const [currentTextIndex, setCurrentTextIndex] = useState(0);
 
-  const splitIntoCharacters = (text) => {
+  useEffect(() => {
+    if (!auto) return;
+    const intervalId = setInterval(() => {
+      setCurrentTextIndex((prev) => (prev + 1) % texts.length);
+    }, rotationInterval);
+    return () => clearInterval(intervalId);
+  }, [texts.length, rotationInterval, auto]);
+
+  const splitIntoCharacters = (text: string): string[] => {
     if (typeof Intl !== "undefined" && Intl.Segmenter) {
       const segmenter = new Intl.Segmenter("en", { granularity: "grapheme" });
       return Array.from(segmenter.segment(text), (segment) => segment.segment);
@@ -77,7 +109,7 @@ const RotatingText = forwardRef((props, ref) => {
   }, [texts, currentTextIndex, splitBy]);
 
   const getStaggerDelay = useCallback(
-    (index, totalChars) => {
+    (index: number, totalChars: number): number => {
       const total = totalChars;
       if (staggerFrom === "first") return index * staggerDuration;
       if (staggerFrom === "last") return (total - 1 - index) * staggerDuration;
@@ -95,7 +127,7 @@ const RotatingText = forwardRef((props, ref) => {
   );
 
   const handleIndexChange = useCallback(
-    (newIndex) => {
+    (newIndex: number) => {
       setCurrentTextIndex(newIndex);
       if (onNext) onNext(newIndex);
     },
@@ -127,7 +159,7 @@ const RotatingText = forwardRef((props, ref) => {
   }, [currentTextIndex, texts.length, loop, handleIndexChange]);
 
   const jumpTo = useCallback(
-    (index) => {
+    (index: number) => {
       const validIndex = Math.max(0, Math.min(index, texts.length - 1));
       if (validIndex !== currentTextIndex) {
         handleIndexChange(validIndex);
@@ -142,16 +174,16 @@ const RotatingText = forwardRef((props, ref) => {
     }
   }, [currentTextIndex, handleIndexChange]);
 
-  useImperativeHandle(
-    ref,
-    () => ({
-      next,
-      previous,
-      jumpTo,
-      reset,
-    }),
-    [next, previous, jumpTo, reset]
-  );
+  // useImperativeHandle(
+  //   ref,
+  //   () => ({
+  //     next,
+  //     previous,
+  //     jumpTo,
+  //     reset,
+  //   }),
+  //   [next, previous, jumpTo, reset]
+  // );
 
   useEffect(() => {
     if (!auto) return;
@@ -161,27 +193,14 @@ const RotatingText = forwardRef((props, ref) => {
 
   return (
     <motion.span
-      className={cn(
-        "flex flex-wrap whitespace-pre-wrap relative",
-        mainClassName
-      )}
-      {...rest}
-      layout
-      transition={transition}
-    >
+      className={`relative ${mainClassName}`} {...rest} layout transition={transition}>
       {/* Screen-reader only text */}
       <span className="sr-only">{texts[currentTextIndex]}</span>
       <AnimatePresence mode={animatePresenceMode} initial={animatePresenceInitial}>
         <motion.div
           key={currentTextIndex}
-          className={cn(
-            splitBy === "lines"
-              ? "flex flex-col w-full"
-              : "flex flex-wrap whitespace-pre-wrap relative"
-          )}
-          layout
-          aria-hidden="true"
-        >
+          className="inline-block" layout
+          aria-hidden="true">
           {elements.map((wordObj, wordIndex, array) => {
             const previousCharsCount = array
               .slice(0, wordIndex)

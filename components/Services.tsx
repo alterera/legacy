@@ -51,8 +51,8 @@ const sections = [
 const Services = () => {
   const [activeSection, setActiveSection] = useState(sections[0].id);
   const [currentImage, setCurrentImage] = useState(sections[0].image);
-  const sectionRefs = useRef([]);
-  const menuRef = useRef(null);
+  const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -92,7 +92,7 @@ const Services = () => {
     }
   }, [activeSection]);
 
-  const scrollToSection = (id) => {
+  const scrollToSection = (id: string) => {
     document
       .getElementById(id)
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -167,7 +167,9 @@ const Services = () => {
           {sections.map((section, index) => (
             <div
               key={section.id}
-              ref={(el) => (sectionRefs.current[index] = el)}
+              ref={(el) => {
+                sectionRefs.current[index] = el;
+              }}
               id={section.id}
               className="min-h-[80vh] flex flex-col justify-center items-center md:items-start"
             >

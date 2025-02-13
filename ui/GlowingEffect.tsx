@@ -171,7 +171,7 @@ const GlowingEffect = memo(
             )}
           />
         </div>
-        {console.log("GlowingEffect is active:", !disabled)}
+        {/* {console.log("GlowingEffect is active:", !disabled)} */}
         
       </>
     )
