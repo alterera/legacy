@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 const sections = [
   {
@@ -97,14 +98,14 @@ const Services = () => {
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const scrollMenu = (scrollOffset) => {
-    if (menuRef.current) {
-      menuRef.current.scrollBy({
-        left: scrollOffset,
-        behavior: "smooth",
-      });
-    }
-  };
+  // const scrollMenu = (scrollOffset) => {
+  //   if (menuRef.current) {
+  //     menuRef.current.scrollBy({
+  //       left: scrollOffset,
+  //       behavior: "smooth",
+  //     });
+  //   }
+  // };
 
   return (
     <section className="relative mx-auto max-w-6xl px-4 pb-12">
@@ -176,10 +177,12 @@ const Services = () => {
               </h2>
               {/* Image for Mobile */}
               <div className="md:hidden w-full max-w-md mb-4">
-                <img
+                <Image
                   src={section.image}
                   alt="Section Image"
                   className="w-full h-auto object-contain"
+                  width={100}
+                  height={50}
                 />
               </div>
               {/* Title for Desktop */}

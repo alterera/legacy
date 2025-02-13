@@ -1,3 +1,4 @@
+import Image from "next/image";
 import React from "react";
 import { FaFacebook, FaTwitter, FaLinkedin, FaInstagram } from "react-icons/fa";
 
@@ -39,7 +40,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Column 1 - Logo & Contact */}
           <div>
-            <img src={footerData.company.logo} alt="Company Logo" height={100} width={200} className="mb-4" />
+            <Image src={footerData.company.logo} alt="Company Logo" height={100} width={200} className="mb-4" />
             <p className="text-gray-400">{footerData.company.address}</p>
             <p className="text-gray-400 mt-1">Email: {footerData.company.email}</p>
             <p className="text-gray-400 mt-1">Phone: {footerData.company.phone}</p>
