@@ -158,7 +158,7 @@ const Stacks = () => {
       </div>
 
       {/* Logo Carousel */}
-      <div style={{ height: "auto", width: "100%", position: "relative", marginTop: "3rem" }}>
+      <div style={{ height: "max-content", width: "100%", position: "relative", marginTop: "3rem" }}>
         <LogoSlider
           items={filteredLogos}
           direction="horizontal"

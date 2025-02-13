@@ -18,7 +18,7 @@ type NavItem = {
 const navItems: NavItem[] = [
   {
     label: "Home",
-    link: "home",
+    link: "/",
   },
   {
     label: "Services",

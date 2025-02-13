@@ -6,9 +6,9 @@ import { FaFacebook, FaTwitter, FaLinkedin, FaInstagram } from "react-icons/fa";
 const footerData = {
   company: {
     logo: "/next-light.svg",
-    address: "123 Street Name, City, Country",
-    email: "contact@company.com",
-    phone: "+123 456 7890",
+    address: "2nd Floor, Orion Towers, GS Rd Guwahati, Assam - 781003",
+    email: "hello@alterera.net",
+    phone: "+91 990 651 4212",
     socialLinks: [
       { icon: FaFacebook, url: "https://facebook.com" },
       { icon: FaTwitter, url: "https://twitter.com" },

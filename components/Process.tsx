@@ -5,14 +5,18 @@ import { GlowingEffect } from "@/ui/GlowingEffect";
 
 export default function Process() {
   return (
-    <div className=" px-5 md:px-36">
-      <div className="bg-white bg-opacity-95 pt-5 pb-8">
+    <div className="px-5 md:px-36">
+      <div className="mx-auto bg-white bg-opacity-95 pt-5 pb-8 flex flex-col gap-5">
         <h1 className="text-3xl md:text-4xl text-center">
           Our{" "}
           <span className="bg-[#163435] px-2 font-bold text-white">
             Process
           </span>
         </h1>
+
+        <p className="text-center md:text-xl">
+            The process we follow to turn ideas into code.
+          </p>
       </div>
 
       {/* <div className="px-6"> */}
@@ -20,8 +24,8 @@ export default function Process() {
           <GridItem
             area="md:[grid-area:1/1/2/7] xl:[grid-area:1/1/2/5]"
             icon={<Box className="h-4 w-4 text-black " />}
-            title="Do things the right way"
-            description="Running out of copy so I'll write anything."
+            title="Deep Research"
+            description="A depth market study is our heart of production. We focus on the solution to people's problems."
           />
 
           <GridItem
@@ -29,15 +33,15 @@ export default function Process() {
             icon={
               <Settings className="h-4 w-4 text-black " />
             }
-            title="The best AI code editor ever."
-            description="Yes, it's true. I'm not even kidding. Ask my mom if you don't believe me."
+            title="Tech Stack"
+            description="Most advanced technologies are used in our products and has always been updated with the latest trends."
           />
 
           <GridItem
             area="md:[grid-area:2/1/3/7] xl:[grid-area:1/5/3/8]"
             icon={<Lock className="h-4 w-4 text-black " />}
-            title="You should buy Aceternity UI Pro"
-            description="It's the best money you'll ever spend"
+            title="Development"
+            description="Start developing the product from idea to reality with our expert team using the latest tech stack."
           />
 
           <GridItem
@@ -45,8 +49,8 @@ export default function Process() {
             icon={
               <Sparkles className="h-4 w-4 text-black " />
             }
-            title="This card is also built by Cursor"
-            description="I'm not even kidding. Ask my mom if you don't believe me."
+            title="Testing"
+            description="Every release of our products is adequately examined with multiple levels concerning bugs and user experience."
           />
 
           <GridItem
@@ -54,8 +58,8 @@ export default function Process() {
             icon={
               <Search className="h-4 w-4 text-black " />
             }
-            title="Coming soon on Aceternity UI"
-            description="I'm writing the code as I record this, no shit."
+            title="Customer Support"
+            description="Customers can ask us questions anytime, and we are committed to answering them on time."
           />
         </ul>
       </div>

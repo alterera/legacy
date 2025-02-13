@@ -42,7 +42,7 @@ const sections = [
     content:
       "Harness the power of Artificial Intelligence to automate processes, gain insights, and improve efficiency. Our AI solutions help businesses stay ahead of the curve.",
     image: "/assets/services/s-2.avif",
-    button1: "Explore Migital Marketing",
+    button1: "Explore More",
     button2: "Request Demo",
   },
   // Add more sections as needed
@@ -53,6 +53,8 @@ const Services = () => {
   const [currentImage, setCurrentImage] = useState(sections[0].image);
   const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
   const menuRef = useRef<HTMLDivElement>(null);
+  const [isTitleSticky, setIsTitleSticky] = useState(true);
+  const firstSectionRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -67,7 +69,7 @@ const Services = () => {
           }
         });
       },
-      { threshold: 0.6 } // Adjust threshold for better detection
+      { threshold: 0.6 }
     );
 
     Object.values(sectionRefs.current).forEach((section) => {
@@ -78,6 +80,7 @@ const Services = () => {
   }, []);
 
   useEffect(() => {
+    if (typeof window !== "undefined" && window.scrollY === 0) return;
     if (menuRef.current) {
       const activeButton = menuRef.current.querySelector(
         `button[data-id="${activeSection}"]`
@@ -107,25 +110,40 @@ const Services = () => {
   //   }
   // };
 
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!firstSectionRef.current) return;
+      const rect = firstSectionRef.current.getBoundingClientRect();
+
+      // If the first section has reached the top of the viewport, remove sticky h1
+      setIsTitleSticky(rect.top > 0);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <section className="relative mx-auto max-w-6xl px-4 pb-12">
       {/* Sticky Header */}
       <div className="sticky top-16 md:top-20 bg-white bg-opacity-95 z-40 pt-4">
-        <h1 className="text-3xl md:text-5xl text-center">
-          The{" "}
-          <span className="bg-[#163435] px-2 font-bold text-white">
-            services
-          </span>{" "}
-          we <span className="font-bold">offer</span>
-        </h1>
+        <div className={`${isTitleSticky ? "block" : "hidden"}`} >
+          <h1 className="text-3xl md:text-5xl text-center pb-5">
+            The{" "}
+            <span className="bg-[#163435] px-2 font-bold text-white">
+              services
+            </span>{" "}
+            we <span className="font-bold">offer</span>
+          </h1>
+        </div>
 
         {/* Carousel Menu */}
-        <div className=" py-4 md:flex justify-center">
+        <div className="md:flex justify-center">
           <div className="relative">
             {/* Carousel Container */}
             <div
               ref={menuRef}
-              className="flex overflow-x-auto scroll-smooth snap-x snap-mandatory gap-4 px-4"
+              className="flex overflow-x-auto scroll-smooth snap-x snap-mandatory gap-4 px-4 py-2"
               style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
             >
               {sections.map((section) => (
@@ -163,7 +181,7 @@ const Services = () => {
         </div>
 
         {/* Scrollable Content */}
-        <div className="md:w-2/3 w-full flex flex-col gap-12">
+        <div className="md:w-2/3 w-full flex flex-col gap-12" ref={firstSectionRef}>
           {sections.map((section, index) => (
             <div
               key={section.id}
@@ -174,7 +192,7 @@ const Services = () => {
               className="min-h-[80vh] flex flex-col justify-center items-center md:items-start"
             >
               {/* Title for Mobile */}
-              <h2 className="text-3xl text-center font-bold md:hidden mb-4">
+              <h2 className="text-3xl text-center font-bold md:hidden mb-4 pt-10">
                 {section.title}
               </h2>
               {/* Image for Mobile */}
@@ -195,7 +213,7 @@ const Services = () => {
                 {section.content}
               </p>
               <div className="mt-4 flex gap-4 justify-center md:justify-start">
-                <button className="px-4 py-2 bg-blue-600 text-white rounded-lg">
+                <button className="px-4 py-2 bg-black text-white rounded-lg">
                   {section.button1}
                 </button>
                 <button className="px-4 py-2 bg-gray-300 text-black rounded-lg">

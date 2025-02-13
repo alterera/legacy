@@ -16,7 +16,7 @@ const logoImgs: LogoItem[] = [
 
 const Brands = () => {
   return (
-    <div style={{ height: "auto", width: "100%", position: "relative" }}>
+    <div style={{ height: "max-content", width: "100%", position: "relative" }}>
       <LogoSlider
         items={logoImgs} // ✅ Type now correctly recognized
         direction="horizontal"

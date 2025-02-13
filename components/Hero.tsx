@@ -7,14 +7,14 @@ import Brands from "./Brands";
 const Hero = () => {
   return (
     <>
-      <section className="mx-auto flex max-w-6xl gap-2 flex-col px-4 pb-12 md:gap-20 md:h-screen">
+      <section className="mx-auto flex max-w-6xl gap-2 flex-col px-4 pb-12 md:gap-20">
         <div className="flex flex-col pt-12 md:items-center gap-8 md:gap-16 md:pt-36 md:text-center">
-          <h1 className="inline text-6xl md:w-[80%] leading-[4.2rem] md:leading-[5rem]">
+          <h1 className="text-6xl leading-[4rem]">
             Grow Your{" "}
             <span className="bg-[#163435] px-2 font-bold text-white">
-              Business
+              Business <br/>
             </span>
-            <span className="font-bold"> Digitally & Increase </span>
+            <span className="font-bold">Digitally </span>& Increase
             {/* Fixed-width container for rotating text */}
             <span className="inline-block w-[4ch] text-center">
               <RotatingText

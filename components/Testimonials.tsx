@@ -6,16 +6,20 @@ import { InfiniteMovingCards } from "@/ui/MovingCards";
 const Testimonials = () => {
   return (
     <>
-      <div className="bg-white bg-opacity-95 pt-20">
+      <div className="mx-auto bg-white bg-opacity-95 pt-20 md:pt-36 flex flex-col gap-5">
         <h1 className="text-3xl md:text-4xl text-center">
           Our{" "}
           <span className="bg-[#163435] px-2 font-bold text-white">
-            reviews
+            testimonials
           </span>
         </h1>
+
+        <p className="text-center md:text-xl">
+            Some of the reviews we received from our clients.
+          </p>
       </div>
 
-      <div className="pt-8 mx-5 md:mx-36 rounded-md flex flex-col antialiased  items-center justify-center relative overflow-hidden">
+      <div className="mx-5 md:mx-36 rounded-md flex flex-col antialiased py-5 items-center justify-center relative overflow-hidden">
         <InfiniteMovingCards
           items={testimonials}
           direction="left"
