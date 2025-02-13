@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google"; // Import the Outfit font
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/react"
 
 // Load the Outfit font
 const outfit = Outfit({
@@ -23,6 +24,7 @@ export default function RootLayout({
     <html lang="en" className={outfit.className}>
       <body>
         {children}
+        <Analytics />
       </body>
     </html>
   );

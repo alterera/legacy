@@ -2,6 +2,8 @@
 
 import { cn } from "@/lib/utils";
 import React, { useEffect, useState } from "react";
+import { Star } from "lucide-react";
+import Image from "next/image";
 
 export const InfiniteMovingCards = ({
   items,
@@ -14,6 +16,7 @@ export const InfiniteMovingCards = ({
     quote: string;
     name: string;
     title: string;
+    star: number;
   }[];
   direction?: "left" | "right";
   speed?: "fast" | "normal" | "slow";
@@ -90,18 +93,38 @@ export const InfiniteMovingCards = ({
             className="w-[350px] max-w-full relative rounded-2xl border flex-shrink-0 px-6 py-4 md:w-[450px]"
             key={item.name}
           >
-            <blockquote>
-              <div
+            <blockquote className="flex flex-col justify-between h-full">
+              {/* <div
                 aria-hidden="true"
                 className="user-select-none -z-1 pointer-events-none absolute -left-0.5 -top-0.5 h-[calc(100%)] w-[calc(100%_+_4px)]"
-              ></div>
-              <span className="relative z-20 text-sm leading-[1.6] font-normal">
+              ></div> */}
+              <span className="relative z-20 text-lg leading-[1.6] font-normal">
                 {item.quote}
               </span>
               <div className="relative z-20 mt-6 flex flex-row items-center">
-                <span className="flex flex-col gap-1">
-                  <span className=" text-sm leading-[1.6] ">{item.name}</span>
-                  <span className=" text-sm leading-[1.6] ">{item.title}</span>
+                <span className="flex flex-col w-full gap-1 ">
+                  {/* <div className="flex justify-between w-full "> */}
+                  {/* <span className=" text-sm leading-[1.6] ">
+                      {item.title}
+                    </span> */}
+                  <span className="flex">
+                    {Array.from({ length: item.star }, (_, i) => (
+                      <Star key={i} color="black" size={18} />
+                    ))}
+                  </span>
+                  {/* </div> */}
+                  <div className="flex items-baseline justify-between w-full ">
+                    <span className="flex items-center gap-2 text-sm leading-[1.6] ">
+                      Posted on{" "}
+                      <Image
+                        src="/assets/logo/google.png"
+                        alt="google"
+                        height={33}
+                        width={75}
+                      />
+                    </span>
+                    <span className="font-medium text-base">- {item.name}</span>
+                  </div>
                 </span>
               </div>
             </blockquote>
