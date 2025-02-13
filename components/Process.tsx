@@ -5,7 +5,7 @@ import { GlowingEffect } from "@/ui/GlowingEffect";
 
 export default function Process() {
   return (
-    <div className="md:h-screen">
+    <div className=" px-5 md:px-36">
       <div className="bg-white bg-opacity-95 pt-5 pb-8">
         <h1 className="text-3xl md:text-4xl text-center">
           Our{" "}
@@ -15,11 +15,11 @@ export default function Process() {
         </h1>
       </div>
 
-      <div className="px-6">
+      {/* <div className="px-6"> */}
         <ul className="grid grid-cols-1 grid-rows-none gap-4 md:grid-cols-12 md:grid-rows-3 lg:gap-4 xl:max-h-[34rem] xl:grid-rows-2">
           <GridItem
             area="md:[grid-area:1/1/2/7] xl:[grid-area:1/1/2/5]"
-            icon={<Box className="h-4 w-4 text-black dark:text-neutral-400" />}
+            icon={<Box className="h-4 w-4 text-black " />}
             title="Do things the right way"
             description="Running out of copy so I'll write anything."
           />
@@ -27,7 +27,7 @@ export default function Process() {
           <GridItem
             area="md:[grid-area:1/7/2/13] xl:[grid-area:2/1/3/5]"
             icon={
-              <Settings className="h-4 w-4 text-black dark:text-neutral-400" />
+              <Settings className="h-4 w-4 text-black " />
             }
             title="The best AI code editor ever."
             description="Yes, it's true. I'm not even kidding. Ask my mom if you don't believe me."
@@ -35,7 +35,7 @@ export default function Process() {
 
           <GridItem
             area="md:[grid-area:2/1/3/7] xl:[grid-area:1/5/3/8]"
-            icon={<Lock className="h-4 w-4 text-black dark:text-neutral-400" />}
+            icon={<Lock className="h-4 w-4 text-black " />}
             title="You should buy Aceternity UI Pro"
             description="It's the best money you'll ever spend"
           />
@@ -43,7 +43,7 @@ export default function Process() {
           <GridItem
             area="md:[grid-area:2/7/3/13] xl:[grid-area:1/8/2/13]"
             icon={
-              <Sparkles className="h-4 w-4 text-black dark:text-neutral-400" />
+              <Sparkles className="h-4 w-4 text-black " />
             }
             title="This card is also built by Cursor"
             description="I'm not even kidding. Ask my mom if you don't believe me."
@@ -52,14 +52,14 @@ export default function Process() {
           <GridItem
             area="md:[grid-area:3/1/4/13] xl:[grid-area:2/8/3/13]"
             icon={
-              <Search className="h-4 w-4 text-black dark:text-neutral-400" />
+              <Search className="h-4 w-4 text-black " />
             }
             title="Coming soon on Aceternity UI"
             description="I'm writing the code as I record this, no shit."
           />
         </ul>
       </div>
-    </div>
+    // </div>
   );
 }
 
@@ -92,7 +92,7 @@ const GridItem = ({ area, icon, title, description }: GridItemProps) => {
               </h3>
               <h2
                 className="[&_b]:md:font-semibold [&_strong]:md:font-semibold text-sm/[1.125rem] 
-              md:text-base/[1.375rem]  text-black dark:text-neutral-400"
+              md:text-base/[1.375rem]  text-black "
               >
                 {description}
               </h2>

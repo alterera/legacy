@@ -15,7 +15,7 @@ const Testimonials = () => {
         </h1>
       </div>
 
-      <div className="pt-8 mx-6 rounded-md flex flex-col antialiased  items-center justify-center relative overflow-hidden">
+      <div className="pt-8 mx-5 md:mx-36 rounded-md flex flex-col antialiased  items-center justify-center relative overflow-hidden">
         <InfiniteMovingCards
           items={testimonials}
           direction="left"

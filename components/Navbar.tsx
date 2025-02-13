@@ -131,7 +131,7 @@ const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   return (
     <>
-      <nav className="sticky top-0 bg-white z-50 shadow-sm flex mx-auto w-full max-w-7xl justify-between px-6 py-5 text-sm">
+      <nav className="sticky top-0 bg-white z-50 shadow-sm flex min-w-full justify-between px-4 md:px-36 py-5 text-sm">
         {/* left side */}
         <section className="flex items-center gap-[10vw]">
           <Image src="/next.svg" alt="logo" width={150} height={75} priority />
