@@ -9,9 +9,7 @@ const Us = () => {
           <span className="bg-[#163435] px-2 font-bold text-white">us</span>
         </h1>
         <p className="text-2xl font-light pt-8">
-          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Hic laborum
-          velit inventore laboriosam iste id veritatis perspiciatis tenetur
-          itaque, natus quo tempore earum ad ut?
+        At Alterera, we take out most care to deliver high quality services, ranging multiple domains. with outmost professionalism & care.
         </p>
       </div>
     </>

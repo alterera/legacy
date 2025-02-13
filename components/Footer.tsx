@@ -5,7 +5,7 @@ import { FaFacebook, FaTwitter, FaLinkedin, FaInstagram } from "react-icons/fa";
 
 const footerData = {
   company: {
-    logo: "/next-light.svg",
+    logo: "/assets/logo/logo-w.svg",
     address: "2nd Floor, Orion Towers, GS Rd Guwahati, Assam - 781003",
     email: "hello@alterera.net",
     phone: "+91 990 651 4212",

@@ -134,7 +134,7 @@ const Navbar = () => {
       <nav className="sticky top-0 bg-white z-50 shadow-sm flex min-w-full justify-between px-4 md:px-36 py-5 text-sm">
         {/* left side */}
         <section className="flex items-center gap-[10vw]">
-          <Image src="/next.svg" alt="logo" width={150} height={75} priority />
+          <Image src="/assets/logo/logo-b.svg" alt="logo" width={150} height={75} priority />
 
           {/* <MobileNav /> */}
           <div className="hidden md:flex items-center gap-4 transition-all">
