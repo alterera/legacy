@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Outfit } from "next/font/google"; // Import the Outfit font
 import "./globals.css";
-import SplashCursor from '@/ui/SplashCursor';
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+// Load the Outfit font
+const outfit = Outfit({
+  subsets: ["latin"], // Specify the subsets you need
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"], // Specify the weights you need
+  variable: "--font-outfit", // Define a CSS variable for the font
 });
 
 export const metadata: Metadata = {
@@ -24,11 +20,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <SplashCursor />
+    <html lang="en" className={outfit.className}>
+      <body>
         {children}
       </body>
     </html>

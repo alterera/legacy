@@ -1,0 +1,208 @@
+"use client";
+
+import React, { useState, useEffect, useRef } from "react";
+import { motion } from "framer-motion";
+
+const sections = [
+  {
+    id: "app-development",
+    label: "App Development",
+    title: "App Development",
+    content:
+      "With expertise in both iOS and Android platforms, we specialize in creating innovative and intuitive mobile applications. Our App development services empower businesses to engage their customers and drive growth in the ever-evolving mobile landscape.",
+    image: "/assets/services/s-1.avif",
+    button1: "Learn More",
+    button2: "Get Started",
+  },
+  {
+    id: "web-development",
+    label: "Web Development",
+    title: "Web Development",
+    content:
+      "We build robust, scalable, and high-performance web applications tailored to your business needs. Our solutions ensure seamless user experience and modern UI/UX design.",
+    image: "/assets/services/s-2.avif",
+    button1: "See Projects",
+    button2: "Contact Us",
+  },
+  {
+    id: "ai-services",
+    label: "AI Services",
+    title: "AI Services",
+    content:
+      "Harness the power of Artificial Intelligence to automate processes, gain insights, and improve efficiency. Our AI solutions help businesses stay ahead of the curve.",
+    image: "/assets/services/s-1.avif",
+    button1: "Explore AI",
+    button2: "Request Demo",
+  },
+  {
+    id: "digital-marketing",
+    label: "Digital Marketing",
+    title: "Digital-Darketing",
+    content:
+      "Harness the power of Artificial Intelligence to automate processes, gain insights, and improve efficiency. Our AI solutions help businesses stay ahead of the curve.",
+    image: "/assets/services/s-2.avif",
+    button1: "Explore Migital Marketing",
+    button2: "Request Demo",
+  },
+  // Add more sections as needed
+];
+
+const Services = () => {
+  const [activeSection, setActiveSection] = useState(sections[0].id);
+  const [currentImage, setCurrentImage] = useState(sections[0].image);
+  const sectionRefs = useRef([]);
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+            const sectionIndex = sections.findIndex(
+              (section) => section.id === entry.target.id
+            );
+            setCurrentImage(sections[sectionIndex].image);
+          }
+        });
+      },
+      { threshold: 0.6 } // Adjust threshold for better detection
+    );
+
+    Object.values(sectionRefs.current).forEach((section) => {
+      if (section) observer.observe(section);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (menuRef.current) {
+      const activeButton = menuRef.current.querySelector(
+        `button[data-id="${activeSection}"]`
+      );
+      if (activeButton) {
+        activeButton.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+          inline: "center",
+        });
+      }
+    }
+  }, [activeSection]);
+
+  const scrollToSection = (id) => {
+    document
+      .getElementById(id)
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const scrollMenu = (scrollOffset) => {
+    if (menuRef.current) {
+      menuRef.current.scrollBy({
+        left: scrollOffset,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  return (
+    <section className="relative mx-auto max-w-6xl px-4 pb-12">
+      {/* Sticky Header */}
+      <div className="sticky top-16 md:top-20 bg-white bg-opacity-95 z-40 pt-4">
+        <h1 className="text-3xl md:text-5xl text-center">
+          The{" "}
+          <span className="bg-[#163435] px-2 font-bold text-white">
+            services
+          </span>{" "}
+          we <span className="font-bold">offer</span>
+        </h1>
+
+        {/* Carousel Menu */}
+        <div className=" py-4 md:flex justify-center">
+          <div className="relative">
+            {/* Carousel Container */}
+            <div
+              ref={menuRef}
+              className="flex overflow-x-auto scroll-smooth snap-x snap-mandatory gap-4 px-4"
+              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+            >
+              {sections.map((section) => (
+                <button
+                  key={section.id}
+                  data-id={section.id}
+                  onClick={() => scrollToSection(section.id)}
+                  className={`flex-shrink-0 px-4 py-2 rounded-lg text-sm transition-colors duration-300 ${
+                    activeSection === section.id
+                      ? "bg-black text-white"
+                      : "bg-gray-200 text-black"
+                  }`}
+                >
+                  {section.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Content Section */}
+      <div className="flex flex-col md:flex-row">
+        {/* Sticky Image for Desktop */}
+        <div className="hidden md:flex md:sticky top-32 h-[80vh] w-full max-w-xl justify-center items-center">
+          <motion.img
+            key={currentImage}
+            src={currentImage}
+            alt="Section Image"
+            className="max-w-full h-full object-contain"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
+          />
+        </div>
+
+        {/* Scrollable Content */}
+        <div className="md:w-2/3 w-full flex flex-col gap-12">
+          {sections.map((section, index) => (
+            <div
+              key={section.id}
+              ref={(el) => (sectionRefs.current[index] = el)}
+              id={section.id}
+              className="min-h-[80vh] flex flex-col justify-center items-center md:items-start"
+            >
+              {/* Title for Mobile */}
+              <h2 className="text-3xl text-center font-bold md:hidden mb-4">
+                {section.title}
+              </h2>
+              {/* Image for Mobile */}
+              <div className="md:hidden w-full max-w-md mb-4">
+                <img
+                  src={section.image}
+                  alt="Section Image"
+                  className="w-full h-auto object-contain"
+                />
+              </div>
+              {/* Title for Desktop */}
+              <h2 className="text-3xl font-bold hidden md:block">
+                {section.title}
+              </h2>
+              <p className="text-xl mt-4 text-center md:text-left">
+                {section.content}
+              </p>
+              <div className="mt-4 flex gap-4 justify-center md:justify-start">
+                <button className="px-4 py-2 bg-blue-600 text-white rounded-lg">
+                  {section.button1}
+                </button>
+                <button className="px-4 py-2 bg-gray-300 text-black rounded-lg">
+                  {section.button2}
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Services;
