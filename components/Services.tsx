@@ -7,6 +7,16 @@ import Image from "next/image";
 
 const sections = [
   {
+    id: "ai-services",
+    label: "AI Services",
+    title: "AI Services",
+    content:
+      "Harness the power of Artificial Intelligence to automate processes, gain insights, and improve efficiency. Our AI solutions help businesses stay ahead of the curve.",
+    image: "/assets/services/s-1.avif",
+    button1: "Explore AI",
+    button2: "Request Demo",
+  },
+  {
     id: "saas-development",
     label: "SaaS Development",
     title: "SaaS Development",
@@ -27,19 +37,19 @@ const sections = [
     button2: "Contact Us",
   },
   {
-    id: "ai-services",
-    label: "AI Services",
-    title: "AI Services",
-    content:
-      "Harness the power of Artificial Intelligence to automate processes, gain insights, and improve efficiency. Our AI solutions help businesses stay ahead of the curve.",
-    image: "/assets/services/s-1.avif",
-    button1: "Explore AI",
-    button2: "Request Demo",
-  },
-  {
     id: "app-development",
     label: "App Development",
     title: "App Development",
+    content:
+      "Explore our latest projects showcasing web development, mobile applications, and data visualization solutions.",
+    image: "/assets/services/s-2.avif",
+    button1: "Explore More",
+    button2: "Request Demo",
+  },
+  {
+    id: "digital-marketing",
+    label: "Digital Marketing",
+    title: "Digital Marketing",
     content:
       "Explore our latest projects showcasing web development, mobile applications, and data visualization solutions.",
     image: "/assets/services/s-2.avif",
@@ -124,9 +134,9 @@ const Services = () => {
   }, []);
 
   return (
-    <section className="relative mx-auto max-w-6xl px-4 pb-12">
+    <section className="relative mx-auto max-w-6xl px-4 pb-12 pt-10">
       {/* Sticky Header */}
-      <div className="sticky top-16 md:top-20 bg-white bg-opacity-95 z-40 pt-4">
+      <div className="sticky top-14 md:top-20 bg-white bg-opacity-95 z-40 pt-2">
         <div className={`${isTitleSticky ? "block" : "hidden"}`} >
           <h1 className="text-3xl md:text-5xl text-center pb-5">
             The{" "}
@@ -139,7 +149,7 @@ const Services = () => {
 
         {/* Carousel Menu */}
         <div className="md:flex justify-center">
-          <div className="relative">
+          {/* <div className="relative"> */}
             {/* Carousel Container */}
             <div
               ref={menuRef}
@@ -161,7 +171,7 @@ const Services = () => {
                 </button>
               ))}
             </div>
-          </div>
+          {/* </div> */}
         </div>
       </div>
 

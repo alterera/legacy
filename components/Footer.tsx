@@ -6,7 +6,7 @@ import { FaFacebook, FaTwitter, FaLinkedin, FaInstagram } from "react-icons/fa";
 const footerData = {
   company: {
     logo: "/assets/logo/logo-w.svg",
-    address: "2nd Floor, Orion Towers, GS Rd Guwahati, Assam - 781003",
+    address: "2nd Floor, Orion Towers, GS Road Guwahati, Assam - 781003 IN",
     email: "hello@alterera.net",
     phone: "+91 990 651 4212",
     socialLinks: [
@@ -19,7 +19,12 @@ const footerData = {
   links: [
     {
       title: "Services",
-      items: ["AI Services", "Software Development", "Cloud Solutions", "Cybersecurity"],
+      items: [
+        "AI Services",
+        "Software Development",
+        "Cloud Solutions",
+        "Cybersecurity",
+      ],
     },
     {
       title: "Company",
@@ -35,20 +40,40 @@ const footerData = {
 
 const Footer = () => {
   return (
-    <footer className="bg-gray-900 text-white pt-16 pb-6 px-5 md:px-36">
-      <div className="container">
+    <footer className="container min-w-full bg-gray-900 text-white px-6 md:px-12 pt-16 pb-6">
+      <div className="max-w-7xl mx-auto">
         {/* Grid Layout for Desktop, Stack for Mobile */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Column 1 - Logo & Contact */}
-          <div>
-            <Image src={footerData.company.logo} alt="Company Logo" height={100} width={200} className="mb-4" />
-            <p className="text-gray-400">{footerData.company.address}</p>
-            <p className="text-gray-400 mt-1">Email: {footerData.company.email}</p>
-            <Link href={`tel:${footerData.company.phone}`} className="text-gray-400 mt-1">Phone: {footerData.company.phone}</Link>
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
+          {/* Column 1 - Logo & Contact (Takes 2 columns width) */}
+          <div className="md:col-span-2">
+            <Image
+              src={footerData.company.logo}
+              alt="Company Logo"
+              height={100}
+              width={200}
+              className="mb-4"
+            />
+            <p className="text-gray-400 max-w-[70%]">
+              {footerData.company.address}
+            </p>
+            <br />
+            <p className="text-gray-400 mt-1">
+              Email: {footerData.company.email}
+            </p>
+            <Link
+              href={`tel:${footerData.company.phone}`}
+              className="text-gray-400 mt-1"
+            >
+              Phone: {footerData.company.phone}
+            </Link>
             {/* Social Icons */}
             <div className="flex space-x-4 mt-4">
               {footerData.company.socialLinks.map((social, index) => (
-                <Link key={index} href={social.url} className="text-gray-400 hover:text-white">
+                <Link
+                  key={index}
+                  href={social.url}
+                  className="text-gray-400 hover:text-white"
+                >
                   <social.icon size={20} />
                 </Link>
               ))}
@@ -57,12 +82,17 @@ const Footer = () => {
 
           {/* Dynamic Columns for Links */}
           {footerData.links.map((section, index) => (
-            <div key={index}>
+            <div key={index} className="md:col-span-1">
               <h3 className="text-lg font-semibold mb-3">{section.title}</h3>
               <ul className="text-gray-400 space-y-2">
                 {section.items.map((item, i) => (
-                  <li key={i} className="hover:text-white cursor-pointer">
-                    {item}
+                  <li key={i} className="w-auto">
+                    <Link
+                      href="#"
+                      className="hover:text-white cursor-pointer inline-block w-auto"
+                    >
+                      {item}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -71,7 +101,7 @@ const Footer = () => {
         </div>
 
         {/* Copyright Section */}
-        <div className=" text-gray-400 text-sm mt-8 pt-4">
+        <div className="text-gray-400 text-sm mt-8 pt-2">
           {footerData.copyright}
         </div>
       </div>

@@ -64,18 +64,18 @@ const navItems: NavItem[] = [
   },
 ];
 
-const MobileNav = ({
-  isOpen
-}: {
-  isOpen: boolean;
-}) => {
+const MobileNav = ({ isOpen }: { isOpen: boolean }) => {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
   const toggleDropdown = (label: string) => {
     setOpenDropdown(openDropdown === label ? null : label);
   };
   return (
-    <div className={`fixed right-0 top-14 h-full w-full bg-white z-10 transition-transform duration-700 ${isOpen ? "translate-x-0" : "translate-x-full"}`}>
+    <div
+      className={`fixed right-0 top-14 h-full w-full bg-white z-10 transition-transform duration-700 ${
+        isOpen ? "translate-x-0" : "translate-x-full"
+      }`}
+    >
       <div className="h-full min-w-max bg-white px-3 py-4">
         <section className="flex flex-col gap-5 p-3 justify-start">
           <button className="h-fit bg-black px-4 py-2 rounded-md transition duration-700 hover:shadow-xl hover:scale-110">
@@ -131,76 +131,85 @@ const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   return (
     <>
-      <nav className="sticky top-0 bg-white z-50 shadow-sm flex min-w-full justify-between px-4 md:px-36 py-5 text-sm">
+      <nav className="sticky top-0 z-50 bg-white shadow-sm">
         {/* left side */}
-        <section className="flex items-center gap-[10vw]">
-          <Image src="/assets/logo/logo-b.svg" alt="logo" width={150} height={75} priority />
+        <div className="max-w-7xl mx-auto flex items-center justify-between px-4 py-4 md:px-0">
+          <section className="flex items-center gap-[10vw]">
+            <Image
+              src="/assets/logo/logo-b.svg"
+              alt="logo"
+              width={150}
+              height={75}
+              priority
+            />
 
-          {/* <MobileNav /> */}
-          <div className="hidden md:flex items-center gap-4 transition-all">
-            {navItems.map((d, i) => (
-              <div className="relative group px-2 py-3 transition-all" key={i}>
-                {/* ✅ Wrap Text in <Link> Instead of Wrapping <p> */}
-                <Link
-                  href={d.link ?? "#"}
-                  className="flex items-center gap-1 cursor-pointer font-bold"
+            {/* <MobileNav /> */}
+            <div className="hidden md:flex items-center gap-4 transition-all">
+              {navItems.map((d, i) => (
+                <div
+                  className="relative group px-4 py-3 transition-all"
+                  key={i}
                 >
-                  <span>{d.label}</span>
+                  {/* ✅ Wrap Text in <Link> Instead of Wrapping <p> */}
+                  <Link
+                    href={d.link ?? "#"}
+                    className="flex items-center gap-1 cursor-pointer font-medium"
+                  >
+                    <span>{d.label}</span>
+                    {d.children && (
+                      <IoIosArrowDown className="rotate-180 transition-all group-hover:rotate-0" />
+                    )}
+                  </Link>
+
+                  {/* ✅ Render Dropdown Only If Children Exist */}
                   {d.children && (
-                    <IoIosArrowDown className="rotate-180 transition-all group-hover:rotate-0" />
+                    <div className="absolute left-0 top-10 hidden min-w-max flex-col gap-1 rounded-lg bg-white py-3 shadow-md transition-all group-hover:flex">
+                      {d.children.map((cd, i) => (
+                        <Link
+                          href={cd.link ?? "#"}
+                          className="flex cursor-pointer items-center py-1 pl-6 pr-8 font-normal"
+                          key={i}
+                        >
+                          <span>{cd.label}</span>
+                        </Link>
+                      ))}
+                    </div>
                   )}
-                </Link>
+                </div>
+              ))}
+            </div>
+          </section>
 
-                {/* ✅ Render Dropdown Only If Children Exist */}
-                {d.children && (
-                  <div className="absolute left-0 top-10 hidden min-w-max flex-col gap-1 rounded-lg bg-white py-3 shadow-md transition-all group-hover:flex">
-                    {d.children.map((cd, i) => (
-                      <Link
-                        href={cd.link ?? "#"}
-                        className="flex cursor-pointer items-center py-1 pl-6 pr-8 font-bold"
-                        key={i}
-                      >
-                        <span>{cd.label}</span>
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
+          {/* right side */}
+          <section className="hidden md:flex items-center gap-8">
+            <button className="h-fit bg-black px-4 py-2 rounded-md transition duration-700 hover:shadow-xl hover:scale-110">
+              <GradientText
+                colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
+                animationSpeed={3}
+                showBorder={false}
+                className="font-bold"
+              >
+                GET STARTED
+              </GradientText>
+            </button>
+          </section>
 
-        {/* right side */}
-        <section className="hidden md:flex items-center gap-8">
-          <button className="h-fit bg-black px-4 py-2 rounded-md transition duration-700 hover:shadow-xl hover:scale-110">
-            <GradientText
-              colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
-              animationSpeed={3}
-              showBorder={false}
-              className="font-bold"
-            >
-              GET STARTED
-            </GradientText>
-          </button>
-        </section>
+          {/* Mobile Menu Toggle */}
+          {isMobileMenuOpen ? (
+            <IoMdClose
+              className="text-3xl md:hidden cursor-pointer"
+              onClick={() => setIsMobileMenuOpen(false)}
+            />
+          ) : (
+            <RiMenu3Line
+              className="text-3xl md:hidden cursor-pointer"
+              onClick={() => setIsMobileMenuOpen(true)}
+            />
+          )}
 
-        {/* Mobile Menu Toggle */}
-        {isMobileMenuOpen ? (
-          <IoMdClose
-            className="text-3xl md:hidden cursor-pointer"
-            onClick={() => setIsMobileMenuOpen(false)}
-          />
-        ) : (
-          <RiMenu3Line
-            className="text-3xl md:hidden cursor-pointer"
-            onClick={() => setIsMobileMenuOpen(true)}
-          />
-        )}
-
-        {/* Mobile Navigation */}
-        <MobileNav
-          isOpen={isMobileMenuOpen}
-        />
+          {/* Mobile Navigation */}
+          <MobileNav isOpen={isMobileMenuOpen} />
+        </div>
       </nav>
     </>
   );
