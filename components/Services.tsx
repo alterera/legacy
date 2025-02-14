@@ -128,7 +128,7 @@ const Services = () => {
       {/* Sticky Header */}
       <div className="sticky top-14 md:top-20 bg-white bg-opacity-95 z-40 pt-2">
         <div className={`${isTitleSticky ? "block" : "hidden"}`} >
-          <h1 className="text-3xl md:text-5xl text-center pb-5">
+          <h1 className="text-3xl md:text-5xl text-center py-2 md:pb-5">
             The{" "}
             <span className="bg-[#163435] px-2 font-bold text-white">
               services

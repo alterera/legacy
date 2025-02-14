@@ -5,7 +5,7 @@ import { GlowingEffect } from "@/ui/GlowingEffect";
 
 export default function Process() {
   return (
-    <div className="container mx-auto max-w-7xl px-4 md:px-0">
+    <div className="container mx-auto max-w-7xl px-4 ">
       <div className="py-5 flex flex-col gap-5">
         <h1 className="text-3xl md:text-4xl text-center">
           Our{" "}

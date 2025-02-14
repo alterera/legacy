@@ -38,7 +38,7 @@ const testimonials = [
 
 const Testimonials = () => {
   return (
-    <section className="max-w-7xl mx-auto  bg-white bg-opacity-95 pt-20 md:pt-36">
+    <section className="max-w-7xl mx-auto px-4 bg-white bg-opacity-95 pt-20 md:pt-36">
       {/* Heading Section */}
       <div className="flex flex-col gap-4 md:gap-8 text-center">
         <h1 className="text-3xl md:text-4xl font-bold">

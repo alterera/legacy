@@ -133,7 +133,7 @@ const Navbar = () => {
     <>
       <nav className="sticky top-0 z-50 bg-white shadow-sm">
         {/* left side */}
-        <div className="max-w-7xl mx-auto flex items-center justify-between px-4 py-4 md:px-0">
+        <div className="max-w-7xl mx-auto flex items-center justify-between px-4 py-4">
           <section className="flex items-center gap-[10vw]">
             <Image
               src="/assets/logo/logo-b.svg"

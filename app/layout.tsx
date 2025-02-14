@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import { Providers } from "./providers";
 
 const outfit = Outfit({
@@ -34,7 +36,9 @@ export default function RootLayout({
     <html lang="en" className={outfit.className}>
       <body>
         <Providers>
+          <Navbar />
           {children}
+          <Footer />
           <Analytics />
         </Providers>
       </body>

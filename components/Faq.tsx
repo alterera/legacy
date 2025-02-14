@@ -28,7 +28,7 @@ const Faq = () => {
 
   return (
     <>
-      <section className="container max-w-7xl mx-auto px-6 md:px-0 py-10">
+      <section className="container max-w-7xl mx-auto px-6 md:px-4 py-10">
         <div className="flex items-center flex-col w-full">
           <h1 className="inline px-2 text-3xl md:text-4xl bg-[#163435] font-bold text-white">
             FAQs

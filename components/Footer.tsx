@@ -40,7 +40,7 @@ const footerData = {
 
 const Footer = () => {
   return (
-    <footer className="container min-w-full bg-gray-900 text-white px-6 md:px-12 pt-16 pb-6">
+    <footer className="container min-w-full bg-gray-900 text-white px-4 md:px-12 pt-16 pb-6">
       <div className="max-w-7xl mx-auto">
         {/* Grid Layout for Desktop, Stack for Mobile */}
         <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
