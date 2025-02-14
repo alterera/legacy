@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import {heroui} from "@heroui/react";
 
 const {
   default: flattenColorPalette,
@@ -10,7 +11,8 @@ export default {
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./ui/**.{js,ts,jsx,tsx}",
-    "./lib/**.{js,ts,tsx,jsx}"
+    "./lib/**.{js,ts,tsx,jsx}",
+    "./node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
@@ -42,14 +44,14 @@ export default {
         gradient: "gradient 8s linear infinite",
         scrollX: "scrollX var(--duration) linear infinite",
         scrollY: "scrollY var(--duration) linear infinite",
-        shine: 'shine 5s linear infinite',
-        scroll: "scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite",
+        shine: "shine 5s linear infinite",
+        scroll:
+          "scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite",
       },
     },
   },
-  plugins: [
-    addVariablesForColors,
-  ],
+  darkMode: "class",
+  plugins: [addVariablesForColors, heroui()],
 } satisfies Config;
 
 function addVariablesForColors({ addBase, theme }: any) {
@@ -57,7 +59,7 @@ function addVariablesForColors({ addBase, theme }: any) {
   let newVars = Object.fromEntries(
     Object.entries(allColors).map(([key, val]) => [`--${key}`, val])
   );
- 
+
   addBase({
     ":root": newVars,
   });

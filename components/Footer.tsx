@@ -6,7 +6,7 @@ import { FaFacebook, FaTwitter, FaLinkedin, FaInstagram } from "react-icons/fa";
 const footerData = {
   company: {
     logo: "/assets/logo/logo-w.svg",
-    address: "2nd Floor, Orion Towers, GS Road Guwahati, Assam - 781003 IN",
+    address: "2nd Floor, Orion Towers, GS Road, Guwahati, Assam - 781003 IN",
     email: "hello@alterera.net",
     phone: "+91 990 651 4212",
     socialLinks: [
@@ -53,7 +53,7 @@ const Footer = () => {
               width={200}
               className="mb-4"
             />
-            <p className="text-gray-400 max-w-[70%]">
+            <p className="text-gray-400 max-w-[60%]">
               {footerData.company.address}
             </p>
             <br />

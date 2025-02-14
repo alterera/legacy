@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
+import { Providers } from "./providers";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -15,22 +16,27 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        rel: "icon", type: "image/svg", sizes: "16x16", url: "/assets/logo/ic-16.svg"
-      }
+        rel: "icon",
+        type: "image/svg",
+        sizes: "16x16",
+        url: "/assets/logo/ic-16.svg",
+      },
     ],
   },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="en" className={outfit.className}>
       <body>
-        {children}
-        <Analytics />
+        <Providers>
+          {children}
+          <Analytics />
+        </Providers>
       </body>
     </html>
   );

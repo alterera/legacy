@@ -13,8 +13,8 @@ const sections = [
     content:
       "Harness the power of Artificial Intelligence to automate processes, gain insights, and improve efficiency. Our AI solutions help businesses stay ahead of the curve.",
     image: "/assets/services/s-1.avif",
-    button1: "Explore AI",
-    button2: "Request Demo",
+    button1: "Explore More",
+    button2: "Our Portfolio",
   },
   {
     id: "saas-development",
@@ -23,8 +23,8 @@ const sections = [
     content:
       "Our SaaS projects, featuring scalable web applications, intuitive mobile solutions, and data-driven platforms. Each project is designed for performance, reliability, and seamless user experience, helping businesses grow and innovate.",
     image: "/assets/services/s-2.avif",
-    button1: "Learn More",
-    button2: "Get Started",
+    button1: "Explore More",
+    button2: "Our Portfolio",
   },
   {
     id: "web-development",
@@ -33,8 +33,8 @@ const sections = [
     content:
       "Explore our latest projects showcasing web development, mobile applications, and data visualization solutions.",
     image: "/assets/services/s-1.avif",
-    button1: "See Projects",
-    button2: "Contact Us",
+    button1: "Explore More",
+    button2: "Our Portfolio",
   },
   {
     id: "app-development",
@@ -44,7 +44,7 @@ const sections = [
       "Explore our latest projects showcasing web development, mobile applications, and data visualization solutions.",
     image: "/assets/services/s-2.avif",
     button1: "Explore More",
-    button2: "Request Demo",
+    button2: "Our Portfolio",
   },
   {
     id: "digital-marketing",
@@ -54,7 +54,7 @@ const sections = [
       "Explore our latest projects showcasing web development, mobile applications, and data visualization solutions.",
     image: "/assets/services/s-1.avif",
     button1: "Explore More",
-    button2: "Request Demo",
+    button2: "Our Portfolio",
   },
 ];
 
