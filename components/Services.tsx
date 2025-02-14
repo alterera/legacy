@@ -22,7 +22,7 @@ const sections = [
     title: "SaaS Development",
     content:
       "Our SaaS projects, featuring scalable web applications, intuitive mobile solutions, and data-driven platforms. Each project is designed for performance, reliability, and seamless user experience, helping businesses grow and innovate.",
-    image: "/assets/services/s-1.avif",
+    image: "/assets/services/s-2.avif",
     button1: "Learn More",
     button2: "Get Started",
   },
@@ -32,7 +32,7 @@ const sections = [
     title: "Web Development",
     content:
       "Explore our latest projects showcasing web development, mobile applications, and data visualization solutions.",
-    image: "/assets/services/s-2.avif",
+    image: "/assets/services/s-1.avif",
     button1: "See Projects",
     button2: "Contact Us",
   },
@@ -52,7 +52,7 @@ const sections = [
     title: "Digital Marketing",
     content:
       "Explore our latest projects showcasing web development, mobile applications, and data visualization solutions.",
-    image: "/assets/services/s-2.avif",
+    image: "/assets/services/s-1.avif",
     button1: "Explore More",
     button2: "Request Demo",
   },
@@ -111,21 +111,11 @@ const Services = () => {
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  // const scrollMenu = (scrollOffset) => {
-  //   if (menuRef.current) {
-  //     menuRef.current.scrollBy({
-  //       left: scrollOffset,
-  //       behavior: "smooth",
-  //     });
-  //   }
-  // };
-
   useEffect(() => {
     const handleScroll = () => {
       if (!firstSectionRef.current) return;
       const rect = firstSectionRef.current.getBoundingClientRect();
 
-      // If the first section has reached the top of the viewport, remove sticky h1
       setIsTitleSticky(rect.top > 0);
     };
 
@@ -171,7 +161,6 @@ const Services = () => {
                 </button>
               ))}
             </div>
-          {/* </div> */}
         </div>
       </div>
 

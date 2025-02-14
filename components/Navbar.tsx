@@ -170,7 +170,7 @@ const Navbar = () => {
                           className="flex cursor-pointer items-center py-1 pl-6 pr-8 font-normal"
                           key={i}
                         >
-                          <span>{cd.label}</span>
+                          <span className="text-sm">{cd.label}</span>
                         </Link>
                       ))}
                     </div>
