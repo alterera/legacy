@@ -135,13 +135,15 @@ const Navbar = () => {
         {/* left side */}
         <div className="max-w-7xl mx-auto flex items-center justify-between px-4 py-4">
           <section className="flex items-center gap-[10vw]">
-            <Image
-              src="/assets/logo/logo-b.svg"
-              alt="logo"
-              width={150}
-              height={75}
-              priority
-            />
+            <Link href="/">
+              <Image
+                src="/assets/logo/logo-b.svg"
+                alt="logo"
+                width={155}
+                height={85}
+                priority
+              />
+            </Link>
 
             {/* <MobileNav /> */}
             <div className="hidden md:flex items-center gap-4 transition-all">
