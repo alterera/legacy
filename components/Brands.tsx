@@ -23,8 +23,8 @@ const Brands = () => {
         pauseOnHover={true}
         size="clamp(8rem, 1rem + 20vmin, 25rem)"
         duration="30s"
-        bgColor="#FFFFFF"
-        bgAccentColor="#FFFFFF"
+        bgColor="#FFFFFF00"
+        bgAccentColor="#FFFFFF00"
       />
     </div>
   );

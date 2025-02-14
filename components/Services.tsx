@@ -4,13 +4,14 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 
+
 const sections = [
   {
-    id: "app-development",
-    label: "App Development",
-    title: "App Development",
+    id: "saas-development",
+    label: "SaaS Development",
+    title: "SaaS Development",
     content:
-      "With expertise in both iOS and Android platforms, we specialize in creating innovative and intuitive mobile applications. Our App development services empower businesses to engage their customers and drive growth in the ever-evolving mobile landscape.",
+      "Our SaaS projects, featuring scalable web applications, intuitive mobile solutions, and data-driven platforms. Each project is designed for performance, reliability, and seamless user experience, helping businesses grow and innovate.",
     image: "/assets/services/s-1.avif",
     button1: "Learn More",
     button2: "Get Started",
@@ -20,7 +21,7 @@ const sections = [
     label: "Web Development",
     title: "Web Development",
     content:
-      "We build robust, scalable, and high-performance web applications tailored to your business needs. Our solutions ensure seamless user experience and modern UI/UX design.",
+      "Explore our latest projects showcasing web development, mobile applications, and data visualization solutions.",
     image: "/assets/services/s-2.avif",
     button1: "See Projects",
     button2: "Contact Us",
@@ -36,16 +37,15 @@ const sections = [
     button2: "Request Demo",
   },
   {
-    id: "digital-marketing",
-    label: "Digital Marketing",
-    title: "Digital-Darketing",
+    id: "app-development",
+    label: "App Development",
+    title: "App Development",
     content:
-      "Harness the power of Artificial Intelligence to automate processes, gain insights, and improve efficiency. Our AI solutions help businesses stay ahead of the curve.",
+      "Explore our latest projects showcasing web development, mobile applications, and data visualization solutions.",
     image: "/assets/services/s-2.avif",
     button1: "Explore More",
     button2: "Request Demo",
   },
-  // Add more sections as needed
 ];
 
 const Services = () => {
