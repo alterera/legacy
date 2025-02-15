@@ -1,44 +1,50 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import CountUp from "@/ui/CountUp";
 
 const projects = [
   {
     id: 1,
-    title: "E-Commerce Website",
+    title: "Al Haq Education",
     image: "/assets/services/s-1.avif",
-    category: "Web",
-    tags: ["React", "Tailwind", "Next.js"],
+    category: "App",
+    tags: ["Flutter", "Laravel", "Tailwind"],
   },
   {
     id: 2,
-    title: "Food Delivery App",
+    title: "Mukaria Mart LLP",
     image: "/assets/services/s-2.avif",
-    category: "App",
-    tags: ["Flutter", "Firebase", "Node.js"],
+    category: "Web",
+    tags: ["Wordpress", "Meta", "WhatsApp API"],
   },
   {
     id: 3,
-    title: "Brand Identity Design",
+    title: "RentnGo Travels India Pvt. Ltd.",
     image: "/assets/services/s-1.avif",
-    category: "Branding",
+    category: "Web",
     tags: ["Photoshop", "Illustrator", "Canva"],
   },
   {
     id: 4,
-    title: "Portfolio Website",
+    title: "Density Electrohub Pvt. Ltd.",
     image: "/assets/services/s-2.avif",
     category: "Web",
-    tags: ["HTML", "CSS", "JavaScript"],
+    tags: ["Wordpress", "Cloudinary", "SEO"],
   },
   {
     id: 5,
-    title: "Mobile Banking App",
+    title: "St. Mary's School",
     image: "/assets/services/s-1.avif",
-    category: "App",
-    tags: ["Kotlin", "Swift", "GraphQL"],
+    category: "Web",
+    tags: ["Wordpress", "SEO"],
   },
+];
+
+const stats = [
+  { title: "SaaS Platform", count: 3, label: "Active" },
+  { title: "Web Apps", count: 5, label: "Deployed" },
+  { title: "Mobile Apps", count: 4, label: "Live" },
 ];
 
 const categories = ["All", "Web", "App", "Branding"];
@@ -67,7 +73,11 @@ const Portfolio = () => {
           <button
             key={index}
             className={`px-4 py-2 rounded-md transition-all duration-300 text-sm md:text-base 
-              ${selectedCategory === category ? "bg-black text-white" : "bg-gray-200 text-black"}`}
+              ${
+                selectedCategory === category
+                  ? "bg-black text-white"
+                  : "bg-gray-200 text-black"
+              }`}
             onClick={() => setSelectedCategory(category)}
           >
             {category}
@@ -87,7 +97,7 @@ const Portfolio = () => {
               className="w-full h-64 bg-cover bg-center transition-transform duration-300 group-hover:scale-110"
               style={{ backgroundImage: `url(${project.image})` }}
             ></div>
-            
+
             {/* Overlay */}
             <div className="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end items-start p-8">
               <h3 className="text-lg font-bold text-white">{project.title}</h3>
@@ -102,6 +112,28 @@ const Portfolio = () => {
                 ))}
               </div>
             </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex flex-col gap-10 md:flex-row md:justify-between py-10 mt-10">
+        {stats.map((stat, index) => (
+          <div key={index} className="relative flex flex-col mx-auto md:items-start px-6">
+            <p>{stat.title}</p>
+            <p className="flex items-baseline gap-2">
+              <CountUp
+                from={0}
+                to={stat.count}
+                separator=","
+                duration={1}
+                className="count-up-text text-6xl md:text-8xl font-bold"
+              />
+              <span>{stat.label}</span>
+            </p>
+            {/* Vertical line for desktop view except last item */}
+            {index < stats.length - 1 && (
+              <div className="hidden md:block absolute top-0 -right-16 h-full w-px bg-gray-300"></div>
+            )}
           </div>
         ))}
       </div>

@@ -13,7 +13,7 @@ const Quote = () => {
         <div className="relative  flex flex-col items-center justify-center px-4 py-10">
           <div className="max-w-7xl text-center">
             <h1 className="mb-8 text-4xl font-bold tracking-tight sm:text-6xl lg:text-6xl text-slate-900">
-            <span className="text-sky-900">"Technology</span> is best when it brings people together.”
+            <span className="text-sky-900">&ldquo; Technology</span> is best when it brings people together.&rdquo;
             </h1>
             <p className="flex flex-wrap justify-center gap-4 font-normal text-2xl">
             -Matt Mullenweg 
