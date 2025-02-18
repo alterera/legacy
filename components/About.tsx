@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import React from "react";
 import GradientText from "./ui/gradient-text";
@@ -13,11 +13,11 @@ import { Ripple } from "@/components/magicui/ripple";
 const About = () => {
   const plugin = React.useRef(
     Autoplay({ delay: 2000, stopOnInteraction: true })
-  )
+  );
   return (
     <>
-      <section className="flex flex-col gap-5 md:flex-row px-6 md:px-16 pt-10 bg-white pb-16 rounded-t-3xl">
-        <div className="flex flex-col gap-5 ">
+      <section className="flex flex-col gap-5 md:flex-row px-6 md:px-16 pt-10 bg-[#F4FAFF] pb-16 rounded-t-3xl">
+        <div className="flex flex-col justify-between">
           <div className="flex flex-col items-start">
             <h1>
               <GradientText
@@ -41,11 +41,15 @@ const About = () => {
               Click Here
             </button>
           </div>
-          <div className="relative flex h-[500px] w-full overflow-hidden rounded-lg border bg-background flex-col items-center justify-center">
+          <div className="relative flex h-[400px] w-full overflow-hidden rounded-lg bg-[#F4FAFF] border flex-col items-center justify-center">
             {/* Code */}
-            <p className="z-10 whitespace-pre-wrap text-center text-5xl font-medium tracking-tighter text-black">
-        Tech
-      </p>
+            <h1 className="z-10 whitespace-pre-wrap text-center text-5xl font-medium tracking-tighter">
+            <GradientText
+                colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
+              >
+                Tech
+              </GradientText>
+            </h1>
             <Ripple />
           </div>
         </div>
@@ -60,9 +64,7 @@ const About = () => {
           </div>
 
           <div>
-            <Carousel
-              plugins={[plugin.current]}
-            >
+            <Carousel plugins={[plugin.current]}>
               <CarouselContent>
                 <CarouselItem>
                   <video
@@ -72,7 +74,6 @@ const About = () => {
                     className="rounded-2xl"
                   ></video>
                 </CarouselItem>
-                
               </CarouselContent>
             </Carousel>
           </div>

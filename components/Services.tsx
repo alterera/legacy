@@ -36,10 +36,10 @@ const Services = ({ className }: { className?: string }) => {
   const div7Ref = useRef<HTMLDivElement>(null);
   return (
     <>
-      <section className="flex flex-col justify-between md:flex-row gap-5 px-6 md:px-16 py-10 bg-white">
+      <section className="flex flex-col justify-between md:flex-row gap-5 px-6 md:px-16 py-10 bg-[#F4FAFF]">
         {/* <div className="flex flex-col md:flex-row max-w-6xl mx-auto gap-6"> */}
         {/* First Div - 50% width in desktop */}
-        <div className="md:w-1/2 bg-black flex items-center flex-col justify-center rounded-2xl h-full">
+        <div className="md:w-1/2 bg-[#08090A] flex items-center flex-col justify-center rounded-2xl h-full">
           <div
             className={cn(
               "relative flex w-full items-center justify-center overflow-hidden p-10",
@@ -116,7 +116,7 @@ const Services = ({ className }: { className?: string }) => {
             />
           </div>
 
-          <div className="bg-white w-[95%] p-5 mb-5 rounded-2xl">
+          <div className="bg-[#F4FAFF] w-[95%] p-5 mb-5 rounded-2xl">
             <h1 className="text-black text-4xl font-bold pb-5">SaaS Experts</h1>
             <p className="pb-5">
               We provide scalable, reliable, and user-focused SaaS solutions

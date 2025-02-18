@@ -33,7 +33,7 @@ export const Ripple = React.memo(function Ripple({
         return (
           <div
             key={i}
-            className={`[--i: absolute animate-ripple rounded-full border bg-red-50 shadow-xl${i}]`}
+            className={`[--i: absolute animate-ripple rounded-full bg-red-50 shadow-xl${i}]`}
             style={
               {
                 width: `${size}px`,

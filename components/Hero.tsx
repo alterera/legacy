@@ -5,9 +5,10 @@ import { FiCheck } from "react-icons/fi";
 import { HeroData } from "@/data/HeroData";
 
 interface CardProps {
-    title: string;
-    description: string;
-    variant?: "light" | "dark"; // Optional with two possible values
+  title: string;
+  description: string;
+  variant?: "light" | "dark";
+  className?: string;
 }
 
 const Hero = () => {
@@ -28,11 +29,21 @@ const Hero = () => {
           <div className="flex flex-col justify-around h-full md:max-w-lg gap-5">
             <div className="flex flex-col gap-5 items-start">
               <p className="text-white">{HeroData.description}</p>
-              <Link href="/get-started" aria-label="Get Started" className="bg-red-400">
+              <Link
+                href="/get-started"
+                aria-label="Get Started with our services"
+                className="bg-red-400"
+              >
                 <GradientText
                   showBorder={true}
                   className="px-3 py-1"
-                  colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
+                  colors={[
+                    "#40ffaa",
+                    "#4079ff",
+                    "#40ffaa",
+                    "#4079ff",
+                    "#40ffaa",
+                  ]}
                 >
                   Get Started
                 </GradientText>
@@ -55,31 +66,31 @@ const Hero = () => {
 
           {/* Right Section - Cards */}
           <div className="grid grid-cols-2 gap-4 w-full md:max-w-md">
-          {HeroData.stats.map((stat, index) => (
-              <Card key={index} title={stat.title} description={stat.description} variant={index % 2 === 0 ? "light" : "dark"} />
+            {HeroData.stats.map((stat, index) => (
+              <Card
+                key={index}
+                title={stat.title}
+                description={stat.description}
+                variant={index % 2 === 0 ? "light" : "dark"}
+              />
             ))}
           </div>
         </div>
-      </div>
-
-      {/* Spline Background */}
-      <div className="absolute inset-0">
-        {/* <Spline scene="https://prod.spline.design/hLHK6CcbZ6doFHBt/scene.splinecode" /> */}
       </div>
     </section>
   );
 };
 
 // Primary Card (White Background)
-const Card: React.FC<CardProps> = ({ title, description, variant = "light" }) => {
-    return (
-      <div className={`p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full
-        ${variant === "light" ? "bg-white/10 text-white" : "bg-gray-900 text-white"}
-      `}>
-        <h2 className="text-3xl font-bold">{title}</h2>
-        <p className="text-xl">{description}</p>
-      </div>
-    );
-  };
+const Card: React.FC<CardProps> = ({ title, description, variant = "light", className = "" }) => {
+  return (
+    <div className={`p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full
+      ${variant === "light" ? "bg-white/10 text-white" : "bg-gray-900 text-white"} ${className}
+    `}>
+      <h2 className="text-3xl font-bold">{title}</h2>
+      <p className="text-xl">{description}</p>
+    </div>
+  );
+};
 
 export default Hero;
