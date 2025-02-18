@@ -1,220 +1,217 @@
 "use client";
 
-import Link from "next/link";
 import React, { useState } from "react";
+import { cn } from "@/lib/utils";
+import Link from "next/link";
+import GradientText from "./ui/gradient-text";
+import { IoMenu, IoClose } from "react-icons/io5"; // Import menu icons
 import Image from "next/image";
-import GradientText from "@/ui/GradientText";
-import { IoIosArrowDown } from "react-icons/io";
-import { RiMenu3Line } from "react-icons/ri";
-import { IoMdClose } from "react-icons/io";
 
-type NavItem = {
-  label: string;
-  link?: string;
-  children?: NavItem[];
-  iconImage?: string;
-};
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu";
 
-const navItems: NavItem[] = [
+const components: { title: string; href: string; description: string }[] = [
   {
-    label: "Home",
-    link: "/",
+    title: "Alert Dialog",
+    href: "/docs/primitives/alert-dialog",
+    description:
+      "A modal dialog that interrupts the user with important content and expects a response.",
   },
   {
-    label: "Services",
-    link: "services",
-    children: [
-      {
-        label: "AI Services",
-        link: "ai-services",
-      },
-      {
-        label: "App Development",
-        link: "app-development",
-      },
-      {
-        label: "Software Development",
-        link: "software-development",
-      },
-      {
-        label: "Web Development",
-        link: "web-development",
-      },
-      {
-        label: "Digital Marketing",
-        link: "digital-marketing",
-      },
-      {
-        label: "Creative Content Services",
-        link: "creative-services",
-      },
-    ],
+    title: "Hover Card",
+    href: "/docs/primitives/hover-card",
+    description:
+      "For sighted users to preview content available behind a link.",
   },
   {
-    label: "Portfolio",
-    link: "portfolio",
+    title: "Progress",
+    href: "/docs/primitives/progress",
+    description:
+      "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
   },
   {
-    label: "About Us",
-    link: "about-us",
+    title: "Scroll-area",
+    href: "/docs/primitives/scroll-area",
+    description: "Visually or semantically separates content.",
   },
   {
-    label: "Contact Us",
-    link: "contact-us",
+    title: "Tabs",
+    href: "/docs/primitives/tabs",
+    description:
+      "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
+  },
+  {
+    title: "Tooltip",
+    href: "/docs/primitives/tooltip",
+    description:
+      "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
   },
 ];
 
-const MobileNav = ({ isOpen }: { isOpen: boolean }) => {
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-
-  const toggleDropdown = (label: string) => {
-    setOpenDropdown(openDropdown === label ? null : label);
-  };
-  return (
-    <div
-      className={`fixed right-0 top-14 h-full w-full bg-white z-10 transition-transform duration-700 ${
-        isOpen ? "translate-x-0" : "translate-x-full"
-      }`}
-    >
-      <div className="h-full min-w-max bg-white px-3 py-4">
-        <section className="flex flex-col gap-5 p-3 justify-start">
-          <button className="h-fit bg-black px-4 py-2 rounded-md transition duration-700 hover:shadow-xl hover:scale-110">
-            <GradientText
-              colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
-              animationSpeed={3}
-              showBorder={false}
-              className="font-bold"
-            >
-              GET STARTED
-            </GradientText>
-          </button>
-          {navItems.map((d, i) => (
-            <div key={i} className="flex flex-col">
-              {/* Parent Menu */}
-              <div
-                className="flex items-center justify-between cursor-pointer font-bold text-base rounded-md shadow-[inset_0px_-1px_0px_0px_#e2e8f0] pb-1 pl-2"
-                onClick={() => d.children && toggleDropdown(d.label)}
-              >
-                <Link href={d.link ?? "#"}>{d.label}</Link>
-                {d.children && (
-                  <IoIosArrowDown
-                    className={`transition-all ${
-                      openDropdown === d.label ? "rotate-180" : ""
-                    }`}
-                  />
-                )}
-              </div>
-
-              {/* Dropdown Submenu */}
-              {d.children && openDropdown === d.label && (
-                <div className="flex flex-col min-w-max pt-1">
-                  {d.children.map((cd, i) => (
-                    <Link
-                      key={i}
-                      href={cd.link ?? "#"}
-                      className="py-2 px-3 text-sm text-gray-700"
-                    >
-                      {cd.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
-        </section>
-      </div>
-    </div>
-  );
-};
-
-const Navbar = () => {
+export function Nav() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+  };
+
   return (
-    <>
-      <nav className="sticky top-0 z-50 bg-white shadow-sm">
-        {/* left side */}
-        <div className="max-w-7xl mx-auto flex items-center justify-between px-4 py-4">
-          <section className="flex items-center gap-[10vw]">
-            <Link href="/">
-              <Image
-                src="/assets/logo/logo-b.svg"
-                alt="logo"
-                width={155}
-                height={85}
-                priority
-              />
+    <nav className="sticky bg-black top-0 flex px-6 md:px-16 py-5 justify-between items-center z-30">
+      <Image
+        src={"/assets/logo/logo-w.svg"}
+        height={300}
+        width={150}
+        alt="logo"
+      />
+      
+      {/* Desktop Navigation Menu */}
+      <NavigationMenu className="hidden md:flex">
+        <NavigationMenuList>
+          <NavigationMenuItem>
+            <Link href="/" legacyBehavior passHref>
+              <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                Home
+              </NavigationMenuLink>
             </Link>
-
-            {/* <MobileNav /> */}
-            <div className="hidden md:flex items-center gap-4 transition-all">
-              {navItems.map((d, i) => (
-                <div
-                  className="relative group px-4 py-3 transition-all"
-                  key={i}
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>Services</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <ul className="grid gap-3 p-4 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
+                <li className="row-span-3">
+                  <NavigationMenuLink asChild>
+                    <Link
+                      className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
+                      href="/services/saas-development"
+                    >
+                      SaaS Development
+                      <p className="text-sm leading-tight text-muted-foreground">
+                      We provide scalable, reliable, and user focused SaaS solutions.
+                      </p>
+                    </Link>
+                  </NavigationMenuLink>
+                </li>
+                <ListItem
+                  href="/services/web-development"
+                  title="Web Development"
                 >
-                  {/* ✅ Wrap Text in <Link> Instead of Wrapping <p> */}
-                  <Link
-                    href={d.link ?? "#"}
-                    className="flex items-center gap-1 cursor-pointer font-medium"
+                  Re-usable components built using Radix UI and Tailwind CSS.
+                </ListItem>
+                <ListItem
+                  href="/services/app-development"
+                  title="App Development"
+                >
+                  How to install dependencies and structure your app.
+                </ListItem>
+                <ListItem
+                  href="/services/devops-services"
+                  title="DevOps Services"
+                >
+                  Styles for headings, paragraphs, lists...etc
+                </ListItem>
+              </ul>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>Products</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+                {components.map((component) => (
+                  <ListItem
+                    key={component.title}
+                    title={component.title}
+                    href={component.href}
                   >
-                    <span>{d.label}</span>
-                    {d.children && (
-                      <IoIosArrowDown className="rotate-180 transition-all group-hover:rotate-0" />
-                    )}
-                  </Link>
-
-                  {/* ✅ Render Dropdown Only If Children Exist */}
-                  {d.children && (
-                    <div className="absolute left-0 top-10 hidden min-w-max flex-col gap-1 rounded-lg bg-white py-3 shadow-md transition-all group-hover:flex">
-                      {d.children.map((cd, i) => (
-                        <Link
-                          href={cd.link ?? "#"}
-                          className="flex cursor-pointer items-center py-1 pl-6 pr-8 font-normal"
-                          key={i}
-                        >
-                          <span className="text-sm">{cd.label}</span>
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* right side */}
-          <section className="hidden md:flex items-center gap-8">
-            <button className="h-fit bg-black px-4 py-2 rounded-md transition duration-700 hover:shadow-xl hover:scale-110">
-              <GradientText
-                colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
-                animationSpeed={3}
-                showBorder={false}
-                className="font-bold"
-              >
-                GET STARTED
-              </GradientText>
-            </button>
-          </section>
-
-          {/* Mobile Menu Toggle */}
-          {isMobileMenuOpen ? (
-            <IoMdClose
-              className="text-3xl md:hidden cursor-pointer"
-              onClick={() => setIsMobileMenuOpen(false)}
-            />
-          ) : (
-            <RiMenu3Line
-              className="text-3xl md:hidden cursor-pointer"
-              onClick={() => setIsMobileMenuOpen(true)}
-            />
-          )}
-
-          {/* Mobile Navigation */}
-          <MobileNav isOpen={isMobileMenuOpen} />
+                    {component.description}
+                  </ListItem>
+                ))}
+              </ul>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <Link href="/portfolio" legacyBehavior passHref>
+              <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                Portfolio
+              </NavigationMenuLink>
+            </Link>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <Link href="/contact" legacyBehavior passHref>
+              <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                Contact Us
+              </NavigationMenuLink>
+            </Link>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
+      
+      <div className="flex items-center gap-4">
+        <Link href="/get-started" aria-label="Get Started">
+          <GradientText
+            showBorder={true}
+            className="px-3 py-1"
+            colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
+          >
+            Get Quote
+          </GradientText>
+        </Link>
+        
+        {/* Mobile Menu Icon */}
+        <button
+          onClick={toggleMobileMenu}
+          className="md:hidden text-white focus:outline-none"
+        >
+          {isMobileMenuOpen ? <IoClose size={24} /> : <IoMenu size={24} />}
+        </button>
+      </div>
+      
+      {/* Mobile Navigation Menu */}
+      <div
+        className={`fixed top-16 right-0 h-full w-full bg-black transform ${
+          isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
+        } transition-transform duration-300 ease-in-out z-40 md:hidden`}
+      >
+        <div className="flex flex-col text-white px-6 py-4 gap-5">
+          <Link href={"/"}>Home</Link>
+          <Link href={"/services"}>Services</Link>
+          <Link href={"/products"}>Products</Link>
+          <Link href={"portfolio"}>Portfolio</Link>
+          <Link href={"/contact"}>Contact Us</Link>
         </div>
-      </nav>
-    </>
+      </div>
+    </nav>
   );
-};
+}
 
-export default Navbar;
+const ListItem = React.forwardRef<
+  React.ElementRef<"a">,
+  React.ComponentPropsWithoutRef<"a">
+>(({ className, title, children, ...props }, ref) => {
+  return (
+    <li>
+      <NavigationMenuLink asChild>
+        <a
+          ref={ref}
+          className={cn(
+            "block select-none space-y-1 rounded-md p-3 text-white leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
+            className
+          )}
+          {...props}
+        >
+          <div className="text-sm font-medium leading-none">{title}</div>
+          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+            {children}
+          </p>
+        </a>
+      </NavigationMenuLink>
+    </li>
+  );
+});
+ListItem.displayName = "ListItem";

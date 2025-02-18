@@ -1,111 +1,87 @@
 import Image from "next/image";
-import Link from "next/link";
 import React from "react";
-import { FaFacebook, FaTwitter, FaLinkedin, FaInstagram } from "react-icons/fa";
-
-const footerData = {
-  company: {
-    logo: "/assets/logo/logo-w.svg",
-    address: "2nd Floor, Orion Towers, GS Road, Guwahati, Assam - 781003 IN",
-    email: "hello@alterera.net",
-    phone: "+91 990 651 4212",
-    socialLinks: [
-      { icon: FaFacebook, url: "https://facebook.com" },
-      { icon: FaTwitter, url: "https://twitter.com" },
-      { icon: FaLinkedin, url: "https://linkedin.com" },
-      { icon: FaInstagram, url: "https://instagram.com" },
-    ],
-  },
-  links: [
-    {
-      title: "Services",
-      items: [
-        "AI Services",
-        "Software Development",
-        "Cloud Solutions",
-        "Cybersecurity",
-      ],
-    },
-    {
-      title: "Company",
-      items: ["About Us", "Careers", "Press", "Blog"],
-    },
-    {
-      title: "Resources",
-      items: ["Documentation", "Community", "Help Center", "Contact Support"],
-    },
-  ],
-  copyright: "© 2025. Alterera Networks Private Limited.",
-};
 
 const Footer = () => {
   return (
-    <footer className="container min-w-full bg-gray-900 text-white px-4 md:px-12 pt-16 pb-6">
-      <div className="max-w-7xl mx-auto">
-        {/* Grid Layout for Desktop, Stack for Mobile */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
-          {/* Column 1 - Logo & Contact (Takes 2 columns width) */}
-          <div className="md:col-span-2">
-            <Image
-              src={footerData.company.logo}
-              alt="Company Logo"
-              height={100}
-              width={200}
-              className="mb-4"
-            />
-            <p className="text-gray-400 max-w-[60%]">
-              {footerData.company.address}
+    <>
+      <section className="">
+        <footer className="footer bg-base-200 text-base-content px-6 md:px-16 py-10">
+          <aside>
+            <Image src={'/assets/logo/logo-w.svg'} height={100} width={175} alt="logo"/>
+            <p className="py-3">
+              4th Floor, Orion Towers, GS Rd
+              <br />
+              Guwahati, Assam - 781003 IN
             </p>
-            <br />
-            <p className="text-gray-400 mt-1">
-              Email: {footerData.company.email}
-            </p>
-            <Link
-              href={`tel:${footerData.company.phone}`}
-              className="text-gray-400 mt-1"
-            >
-              Phone: {footerData.company.phone}
-            </Link>
-            {/* Social Icons */}
-            <div className="flex space-x-4 mt-4">
-              {footerData.company.socialLinks.map((social, index) => (
-                <Link
-                  key={index}
-                  href={social.url}
-                  className="text-gray-400 hover:text-white"
-                >
-                  <social.icon size={20} />
-                </Link>
-              ))}
-            </div>
-          </div>
+            <p>hello@alterera.net</p>
+            <p>+91 990 651 4212</p>
+          </aside>
+          <nav>
+            <h6 className="footer-title">Services</h6>
+            <a className="link link-hover">Branding</a>
+            <a className="link link-hover">Design</a>
+            <a className="link link-hover">Marketing</a>
+            <a className="link link-hover">Advertisement</a>
+          </nav>
+          <nav>
+            <h6 className="footer-title">Company</h6>
+            <a className="link link-hover">About us</a>
+            <a className="link link-hover">Contact</a>
+            <a className="link link-hover">Jobs</a>
+            <a className="link link-hover">Press kit</a>
+          </nav>
+          <nav>
+            <h6 className="footer-title">Legal</h6>
+            <a className="link link-hover">Terms of use</a>
+            <a className="link link-hover">Privacy policy</a>
+            <a className="link link-hover">Cookie policy</a>
+          </nav>
+        </footer>
+        {/* <hr className=""/> */}
 
-          {/* Dynamic Columns for Links */}
-          {footerData.links.map((section, index) => (
-            <div key={index} className="md:col-span-1">
-              <h3 className="text-lg font-semibold mb-3">{section.title}</h3>
-              <ul className="text-gray-400 space-y-2">
-                {section.items.map((item, i) => (
-                  <li key={i} className="w-auto">
-                    <Link
-                      href="#"
-                      className="hover:text-white cursor-pointer inline-block w-auto"
-                    >
-                      {item}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        {/* Copyright & Social Links */}
+        <div className="bg-base-200 border-base-300 border-t text-base-content py-5 flex flex-col md:flex-row justify-between gap-2 px-6 md:px-16">
+          <p className="text-sm">
+            © {new Date().getFullYear()} - Alterera Networks Pvt. Ltd.
+          </p>
+          <nav className="flex gap-4 mt-2 md:mt-0">
+            <a>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                className="fill-current"
+              >
+                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path>
+              </svg>
+            </a>
+            <a>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                className="fill-current"
+              >
+                <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"></path>
+              </svg>
+            </a>
+            <a>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                className="fill-current"
+              >
+                <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"></path>
+              </svg>
+            </a>
+          </nav>
         </div>
-
-        {/* Copyright Section */}
-        <div className="text-gray-400 text-sm mt-8 pt-2">
-          {footerData.copyright}
-        </div>
-      </div>
-    </footer>
+      </section>
+    </>
   );
 };
 
