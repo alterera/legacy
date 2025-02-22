@@ -40,7 +40,7 @@ const blogPosts = [
 
 const Trending = () => {
   return (
-    <section className="px-4 md:px-16 pt-10 bg-white pb-16">
+    <section className="hidden px-4 md:px-16 pt-10 bg-[#E7EBF3] pb-16">
       <div className="pb-10">
         <h1 className="text-4xl font-bold pb-2">Trending Now</h1>
         <p className="md:w-[50%]">
@@ -50,12 +50,12 @@ const Trending = () => {
         </p>
       </div>
 
-<div className="px-10 md:px-5">
+<div className="px-5">
       <Carousel className="w-full">
         <CarouselContent className="-ml-2 md:-ml-4">
           {blogPosts.map((post, index) => (
             <CarouselItem key={index} className="pl-2 md:pl-4 sm:basis-4/5 md:basis-1/2 lg:basis-1/3">
-              <Card className="h-full">
+              <Card className="h-full bg-[#E7EBF3]">
                 <CardContent className="flex flex-col p-4 h-full">
                   <div className="relative w-full h-48 mb-4">
                     <Image

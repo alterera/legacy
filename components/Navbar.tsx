@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import GradientText from "./ui/gradient-text";
@@ -56,14 +56,29 @@ const components: { title: string; href: string; description: string }[] = [
 ];
 
 export function Nav() {
+  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 1); // Change state when scrolled past 50px
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
 
   return (
-    <nav className="sticky bg-black top-0 flex px-6 md:px-16 py-5 justify-between items-center z-30">
+    <nav className={cn(
+      "fixed top-0 left-0 w-full h-16 flex px-6 md:px-16 py-5 justify-between items-center z-50 transition-all duration-300",
+      isScrolled
+        ? "bg-[#F4FAFF]/10 backdrop-blur-lg shadow-md" // Blurred background on scroll
+        : "bg-transparent"
+    )}>
       <Image
         src={"/assets/logo/logo-w.svg"}
         height={300}
@@ -76,17 +91,23 @@ export function Nav() {
         <NavigationMenuList>
           <NavigationMenuItem>
             <Link href="/" legacyBehavior passHref>
-              <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+              <NavigationMenuLink className={cn(
+                  navigationMenuTriggerStyle(),
+                  isScrolled ? "text-black" : "text-white"
+                )}>
                 Home
               </NavigationMenuLink>
             </Link>
           </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger>Services</NavigationMenuTrigger>
+          <NavigationMenuItem >
+            <NavigationMenuTrigger className={cn(
+                navigationMenuTriggerStyle(),
+                isScrolled ? "text-black" : "text-white"
+              )}>Services</NavigationMenuTrigger>
             <NavigationMenuContent>
               <ul className="grid gap-3 p-4 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
                 <li className="row-span-3">
-                  <NavigationMenuLink asChild>
+                  <NavigationMenuLink asChild >
                     <Link
                       className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
                       href="/services/saas-development"
@@ -120,7 +141,10 @@ export function Nav() {
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Products</NavigationMenuTrigger>
+            <NavigationMenuTrigger className={cn(
+                navigationMenuTriggerStyle(),
+                isScrolled ? "text-black" : "text-white"
+              )}>Products</NavigationMenuTrigger>
             <NavigationMenuContent>
               <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
                 {components.map((component) => (
@@ -136,15 +160,23 @@ export function Nav() {
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <Link href="/portfolio" legacyBehavior passHref>
-              <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+          <Link href="/portfolio" legacyBehavior passHref>
+              <NavigationMenuLink
+                className={cn(
+                  navigationMenuTriggerStyle(),
+                  isScrolled ? "text-black" : "text-white"
+                )}
+              >
                 Portfolio
               </NavigationMenuLink>
             </Link>
           </NavigationMenuItem>
           <NavigationMenuItem>
             <Link href="/contact" legacyBehavior passHref>
-              <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+              <NavigationMenuLink className={cn(
+                  navigationMenuTriggerStyle(),
+                  isScrolled ? "text-black" : "text-white"
+                )}>
                 Contact Us
               </NavigationMenuLink>
             </Link>

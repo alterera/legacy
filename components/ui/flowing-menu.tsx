@@ -98,7 +98,7 @@ const MenuItem: React.FC<MenuItemProps> = ({ link, text, image }) => {
       ref={itemRef}
     >
       <a
-        className="flex items-center h-full py-5 md:py-10 relative cursor-pointer uppercase no-underline font-normal text-white text-xl md:text-4xl hover:text-red-200 focus:text-white focus-visible:text-[#060606]"
+        className="flex items-center h-full py-5 md:py-10 relative cursor-pointer uppercase no-underline font-normal text-xl md:text-4xl hover:text-red-200 focus:text-white focus-visible:text-[#060606]"
         href={link}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}

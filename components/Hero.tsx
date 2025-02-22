@@ -1,8 +1,10 @@
 import Link from "next/link";
 import React from "react";
-import GradientText from "./ui/gradient-text";
+import { BsArrowRight } from "react-icons/bs";
 import { FiCheck } from "react-icons/fi";
 import { HeroData } from "@/data/HeroData";
+import CountUp from "./ui/count-up";
+import Image from "next/image";
 
 interface CardProps {
   title: string;
@@ -13,46 +15,38 @@ interface CardProps {
 
 const Hero = () => {
   return (
-    <section className="flex flex-col gap-8 md:justify-between px-6 md:px-16 py-10 md:py-28 relative h-100 ">
+    <section className="flex bg-[#192448] flex-col gap-8 md:justify-between px-6 md:px-16 py-10 md:py-28 pt-24 relative text-white">
+      {/* bg-blue-500 h-screen   justify-center text-white */}
       <div className="flex flex-col justify-between gap-10 h-full z-20">
         {/* Header */}
-        <header className="flex justify-between flex-col md:flex-row w-full">
-          <p className="text-sm md:text-base text-white">{HeroData.tagline}</p>
-          <h1 className="md:text-end text-4xl md:text-5xl font-extrabold text-white leading-tight max-w-xl">
+        <header className="flex justify-between flex-col md:flex-row w-full ">
+          <p className="text-sm md:text-base">{HeroData.tagline}</p>
+          <h1 className="md:text-end text-4xl md:text-5xl font-extrabold leading-tight max-w-xl">
             {HeroData.title}
           </h1>
         </header>
 
         {/* Content */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between text-white">
+        <div className="flex flex-col md:flex-row md:items-center justify-between">
           {/* Left Section - Text & Button */}
-          <div className="flex flex-col justify-around h-full md:max-w-lg gap-5">
-            <div className="flex flex-col gap-5 items-start">
-              <p className="text-white">{HeroData.description}</p>
+          <div className="flex flex-col h-full md:max-w-lg gap-20">
+            <div className="flex flex-col gap-10 items-start">
+              <p className="">{HeroData.description}</p>
               <Link
                 href="/get-started"
                 aria-label="Get Started with our services"
-                className="bg-red-400"
+                className="px-4 bg-white/20 py-2 rounded-full flex items-center gap-2 hover:bg-white/30 transition-all duration-300 hover:scale-[1.02]"
               >
-                <GradientText
-                  showBorder={true}
-                  className="px-3 py-1"
-                  colors={[
-                    "#40ffaa",
-                    "#4079ff",
-                    "#40ffaa",
-                    "#4079ff",
-                    "#40ffaa",
-                  ]}
-                >
-                  Get Started
-                </GradientText>
+                Get Started{" "}
+                <span className="rounded-full p-2 bg-white text-[#192448]">
+                  <BsArrowRight size={20} />
+                </span>
               </Link>
             </div>
 
             {/* Services */}
             <div className="mb-10">
-              <p className="text-slate-300 text-xl pb-5">Our Services</p>
+              <p className="text-xl pb-5">Our Services</p>
               <div className="grid grid-cols-2 gap-4">
                 {HeroData.services.map((service, index) => (
                   <p key={index} className="flex items-center gap-1">
@@ -62,34 +56,87 @@ const Hero = () => {
                 ))}
               </div>
             </div>
+            {/* </Slide> */}
           </div>
 
           {/* Right Section - Cards */}
           <div className="grid grid-cols-2 gap-4 w-full md:max-w-md">
-            {HeroData.stats.map((stat, index) => (
-              <Card
-                key={index}
-                title={stat.title}
-                description={stat.description}
-                variant={index % 2 === 0 ? "light" : "dark"}
-              />
-            ))}
+            <div className="p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full bg-white/10 hover:scale-[1.05] transition-all duration-300 cursor-pointer">
+              <div className="text-4xl md:text-5xl font-bold">
+                <CountUp
+                  from={0}
+                  to={4}
+                  separator=","
+                  direction="up"
+                  duration={1}
+                  className="count-up-text"
+                />{" "}
+                <span> + </span>
+                <p>Years</p>
+              </div>
+              <p className="text-lg md:text-2xl font-medium">Of Experience</p>
+            </div>
+
+            <div className="p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full bg-black/30 hover:scale-[1.05] transition-all duration-300 cursor-pointer">
+              <div className="flex ">
+                <Image
+                  src="/assets/react.svg"
+                  height={30}
+                  width={30}
+                  alt="react"
+                  className="bg-[#1D1046] rounded-full p-1"
+                />
+                <Image
+                  src="/assets/react.svg"
+                  height={30}
+                  width={30}
+                  alt="react"
+                  className="bg-[#1D1046] rounded-full p-1"
+                />
+                <Image
+                  src="/assets/react.svg"
+                  height={30}
+                  width={30}
+                  alt="react"
+                  className="bg-[#1D1046] rounded-full p-1"
+                />
+              </div>
+              <p className="text-sm">your partner in design excellence</p>
+            </div>
+
+            <div className="p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full bg-black/30 hover:scale-[1.05] transition-all duration-300 cursor-pointer">
+              <div className="text-4xl md:text-6xl font-bold">
+                <CountUp
+                  from={0}
+                  to={96}
+                  separator=","
+                  direction="up"
+                  duration={1}
+                  className="count-up-text"
+                />
+                %
+              </div>
+              <p className="text-sm">
+                Customer Success Rate after we helped them with software
+              </p>
+            </div>
+            <div className="p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full bg-white/10 hover:scale-[1.05] transition-all duration-300 cursor-pointer">
+              <div className="text-xs font-medium text-center bg-blue-950 px-2 md:px-4 rounded-full">
+                all round support
+              </div>
+              <div>
+                <p className="text-2xl md:text-lg font-semibold">
+                  Quality Support
+                </p>
+                <span className="hidden md:flex text-sm">
+                  We support you throughout your digital transformation journey.
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
-  );
-};
-
-// Primary Card (White Background)
-const Card: React.FC<CardProps> = ({ title, description, variant = "light", className = "" }) => {
-  return (
-    <div className={`p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full
-      ${variant === "light" ? "bg-white/10 text-white" : "bg-gray-900 text-white"} ${className}
-    `}>
-      <h2 className="text-3xl font-bold">{title}</h2>
-      <p className="text-xl">{description}</p>
-    </div>
   );
 };
 

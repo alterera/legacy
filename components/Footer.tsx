@@ -5,7 +5,7 @@ const Footer = () => {
   return (
     <>
       
-        <footer className="footer text-base text-slate-400 px-6 md:px-16 py-10">
+        <footer className="footer text-base text-slate-400 px-6 md:px-16 py-10 bg-black">
           <aside>
             <Image src={'/assets/logo/logo-w.svg'} height={100} width={175} alt="logo"/>
             <p className="py-3">
@@ -39,7 +39,7 @@ const Footer = () => {
         {/* <hr className=""/> */}
 
         {/* Copyright & Social Links */}
-        <div className="border-base-200 border-t text-base-content py-5 flex flex-col md:flex-row justify-between gap-2 px-6 md:px-16">
+        <div className="border-base-200 bg-black border-t text-base-content py-5 flex flex-col md:flex-row justify-between gap-2 px-6 md:px-16">
           <p className="text-sm">
             © {new Date().getFullYear()} - Alterera Networks Pvt. Ltd.
           </p>
