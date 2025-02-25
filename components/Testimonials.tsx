@@ -60,7 +60,7 @@ const ReviewCard = ({
 
 export function Testimonials() {
   return (
-    <section className="bg-[#E7EBF3] rounded-t-3xl">
+    <section className="bg-[#E7EBF3] py-10">
       <div className="px-6 md:px-16 py-10">
         <h1 className="text-4xl font-bold pb-2">Testimonials</h1>
         <p className="md:w-[50%]">
@@ -69,7 +69,7 @@ export function Testimonials() {
         </p>
       </div>
 
-      <div className="relative flex w-full flex-col items-center justify-center overflow-hidden ">
+      <div className="relative flex md:mx-16 flex-col items-center justify-center overflow-hidden ">
         <Marquee pauseOnHover className="[--duration:30s]">
           {reviews.map((review) => (
             <ReviewCard key={review.username} {...review} />

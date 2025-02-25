@@ -10,7 +10,7 @@ const demoItems = [
 
 const Industries = () => {
   return (
-    <section className='px-6 py-10 md:py-14 md:px-16 '>
+    <section className='px-6 py-10 md:py-14 md:px-16 bg-white'>
         <div className='flex flex-col md:flex-row w-full mb-10 md:mb-24 gap-5'>
             <h1 className='text-3xl md:text-4xl md:w-1/2'>Why you should partner with Alterera</h1>
             <p className='md:text-end md:w-1/2 text-md md:text-lg font-light'>Partner with us to benefit from our extensive industry expertise, innovative solutions, and customer-focused approach. Together, we&apos;ll help your business achieve its goals and flourish in a competitive market.</p>

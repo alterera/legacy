@@ -1,7 +1,21 @@
 import React from "react";
 import CountUp from "./ui/count-up";
 
-const statData = [
+interface statData {
+  title: string,
+  count: number,
+  suffix: string,
+  subtitle: string
+}
+
+interface SecProps {
+  title: string,
+  count: number,
+  suffix: string,
+  subtitle: string
+}
+
+const statData: statData[] = [
   {title: "SaaS Development", count: 4, suffix: "+", subtitle: "SaaS Products"},
   {title: "Software Solutions", count: 21, suffix: "+", subtitle: "Softwares"},
   {title: "Serving Customers", count: 43, suffix: "+", subtitle: "Clients Served"}
@@ -21,7 +35,7 @@ const Statics = () => {
   );
 };
 
-const Sec = ({title, count, suffix, subtitle}) => {
+const Sec: React.FC<SecProps> = ({ title, count, suffix, subtitle }) => {
   return (
     <>
       <div>

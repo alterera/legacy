@@ -8,7 +8,6 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
-import { Ripple } from "@/components/magicui/ripple";
 import { BsArrowRight } from "react-icons/bs";
 import Link from "next/link";
 
@@ -48,7 +47,7 @@ const About = () => {
                 </span>
               </Link>
           </div>
-          <div className="relative flex h-[400px] w-full overflow-hidden rounded-lg bg-[#F4FAFF] border flex-col items-center justify-center">
+          <div className="relative flex h-[400px] w-full overflow-hidden rounded-2xl bg-[#F4FAFF] border flex-col items-center justify-center">
             <h1 className="z-10 whitespace-pre-wrap text-center text-5xl font-medium tracking-tighter">
             <GradientText
                 colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
@@ -56,7 +55,6 @@ const About = () => {
                 Tech
               </GradientText>
             </h1>
-            <Ripple />
           </div>
         </div>
         <div className="flex flex-col justify-between gap-5">

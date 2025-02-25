@@ -6,12 +6,12 @@ import { HeroData } from "@/data/HeroData";
 import CountUp from "./ui/count-up";
 import Image from "next/image";
 
-interface CardProps {
-  title: string;
-  description: string;
-  variant?: "light" | "dark";
-  className?: string;
-}
+// interface CardProps {
+//   title: string;
+//   description: string;
+//   variant?: "light" | "dark";
+//   className?: string;
+// }
 
 const Hero = () => {
   return (
