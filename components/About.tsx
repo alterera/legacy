@@ -6,10 +6,32 @@ import Autoplay from "embla-carousel-autoplay";
 import {
   Carousel,
   CarouselContent,
-  CarouselItem,
+  CarouselItem
 } from "@/components/ui/carousel";
 import { BsArrowRight } from "react-icons/bs";
 import Link from "next/link";
+
+const slides = [
+  {
+    image: "/assets/team.png",
+    title: "Meet Our Team",
+    description:
+      "Meet the passionate minds behind our success. At Stacknyu, our team is a blend of creativity, innovation, and technical expertise, committed to transforming your vision into reality.",
+    link: "/services",
+  },
+  {
+    image: "/assets/desktop.png",
+    title: "Happy Devs. Happy Clients",
+    description: "We believe that great work comes from happy minds. At Stacknyu, our developers thrive in an environment of creativity and collaboration, which translates into exceptional results for our clients.",
+    link: "/team",
+  },
+  {
+    image: "/assets/bg-3.png",
+    title: "We Embrace Complexity",
+    description: "At Stacknyu, we thrive on tackling challenging projects that require innovative thinking and technical mastery. From intricate software solutions to unique business demands, we transform complexity into elegant, user-friendly results.",
+    link: "/success-stories",
+  },
+];
 
 const About = () => {
   const plugin = React.useRef(
@@ -17,17 +39,18 @@ const About = () => {
   );
   return (
     <>
-      <section className="flex flex-col gap-5 md:flex-row px-6 md:px-16 pt-10 bg-[#E7EBF3] pb-16 rounded-t-3xl text-[#27293B]">
-        <div className="flex flex-col justify-between gap-5">
-          <div className="flex flex-col items-start">
+      <section className="w-full rounded-t-3xl px-6 md:px-16 pt-10 bg-[#E7EBF3] pb-16">
+        <div className="flex flex-col md:flex-row gap-10 w-full">
+          <div className="flex flex-col items-start justify-between md:w-1/2">
             <h1>
-              <GradientText colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}>
+              <GradientText
+                colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
+              >
                 ABOUT US
               </GradientText>
             </h1>
 
-            
-            <h1 className="text-4xl font-medium">
+            <h1 className="text-5xl font-medium">
               Focused On Your Goals We Provide Innovative And Personalized
               Solutions For Success.
             </h1>
@@ -37,49 +60,73 @@ const About = () => {
               below to learn more about how we can support you on your journey.
             </p>
             <Link
-                href="/get-started"
-                aria-label="Get Started with our services"
-                className="px-4 bg-green-400 py-2 rounded-full flex items-center gap-2 hover:bg-white/30 transition-all duration-300 hover:scale-[1.02]"
+              href="/get-started"
+              aria-label="Get Started with our services"
+              className="px-4 bg-green-400 py-2 mb-16 rounded-full flex items-center gap-2 hover:bg-white/30 transition-all duration-300 hover:scale-[1.02]"
+            >
+              View More{" "}
+              <span className="rounded-full p-2 bg-white text-[#192448]">
+                <BsArrowRight size={20} />
+              </span>
+            </Link>
+
+            <div className="relative flex h-[500px] w-full overflow-hidden rounded-2xl border flex-col items-center justify-center">
+              <video
+                className="absolute top-0 left-0 w-full h-full object-cover"
+                autoPlay
+                loop
+                muted
+                playsInline
               >
-                View More{" "}
-                <span className="rounded-full p-2 bg-white text-[#192448]">
-                  <BsArrowRight size={20} />
-                </span>
-              </Link>
+                <source src="/assets/videos/about-l.mp4" type="video/mp4" />
+              </video>
+
+              <h1 className="z-10 whitespace-pre-wrap text-center text-5xl font-medium tracking-tighter">
+                <GradientText
+                  colors={[
+                    "#40ffaa",
+                    "#4079ff",
+                    "#40ffaa",
+                    "#4079ff",
+                    "#40ffaa",
+                  ]}
+                >
+                  Tech
+                </GradientText>
+              </h1>
+            </div>
           </div>
-          <div className="relative flex h-[400px] w-full overflow-hidden rounded-2xl bg-[#F4FAFF] border flex-col items-center justify-center">
-            <h1 className="z-10 whitespace-pre-wrap text-center text-5xl font-medium tracking-tighter">
-            <GradientText
-                colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
-              >
-                Tech
-              </GradientText>
-            </h1>
-          </div>
-        </div>
-        <div className="flex flex-col justify-between gap-5">
-          <div className="flex flex-col">
+
+          <div className="flex flex-col justify-between md:w-1/2">
             <p className="md:text-end md:pt-8">
               Our team of skilled professionals combines expertise with
               compassion, ensuring the highest quality of products and services.
               We strive to empower every individual who works with us,
               transforming challenges into opportunities for growth and success.
             </p>
-          </div>
 
-          <div>
-            <Carousel plugins={[plugin.current]}>
-              <CarouselContent>
-                <CarouselItem>
-                  <video
-                    autoPlay
-                    loop
-                    src="/assets/videos/about-l.mp4"
-                    className="rounded-2xl"
-                  ></video>
-                </CarouselItem>
-              </CarouselContent>
-            </Carousel>
+            <div className="flex flex-col justify-between">
+              <Carousel plugins={[plugin.current]}>
+                <CarouselContent>
+                  {slides.map((slide) => (
+                    <CarouselItem key={slide.link}>
+                      <div
+                        className="relative rounded-2xl overflow-hidden bg-cover bg-center min-h-[800px] flex items-end"
+                        style={{ backgroundImage: `url(${slide.image})` }}
+                      >
+                        {/* Content inside the slide */}
+                        <div className=" bg-[#E7EBF3] p-6 m-4 rounded-2xl z-10">
+                          <h1 className="text-black text-4xl font-bold pb-5">
+                            {slide.title}
+                          </h1>
+                          <p className="pb-5">{slide.description}</p>
+                        </div>
+                      </div>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+              </Carousel>
+            </div>
           </div>
         </div>
       </section>
