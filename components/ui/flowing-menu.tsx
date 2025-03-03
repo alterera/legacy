@@ -1,4 +1,5 @@
 'use client'
+
 import React from "react";
 import { gsap } from "gsap";
 
@@ -94,11 +95,11 @@ const MenuItem: React.FC<MenuItemProps> = ({ link, text, image }) => {
 
   return (
     <div
-      className="flex-1 relative overflow-hidden shadow-[0_-1px_0_0_#fff]"
+      className="flex-1 relative overflow-hidden text-center shadow-[0_-1px_0_0_#fff]"
       ref={itemRef}
     >
       <a
-        className="flex items-center h-full py-5 md:py-10 relative cursor-pointer uppercase no-underline font-normal text-xl md:text-4xl hover:text-red-200 focus:text-white focus-visible:text-[#060606]"
+        className="flex items-center justify-start h-full relative cursor-pointer uppercase no-underline text-black text-[4vh] hover:text-[#060606] focus:text-white focus-visible:text-[#060606]"
         href={link}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
@@ -106,7 +107,7 @@ const MenuItem: React.FC<MenuItemProps> = ({ link, text, image }) => {
         {text}
       </a>
       <div
-        className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none bg-white translate-y-[101%]"
+        className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none bg-red-100 translate-y-[101%]"
         ref={marqueeRef}
       >
         <div className="h-full w-[200%] flex" ref={marqueeInnerRef}>

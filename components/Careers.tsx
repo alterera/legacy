@@ -15,15 +15,15 @@ const Careers = () => {
               src="/assets/team.jpg"
               alt="Photo by Drew Beamer"
               fill
-              className="h-full w-full rounded-md object-cover transition-transform duration-500 group-hover:scale-105"
+              className="h-full w-full rounded-md object-cover"
             />
           </AspectRatio>
           <div className="absolute inset-0 flex flex-col items-center justify-start py-10 text-white text-center opacity-100">
-            <h2 className="text-4xl font-bold pb-3">
+            <h2 className="text-4xl font-bold py-5">
               Discover Career Opportunities
             </h2>
-            <Magnet padding={50} disabled={false} magnetStrength={10}>
-              <button className="px-8 py-5 rounded-full bg-red-100">
+            <Magnet padding={100} disabled={false} magnetStrength={10}>
+              <button className="px-6 py-3 rounded-full bg-white hover:bg-red-500">
                 <p className="text-black text-lg">View Openings</p>
               </button>
             </Magnet>

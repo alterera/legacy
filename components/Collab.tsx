@@ -6,7 +6,7 @@ import { BackgroundLines } from "./ui/background-lines";
 
 const Collab = () => {
   return (
-    <section className="relative w-full flex items-center justify-center text-black px-6 md:px-16 overflow-hidden bg-[#E7EBF3]">
+    <section className="relative w-full flex items-center justify-center text-black px-6 md:px-16 overflow-hidden bg-white">
       
       {/* RetroGrid Background */}
       <div className="absolute inset-0 flex items-center justify-center">

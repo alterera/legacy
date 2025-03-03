@@ -30,11 +30,12 @@ const services = [
 ];
 
 const Services = ({ className }: { className?: string }) => {
-  console.log(className);
   return (
-    <section className="flex flex-col md:flex-row gap-5 px-6 md:px-16 py-10 bg-[#E7EBF3]">
+    <section className={`w-full px-6 md:px-16 py-10 bg-white ${className || ""}`}>
+      <h1>Our Services</h1>
+      <div className="flex flex-col md:flex-row gap-5">
       {/* Left Section with Background Video */}
-      <div className="md:w-[40%] bg-[#DAE0FC] flex items-center flex-col justify-end rounded-2xl relative overflow-hidden">
+      <div className="md:w-[40%] flex items-center flex-col justify-end rounded-2xl relative overflow-hidden">
         {/* Background Video */}
         <video
           src="/assets/videos/cubes.mp4"
@@ -45,7 +46,7 @@ const Services = ({ className }: { className?: string }) => {
         />
 
         {/* Content */}
-        <div className="relative bg-[#E7EBF3] p-4 m-2 rounded-2xl z-10">
+        <div className="relative bg-white p-4 m-2 rounded-2xl z-10">
           <h1 className="text-black text-4xl font-bold pb-5">SaaS Experts</h1>
 
           <div className="w-full flex">
@@ -87,6 +88,7 @@ const Services = ({ className }: { className?: string }) => {
             </div>
           </Link>
         ))}
+      </div>
       </div>
     </section>
   );

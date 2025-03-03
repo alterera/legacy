@@ -24,7 +24,7 @@ const statData: statData[] = [
 const Statics = () => {
   return (
     <>
-      <section className="bg-[#E7EBF3] px-6 py-10 md:py-5 md:px-16 text-[#27293B]">
+      <section className="bg-white px-6 py-10 md:py-5 md:px-16 text-[#27293B]">
         <div className="flex flex-col md:flex-row justify-around items-center text-center md:text-start gap-10">
           {statData.map((data, i) => (
             <Sec title={data.title} count={data.count} suffix={data.suffix} subtitle={data.subtitle} key={i} />

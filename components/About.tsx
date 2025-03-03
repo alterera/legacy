@@ -39,7 +39,7 @@ const About = () => {
   );
   return (
     <>
-      <section className="w-full rounded-t-3xl px-6 md:px-16 pt-10 bg-[#E7EBF3] pb-16">
+      <section className="w-full rounded-t-3xl px-6 md:px-16 pt-10 bg-white pb-16">
         <div className="flex flex-col md:flex-row gap-10 w-full">
           <div className="flex flex-col items-start justify-between md:w-1/2">
             <h1>

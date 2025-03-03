@@ -53,7 +53,7 @@ const ProjectCard = ({
 
 export function Projects() {
     return (
-      <section className="bg-[#E7EBF3] py-10 text-[#27293B] w-full">
+      <section className="bg-white py-10 text-[#27293B] w-full">
         <div className="px-6 md:px-16 pb-6">
           <h1 className="text-4xl font-bold">Our Projects</h1>
           <p className="md:w-[50%] text-gray-600">Explore our latest projects and innovations.</p>
