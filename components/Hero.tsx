@@ -5,6 +5,7 @@ import { FiCheck } from "react-icons/fi";
 import { HeroData } from "@/data/HeroData";
 import CountUp from "./ui/count-up";
 import Image from "next/image";
+import Spline from '@splinetool/react-spline/next';
 
 // interface CardProps {
 //   title: string;
@@ -15,7 +16,10 @@ import Image from "next/image";
 
 const Hero = () => {
   return (
-    <section className="flex bg-[#192448] flex-col gap-8 md:justify-between px-6 md:px-16 py-10 md:py-28 pt-24 relative text-white">
+    <section className=" flex bg-[#192448] flex-col gap-8 md:justify-between px-6 md:px-16 py-10 md:py-28 pt-24 relative text-white">
+      <div className="absolute inset-0 w-full h-full md:flex hidden">
+        <Spline scene="https://prod.spline.design/rBQmLEFeaROb20fb/scene.splinecode" />
+      </div>
       {/* bg-blue-500 h-screen   justify-center text-white */}
       <div className="flex flex-col justify-between gap-10 h-full z-20">
         {/* Header */}
@@ -35,9 +39,9 @@ const Hero = () => {
               <Link
                 href="/get-started"
                 aria-label="Get Started with our services"
-                className="px-4 bg-white/20 py-2 rounded-full flex items-center gap-2 hover:bg-white/30 transition-all duration-300 hover:scale-[1.02]"
+                className="px-2 bg-white/20 py-2 rounded-full flex items-center gap-2 hover:bg-white/30 transition-all duration-300 hover:scale-[1.02]"
               >
-                Get Started{" "}
+                <p className="pl-2">Let&apos;s Talk</p> 
                 <span className="rounded-full p-2 bg-white text-[#192448]">
                   <BsArrowRight size={20} />
                 </span>
@@ -61,8 +65,8 @@ const Hero = () => {
 
           {/* Right Section - Cards */}
           <div className="grid grid-cols-2 gap-4 w-full md:max-w-md">
-            <div className="p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full bg-white/10 hover:scale-[1.05] transition-all duration-300 cursor-pointer">
-              <div className="text-4xl md:text-5xl font-bold">
+            <div className="p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full bg-[#1E2B51] hover:scale-[1.05] transition-all duration-300 cursor-pointer">
+              <div className="text-5xl md:text-6xl font-bold">
                 <CountUp
                   from={0}
                   to={4}
@@ -70,14 +74,14 @@ const Hero = () => {
                   direction="up"
                   duration={1}
                   className="count-up-text"
-                />{" "}
-                <span> + </span>
+                />
+                <span>+</span>
                 <p>Years</p>
               </div>
               <p className="text-lg md:text-2xl font-medium">Of Experience</p>
             </div>
 
-            <div className="p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full bg-black/30 hover:scale-[1.05] transition-all duration-300 cursor-pointer">
+            <div className="p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full bg-white hover:scale-[1.05] transition-all duration-300 cursor-pointer">
               <div className="flex ">
                 <Image
                   src="/assets/react.svg"
@@ -101,11 +105,11 @@ const Hero = () => {
                   className="bg-[#1D1046] rounded-full p-1"
                 />
               </div>
-              <p className="text-sm">your partner in design excellence</p>
+              <p className="text-sm text-[#4B5563]">your partner in design excellence</p>
             </div>
 
-            <div className="p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full bg-black/30 hover:scale-[1.05] transition-all duration-300 cursor-pointer">
-              <div className="text-4xl md:text-6xl font-bold">
+            <div className="p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full bg-white hover:scale-[1.05] transition-all duration-300 cursor-pointer">
+              <div className="text-5xl font-semibold md:text-6xl text-black">
                 <CountUp
                   from={0}
                   to={96}
@@ -116,19 +120,19 @@ const Hero = () => {
                 />
                 %
               </div>
-              <p className="text-sm">
+              <p className="text-sm text-[#4B5563]">
                 Customer Success Rate after we helped them with software
               </p>
             </div>
-            <div className="p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full bg-white/10 hover:scale-[1.05] transition-all duration-300 cursor-pointer">
-              <div className="text-xs font-medium text-center bg-blue-950 px-2 md:px-4 rounded-full">
+            <div className="p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full bg-[#00000066] hover:scale-[1.05] transition-all duration-300 cursor-pointer">
+              <div className="text-xs font-medium bg-blue-950 px-2 md:px-4 rounded-full">
                 all round support
               </div>
               <div>
                 <p className="text-2xl md:text-lg font-semibold">
                   Quality Support
                 </p>
-                <span className="hidden md:flex text-sm">
+                <span className="hidden md:flex text-xs">
                   We support you throughout your digital transformation journey.
                 </span>
               </div>

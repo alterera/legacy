@@ -13,22 +13,22 @@ import Link from "next/link";
 
 const slides = [
   {
-    image: "/assets/team.png",
+    image: "/assets/bg-3.png",
     title: "Meet Our Team",
     description:
-      "Meet the passionate minds behind our success. At Stacknyu, our team is a blend of creativity, innovation, and technical expertise, committed to transforming your vision into reality.",
+      "Meet the passionate minds behind our success. At Alterera, our team is a blend of creativity, innovation, and technical expertise, committed to transforming your vision into reality.",
     link: "/services",
   },
   {
     image: "/assets/desktop.png",
     title: "Happy Devs. Happy Clients",
-    description: "We believe that great work comes from happy minds. At Stacknyu, our developers thrive in an environment of creativity and collaboration, which translates into exceptional results for our clients.",
+    description: "We believe that great work comes from happy minds. At Alterera, our developers thrive in an environment of creativity and collaboration, which translates into exceptional results for our clients.",
     link: "/team",
   },
   {
     image: "/assets/bg-3.png",
     title: "We Embrace Complexity",
-    description: "At Stacknyu, we thrive on tackling challenging projects that require innovative thinking and technical mastery. From intricate software solutions to unique business demands, we transform complexity into elegant, user-friendly results.",
+    description: "At Alterera, we thrive on tackling challenging projects that require innovative thinking and technical mastery. From intricate software solutions to unique business demands, we transform complexity into elegant, user-friendly results.",
     link: "/success-stories",
   },
 ];
@@ -42,11 +42,11 @@ const About = () => {
       <section className="w-full rounded-t-3xl px-6 md:px-16 pt-10 bg-white pb-16">
         <div className="flex flex-col md:flex-row gap-10 w-full">
           <div className="flex flex-col items-start justify-between md:w-1/2">
-            <h1>
+            <h1 className="my-3">
               <GradientText
                 colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
               >
-                ABOUT US
+                &#x2022; ABOUT US
               </GradientText>
             </h1>
 
@@ -62,9 +62,9 @@ const About = () => {
             <Link
               href="/get-started"
               aria-label="Get Started with our services"
-              className="px-4 bg-green-400 py-2 mb-16 rounded-full flex items-center gap-2 hover:bg-white/30 transition-all duration-300 hover:scale-[1.02]"
+              className="p-2 bg-[#16244B] mb-16 rounded-full flex items-center gap-2 hover:bg-[#1b2a52] text-white text-sm font-semibold transition-all duration-300 hover:scale-[1.02]"
             >
-              View More{" "}
+              <p className="px-2">View More</p>
               <span className="rounded-full p-2 bg-white text-[#192448]">
                 <BsArrowRight size={20} />
               </span>
@@ -98,7 +98,7 @@ const About = () => {
           </div>
 
           <div className="flex flex-col justify-between md:w-1/2">
-            <p className="md:text-end md:pt-8">
+            <p className="md:text-end py-8">
               Our team of skilled professionals combines expertise with
               compassion, ensuring the highest quality of products and services.
               We strive to empower every individual who works with us,

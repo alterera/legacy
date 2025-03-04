@@ -1,5 +1,3 @@
-import { cn } from "@/lib/utils";
-import { Marquee } from "@/components/magicui/marquee";
 import Image from "next/image";
 
 const reviews = [
@@ -10,15 +8,15 @@ const reviews = [
     img: "/assets/projects/xplora_ai.jpg",
   },
   {
-    name: "Jill",
-    username: "@jill",
+    name: "Jill Hutson",
+    username: "Vice Chancelor",
     body: "It's been 3 years with Alterera, and they consistently give us better results. Their innovation in design, content, and lead generation sets them apart.",
     img: "/assets/projects/xplora_ai.jpg",
   },
   {
-    name: "John",
-    username: "@john",
-    body: "Working with Koncepts Lab is smooth and productive. They did really well with our last two projects, which is why we are giving them our next project too.",
+    name: "John Doe",
+    username: "Manager",
+    body: "Working with Alterera is smooth and productive. They did really well with our last two projects, which is why we are giving them our next project too.",
     img: "/assets/projects/xplora_ai.jpg",
   },
 ];
@@ -35,12 +33,7 @@ const ReviewCard = ({
   body: string;
 }) => {
   return (
-    <figure
-      className={cn(
-        "relative flex flex-col justify-between h-full w-80 md:w-96 cursor-pointer overflow-hidden rounded-xl border p-4",
-        "border-gray-950/[.1] bg-white"
-      )}
-    >
+    <figure className="relative flex flex-col justify-between h-full md:w-full cursor-pointer overflow-hidden rounded-xl border p-4 border-gray-950/[.1] bg-white">
       <div className="flex flex-row items-center gap-3">
         <Image className="rounded-md" width="70" height="70" alt="" src={img} />
         <div className="flex flex-col">
@@ -57,8 +50,8 @@ const ReviewCard = ({
 
 export function Testimonials() {
   return (
-    <section className="bg-white py-10">
-      <div className="px-6 md:px-16 py-10">
+    <section className="bg-white px-6 md:px-16 py-10">
+      <div>
         <h1 className="text-4xl font-bold pb-2">Testimonials</h1>
         <p className="md:w-[50%]">
           Discover how Konceptslab has helped others achieve their goals. See
@@ -66,12 +59,12 @@ export function Testimonials() {
         </p>
       </div>
 
-      <div className="relative flex md:mx-16 flex-col items-center justify-center overflow-hidden ">
-        <Marquee pauseOnHover className="[--duration:30s]">
-          {reviews.map((review) => (
-            <ReviewCard key={review.username} {...review} />
-          ))}
-        </Marquee>
+      <div className="flex flex-col md:flex-row justify-between gap-5 my-8">
+        {/* <Marquee pauseOnHover className="[--duration:30s]"> */}
+        {reviews.map((review) => (
+          <ReviewCard key={review.username} {...review} />
+        ))}
+        {/* </Marquee> */}
       </div>
     </section>
   );

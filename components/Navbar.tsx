@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-import GradientText from "./ui/gradient-text";
+// import GradientText from "./ui/gradient-text";
 import { IoMenu, IoClose } from "react-icons/io5"; // Import menu icons
 import Image from "next/image";
 
@@ -185,14 +185,8 @@ export function Nav() {
       </NavigationMenu>
       
       <div className="flex items-center gap-4">
-        <Link href="/get-started" aria-label="Get Started">
-          <GradientText
-            showBorder={true}
-            className="px-3 py-1"
-            colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
-          >
-            Get Quote
-          </GradientText>
+        <Link href="/get-started" aria-label="Get Started" className="text-white bg-[#192448] p-2 rounded-sm">
+          Get Quote
         </Link>
         
         {/* Mobile Menu Icon */}
