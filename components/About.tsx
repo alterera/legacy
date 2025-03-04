@@ -50,7 +50,7 @@ const About = () => {
               </GradientText>
             </h1>
 
-            <h1 className="text-5xl font-medium">
+            <h1 className="text-4xl font-medium">
               Focused On Your Goals We Provide Innovative And Personalized
               Solutions For Success.
             </h1>
@@ -70,7 +70,7 @@ const About = () => {
               </span>
             </Link>
 
-            <div className="relative flex h-[500px] w-full overflow-hidden rounded-2xl border flex-col items-center justify-center">
+            <div className="relative flex h-[300px] md:h-[500px] w-full overflow-hidden rounded-2xl border flex-col items-center justify-center">
               <video
                 className="absolute top-0 left-0 w-full h-full object-cover"
                 autoPlay
@@ -98,28 +98,28 @@ const About = () => {
           </div>
 
           <div className="flex flex-col justify-between md:w-1/2">
-            <p className="md:text-end py-8">
+            <p className="md:pt-20">
               Our team of skilled professionals combines expertise with
               compassion, ensuring the highest quality of products and services.
               We strive to empower every individual who works with us,
               transforming challenges into opportunities for growth and success.
             </p>
 
-            <div className="flex flex-col justify-between">
+            <div className="flex flex-col justify-between pt-8">
               <Carousel plugins={[plugin.current]}>
                 <CarouselContent>
                   {slides.map((slide) => (
                     <CarouselItem key={slide.link}>
                       <div
-                        className="relative rounded-2xl overflow-hidden bg-cover bg-center min-h-[800px] flex items-end"
+                        className="relative rounded-2xl overflow-hidden bg-cover bg-center min-h-[600px] md:min-h-[800px] flex items-end"
                         style={{ backgroundImage: `url(${slide.image})` }}
                       >
                         {/* Content inside the slide */}
                         <div className=" bg-[#E7EBF3] p-6 m-4 rounded-2xl z-10">
-                          <h1 className="text-black text-4xl font-bold pb-5">
+                          <h1 className="text-black text-3xl md:text-4xl font-medium pb-5">
                             {slide.title}
                           </h1>
-                          <p className="pb-5">{slide.description}</p>
+                          <p className="pb-5 text-sm md:text-base">{slide.description}</p>
                         </div>
                       </div>
                     </CarouselItem>

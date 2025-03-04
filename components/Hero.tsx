@@ -53,7 +53,7 @@ const Hero = () => {
               <p className="text-xl pb-5">Our Services</p>
               <div className="grid grid-cols-2 gap-4">
                 {HeroData.services.map((service, index) => (
-                  <p key={index} className="flex items-center gap-1">
+                  <p key={index} className="flex items-center gap-1 text-sm">
                     <FiCheck />
                     {service}
                   </p>
@@ -66,7 +66,7 @@ const Hero = () => {
           {/* Right Section - Cards */}
           <div className="grid grid-cols-2 gap-4 w-full md:max-w-md">
             <div className="p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full bg-[#1E2B51] hover:scale-[1.05] transition-all duration-300 cursor-pointer">
-              <div className="text-5xl md:text-6xl font-bold">
+              <div className="text-4xl md:text-6xl font-semibold">
                 <CountUp
                   from={0}
                   to={4}
@@ -78,7 +78,7 @@ const Hero = () => {
                 <span>+</span>
                 <p>Years</p>
               </div>
-              <p className="text-lg md:text-2xl font-medium">Of Experience</p>
+              <p className="text-base md:text-xl">Of Experience</p>
             </div>
 
             <div className="p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full bg-white hover:scale-[1.05] transition-all duration-300 cursor-pointer">
@@ -105,7 +105,7 @@ const Hero = () => {
                   className="bg-[#1D1046] rounded-full p-1"
                 />
               </div>
-              <p className="text-sm text-[#4B5563]">your partner in design excellence</p>
+              <p className="text-xs text-[#4B5563]">your partner in design excellence</p>
             </div>
 
             <div className="p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full bg-white hover:scale-[1.05] transition-all duration-300 cursor-pointer">
@@ -120,12 +120,12 @@ const Hero = () => {
                 />
                 %
               </div>
-              <p className="text-sm text-[#4B5563]">
+              <p className="text-xs text-[#4B5563]">
                 Customer Success Rate after we helped them with software
               </p>
             </div>
             <div className="p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full bg-[#00000066] hover:scale-[1.05] transition-all duration-300 cursor-pointer">
-              <div className="text-xs font-medium bg-blue-950 px-2 md:px-4 rounded-full">
+              <div className="text-xs text-center bg-blue-950 px-1  md:px-4 rounded-full">
                 all round support
               </div>
               <div>

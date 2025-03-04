@@ -56,20 +56,20 @@ const Services = ({ className }: { className?: string }) => {
 
           {/* Content */}
           <div className="relative bg-[#192448] p-4 m-2 rounded-2xl z-10 text-white">
-            <h1 className="text-5xl py-10 border-b-[0.01px] border-slate-50"><span className="font-semibold text-7xl">SaaS</span> Experts</h1>
+            <h1 className="text-2xl md:text-5xl py-10 border-b-[0.01px] border-slate-50"><span className="font-semibold text-6xl md:text-7xl">SaaS</span> Experts</h1>
             {/* <hr className="h-px my-8 bg-gray-200 border-0 dark:bg-gray-700" /> */}
-            <div className="w-full flex justify-between items-center py-5">
+            <div className="w-full flex flex-col md:flex-row justify-between py-5 gap-5">
               <p className="text-sm">
                 We provide scalable, reliable, and user-focused SaaS solutions
                 that deliver real results and set your business apart.
               </p>
-              <Button variant="outline" className="text-black">Learn More</Button>
+              <Button variant="outline" className="text-black w-fit">Learn More</Button>
             </div>
           </div>
         </div>
 
         {/* Services List */}
-        <div className="md:w-[60%] space-y-6">
+        <div className="w-full md:w-[60%] space-y-6">
           {services.map((service, index) => (
             <Link href={service.link} key={index} className="block group">
               <div className="flex flex-col md:flex-row md:items-center gap-4 p-4 rounded-xl transition transform ">

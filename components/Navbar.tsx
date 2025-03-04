@@ -73,48 +73,57 @@ export function Nav() {
   };
 
   return (
-    <nav className={cn(
-      "fixed top-0 left-0 w-full h-16 flex px-6 md:px-16 py-5 justify-between items-center z-50 transition-all duration-300",
-      isScrolled
-        ? "bg-[#F4FAFF]/10 backdrop-blur-lg shadow-md" // Blurred background on scroll
-        : "bg-transparent"
-    )}>
+    <nav
+      className={cn(
+        "fixed top-0 left-0 w-full h-16 flex px-6 md:px-16 py-5 justify-between items-center z-50 transition-all duration-300",
+        isScrolled
+          ? "bg-[#F4FAFF]/10 backdrop-blur-lg shadow-md" // Blurred background on scroll
+          : "bg-transparent"
+      )}
+    >
       <Image
-        src={"/assets/logo/logo-w.svg"}
+        src={isScrolled ? "/assets/logo/logo-b.svg" : "/assets/logo/logo-w.svg"}
         height={300}
         width={150}
         alt="logo"
       />
-      
+
       {/* Desktop Navigation Menu */}
       <NavigationMenu className="hidden md:flex">
         <NavigationMenuList>
           <NavigationMenuItem>
             <Link href="/" legacyBehavior passHref>
-              <NavigationMenuLink className={cn(
+              <NavigationMenuLink
+                className={cn(
                   navigationMenuTriggerStyle(),
                   isScrolled ? "text-black" : "text-white"
-                )}>
+                )}
+              >
                 Home
               </NavigationMenuLink>
             </Link>
           </NavigationMenuItem>
-          <NavigationMenuItem >
-            <NavigationMenuTrigger className={cn(
+          <NavigationMenuItem>
+            <NavigationMenuTrigger
+              className={cn(
                 navigationMenuTriggerStyle(),
                 isScrolled ? "text-black" : "text-white"
-              )}>Services</NavigationMenuTrigger>
+              )}
+            >
+              Services
+            </NavigationMenuTrigger>
             <NavigationMenuContent>
               <ul className="grid gap-3 p-4 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
                 <li className="row-span-3">
-                  <NavigationMenuLink asChild >
+                  <NavigationMenuLink asChild>
                     <Link
                       className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
                       href="/services/saas-development"
                     >
                       SaaS Development
                       <p className="text-sm leading-tight text-muted-foreground">
-                      We provide scalable, reliable, and user focused SaaS solutions.
+                        We provide scalable, reliable, and user focused SaaS
+                        solutions.
                       </p>
                     </Link>
                   </NavigationMenuLink>
@@ -141,10 +150,14 @@ export function Nav() {
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuTrigger className={cn(
+            <NavigationMenuTrigger
+              className={cn(
                 navigationMenuTriggerStyle(),
                 isScrolled ? "text-black" : "text-white"
-              )}>Products</NavigationMenuTrigger>
+              )}
+            >
+              Products
+            </NavigationMenuTrigger>
             <NavigationMenuContent>
               <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
                 {components.map((component) => (
@@ -160,7 +173,7 @@ export function Nav() {
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
-          <Link href="/portfolio" legacyBehavior passHref>
+            <Link href="/portfolio" legacyBehavior passHref>
               <NavigationMenuLink
                 className={cn(
                   navigationMenuTriggerStyle(),
@@ -173,22 +186,28 @@ export function Nav() {
           </NavigationMenuItem>
           <NavigationMenuItem>
             <Link href="/contact" legacyBehavior passHref>
-              <NavigationMenuLink className={cn(
+              <NavigationMenuLink
+                className={cn(
                   navigationMenuTriggerStyle(),
                   isScrolled ? "text-black" : "text-white"
-                )}>
+                )}
+              >
                 Contact Us
               </NavigationMenuLink>
             </Link>
           </NavigationMenuItem>
         </NavigationMenuList>
       </NavigationMenu>
-      
+
       <div className="flex items-center gap-4">
-        <Link href="/get-started" aria-label="Get Started" className="text-white bg-[#192448] p-2 rounded-sm">
+        <Link
+          href="/get-started"
+          aria-label="Get Started"
+          className="text-white bg-[#192448] p-2 rounded-sm"
+        >
           Get Quote
         </Link>
-        
+
         {/* Mobile Menu Icon */}
         <button
           onClick={toggleMobileMenu}
@@ -197,7 +216,7 @@ export function Nav() {
           {isMobileMenuOpen ? <IoClose size={24} /> : <IoMenu size={24} />}
         </button>
       </div>
-      
+
       {/* Mobile Navigation Menu */}
       <div
         className={`fixed top-16 right-0 h-full w-full bg-black transform ${
