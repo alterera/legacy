@@ -27,7 +27,7 @@ const demoItems = [
 
 const Industries = () => {
   return (
-    <section className="w-full bg-white px-6 py-10 md:py-14 md:px-16">
+    <section className="w-full bg-white px-6 py-10 md:py-14 md:px-28">
       <h1 className="py-5">
         <GradientText
           colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}

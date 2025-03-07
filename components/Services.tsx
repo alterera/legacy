@@ -33,7 +33,7 @@ const services = [
 
 const Services = ({ className }: { className?: string }) => {
   return (
-    <section className={`w-full px-6 md:px-16 py-10 bg-white ${className || ""}`}>
+    <section className={`w-full px-6 md:px-28 py-10 bg-white ${className || ""}`}>
       <h1 className="my-5">
         <GradientText
           colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
@@ -56,8 +56,8 @@ const Services = ({ className }: { className?: string }) => {
 
           {/* Content */}
           <div className="relative bg-[#192448] p-4 m-2 rounded-2xl z-10 text-white">
+          <Image src='/assets/icons/star.svg' alt="star" height={33} width={33} className="absolute top-5 right-5" />
             <h1 className="text-2xl md:text-5xl py-10 border-b-[0.01px] border-slate-50"><span className="font-semibold text-6xl md:text-7xl">SaaS</span> Experts</h1>
-            {/* <hr className="h-px my-8 bg-gray-200 border-0 dark:bg-gray-700" /> */}
             <div className="w-full flex flex-col md:flex-row justify-between py-5 gap-5">
               <p className="text-sm">
                 We provide scalable, reliable, and user-focused SaaS solutions

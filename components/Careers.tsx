@@ -12,10 +12,10 @@ const Careers = () => {
         <div className="relative group overflow-hidden">
           <AspectRatio ratio={21 / 9} className="bg-muted">
             <Image
-              src="/assets/team.jpg"
+              src="/assets/18:30.jpg"
               alt="Photo by Drew Beamer"
               fill
-              className="h-full w-full rounded-md object-cover"
+              className="h-full w-full object-cover"
             />
           </AspectRatio>
           <div className="absolute inset-0 flex flex-col items-center justify-start py-10 text-white text-center opacity-100">

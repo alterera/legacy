@@ -1,82 +1,116 @@
-import Image from "next/image";
-import React from "react";
+import Link from "next/link";
+import { FaPhoneAlt } from "react-icons/fa";
+import { MdOutlineEmail, MdArrowOutward } from "react-icons/md";
 
 const Footer = () => {
   return (
-    <>
-      
-        <footer className="footer text-base text-white px-6 md:px-16 py-10">
-          <aside>
-            <Image src={'/assets/logo/logo-w.svg'} height={100} width={175} alt="logo"/>
-            <p className="py-3">
-              4th Floor, Orion Towers, GS Rd
-              <br />
-              Guwahati, Assam - 781003 IN
+    <footer className="bg-[#0E1A3A] text-white px-6 md:px-28 py-5">
+      <div className="grid md:grid-cols-2 gap-10 md:py-14 py-5">
+        {/* Left Section */}
+        <div>
+          <h2 className="text-4xl md:text-5xl font-medium mb-14">
+            Let&apos;s Start a Meaningful Conversation and Create Something
+            Great Together.
+          </h2>
+          {/* Social Media Links */}
+          <div className="mb-14">
+            <h3 className="font-semibold mb-2">Social Media</h3>
+            <div className="flex flex-wrap gap-4">
+              <Link
+                href="#"
+                className="hover:underline flex items-center gap-2"
+              >
+                Instagram <MdArrowOutward />
+              </Link>
+              <Link
+                href="#"
+                className="hover:underline flex items-center gap-2"
+              >
+                Facebook <MdArrowOutward />
+              </Link>
+              <Link
+                href="#"
+                className="hover:underline flex items-center gap-2"
+              >
+                LinkedIn <MdArrowOutward />
+              </Link>
+            </div>
+            <div className="flex flex-wrap gap-4 mt-5">
+              <Link
+                href="#"
+                className="hover:underline flex items-center gap-2"
+              >
+                Github <MdArrowOutward />
+              </Link>
+              <Link
+                href="#"
+                className="hover:underline flex items-center gap-2"
+              >
+                WhatsApp <MdArrowOutward />
+              </Link>
+            </div>
+          </div>
+
+          {/* Address */}
+          <div>
+            <h3 className="font-semibold mb-2">Address</h3>
+            <p>2nd Floor, Kalpana Market, GNB Rd</p>
+            <p>Guwahati, Assam - 781003</p>
+            <Link href='tel:+919906514212' className="mt-5 flex gap-2 items-center"><FaPhoneAlt />+91 990 651 4212</Link>
+            <p>
+              <a
+                href="mailto:hello@alterera.net"
+                className="hover:underline flex items-center gap-2"
+              >
+                <MdOutlineEmail /> hello@alterera.net
+              </a>
             </p>
-            <p>hello@alterera.net</p>
-            <p>+91 990 651 4212</p>
-          </aside>
-          <nav>
-            <h6 className="footer-title">Services</h6>
-            <a className="link link-hover">SaaS Development</a>
-            <a className="link link-hover">Web Development</a>
-            <a className="link link-hover">DevOps Services</a>
-            <a className="link link-hover">App Development</a>
-          </nav>
-          <nav>
-            <h6 className="footer-title">Products</h6>
-            <a className="link link-hover">HRMS Tools</a>
-            <a className="link link-hover">ERP Solutions</a>
-          </nav>
-          <nav>
-            <h6 className="footer-title">Company</h6>
-            <a className="link link-hover">Careers</a>
-            <a className="link link-hover">Insights</a>
-            <a className="link link-hover">Terms of use</a>
-            <a className="link link-hover">Privacy policy</a>
-          </nav>
-        </footer>
-        <div className="border-base-200  border-t text-base-content py-5 flex flex-col md:flex-row justify-between gap-2 px-6 md:px-16">
-          <p className="text-sm">
-            © {new Date().getFullYear()} - Alterera Networks Pvt. Ltd.
-          </p>
-          <nav className="flex gap-4 mt-2 md:mt-0">
-            <a>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                className="fill-current"
-              >
-                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path>
-              </svg>
-            </a>
-            <a>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                className="fill-current"
-              >
-                <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"></path>
-              </svg>
-            </a>
-            <a>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                className="fill-current"
-              >
-                <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"></path>
-              </svg>
-            </a>
-          </nav>
+          </div>
         </div>
-    </>
+
+        {/* Right Section - Contact Form */}
+        <div className="flex flex-col h-full">
+          <h3 className="text-xl font-semibold mb-4">Contact Us</h3>
+          <form className="flex flex-col gap-4 flex-grow">
+            <input
+              type="text"
+              placeholder="Your Name"
+              className="w-full bg-[#15244D] text-white px-4 py-3 rounded-md focus:outline-none"
+            />
+            <input
+              type="email"
+              placeholder="Email"
+              className="w-full bg-[#15244D] text-white px-4 py-3 rounded-md focus:outline-none"
+            />
+            <textarea
+              placeholder="Your Message"
+              rows={4}
+              className="w-full bg-[#15244D] text-white px-4 py-3 rounded-md focus:outline-none flex-grow"
+            ></textarea>
+            <button className="bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-md text-white font-medium">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+
+      {/* Bottom Section */}
+      <hr className="my-5 border-gray-700" />
+      <div className="container mx-auto flex flex-col md:flex-row justify-between text-center text-sm text-gray-400 gap-2">
+        <p>© {new Date().getFullYear()} - Alterera Networks Pvt. Ltd.</p>
+        <div className="flex gap-6">
+          <Link href="#" className="hover:underline">
+            Privacy Policy
+          </Link>
+          <Link href="#" className="hover:underline">
+            Terms of Use
+          </Link>
+          <Link href="#" className="hover:underline">
+            Refund Policy
+          </Link>
+        </div>
+      </div>
+    </footer>
   );
 };
 

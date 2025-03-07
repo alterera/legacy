@@ -5,7 +5,7 @@ import { FiCheck } from "react-icons/fi";
 import { HeroData } from "@/data/HeroData";
 import CountUp from "./ui/count-up";
 import Image from "next/image";
-import Spline from '@splinetool/react-spline/next';
+// import Spline from "@splinetool/react-spline/next";
 
 // interface CardProps {
 //   title: string;
@@ -16,32 +16,32 @@ import Spline from '@splinetool/react-spline/next';
 
 const Hero = () => {
   return (
-    <section className=" flex bg-[#192448] flex-col gap-8 md:justify-between px-6 md:px-16 py-10 md:py-28 pt-24 relative text-white">
+    <section className="flex bg-[#192448] flex-col gap-8 md:justify-between px-6 md:px-28 py-10 md:py-28 pt-24 relative text-white">
       <div className="absolute inset-0 w-full h-full md:flex hidden">
-        <Spline scene="https://prod.spline.design/rBQmLEFeaROb20fb/scene.splinecode" />
+        {/* <Spline scene="https://prod.spline.design/rBQmLEFeaROb20fb/scene.splinecode" /> */}
       </div>
       {/* bg-blue-500 h-screen   justify-center text-white */}
-      <div className="flex flex-col justify-between gap-10 h-full z-20">
+      <div className="flex flex-col justify-between h-full z-20 gap-20">
         {/* Header */}
-        <header className="flex justify-between flex-col md:flex-row w-full ">
-          <p className="text-sm md:text-base">{HeroData.tagline}</p>
-          <h1 className="md:text-end text-4xl md:text-5xl font-extrabold leading-tight max-w-xl">
+        <header className="flex justify-between flex-col gap-5 md:flex-row w-full h-full">
+          <p className="text-sm md:text-base w-1/2">{HeroData.tagline}</p>
+          <h1 className="md:text-end text-4xl md:text-6xl font-semibold md:w-1/2">
             {HeroData.title}
           </h1>
         </header>
 
         {/* Content */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between">
+        <div className="flex flex-col md:flex-row md:items-end justify-between  h-full">
           {/* Left Section - Text & Button */}
-          <div className="flex flex-col h-full md:max-w-lg gap-20">
-            <div className="flex flex-col gap-10 items-start">
+          <div className="flex flex-col md:max-w-2xl gap-12 md:gap-36 h-full">
+            <div className="flex flex-col items-start gap-8">
               <p className="">{HeroData.description}</p>
               <Link
                 href="/get-started"
                 aria-label="Get Started with our services"
                 className="px-2 bg-white/20 py-2 rounded-full flex items-center gap-2 hover:bg-white/30 transition-all duration-300 hover:scale-[1.02]"
               >
-                <p className="pl-2">Let&apos;s Talk</p> 
+                <p className="pl-4">Let&apos;s Talk</p>
                 <span className="rounded-full p-2 bg-white text-[#192448]">
                   <BsArrowRight size={20} />
                 </span>
@@ -49,11 +49,16 @@ const Hero = () => {
             </div>
 
             {/* Services */}
-            <div className="mb-10">
-              <p className="text-xl pb-5">Our Services</p>
-              <div className="grid grid-cols-2 gap-4">
+            <div className="flex flex-col md:flex-row gap-4 h-full pb-10 md:pb-0">
+              {/* Left Section (Our Services) */}
+              <div className="pr-10 flex flex-col justify-end">
+                <p className="text-sm md:text-base mt-auto">Our Services</p>
+              </div>
+
+              {/* Right Section (Services List) */}
+              <div className="grid grid-cols-2 gap-8">
                 {HeroData.services.map((service, index) => (
-                  <p key={index} className="flex items-center gap-1 text-sm">
+                  <p key={index} className="flex items-center gap-1 text-sm text-gray-300 font-medium">
                     <FiCheck />
                     {service}
                   </p>
@@ -66,7 +71,7 @@ const Hero = () => {
           {/* Right Section - Cards */}
           <div className="grid grid-cols-2 gap-4 w-full md:max-w-md">
             <div className="p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full bg-[#1E2B51] hover:scale-[1.05] transition-all duration-300 cursor-pointer">
-              <div className="text-4xl md:text-6xl font-semibold">
+              <div className="text-4xl md:text-5xl font-semibold">
                 <CountUp
                   from={0}
                   to={4}
@@ -105,7 +110,9 @@ const Hero = () => {
                   className="bg-[#1D1046] rounded-full p-1"
                 />
               </div>
-              <p className="text-xs text-[#4B5563]">your partner in design excellence</p>
+              <p className="text-xs text-[#4B5563]">
+                your partner in design excellence
+              </p>
             </div>
 
             <div className="p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full bg-white hover:scale-[1.05] transition-all duration-300 cursor-pointer">

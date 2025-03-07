@@ -1,0 +1,263 @@
+"use client";
+
+import React from "react";
+import { useParams } from "next/navigation";
+import { FiCheck } from "react-icons/fi";
+import EmblaCarousel from "@/components/embla/EmblaCarousel";
+import { EmblaOptionsType } from "embla-carousel";
+import "../../embla.css";
+
+type CarouselItem = {
+  title: string;
+  description: string;
+  image: string;
+  bgColor: string;
+};
+
+type ServiceData = {
+  label: string;
+  title: string;
+  description: string;
+  services: Array<string>;
+  whyChooseUs: string;
+  carouselItems: CarouselItem[];
+};
+
+const services: Record<string, ServiceData> = {
+  "saas-development": {
+    label: "SaaS Solutions",
+    title: "SaaS Development",
+    description:
+      "We create high-quality websites with Next.js, React, and modern technologies.",
+    services: [
+      "CMS Powered Website",
+      "Scalable Web Solution",
+      "Secure Hosting & Deployments",
+      "Dynamic Content Management",
+      "SEO & Performance Optimization",
+      "Custom UI/UX Development",
+    ],
+    whyChooseUs:
+      "We build fully dynamic, CMS-driven websites that put content control in your hands without compromising performance or security.",
+    carouselItems: [
+      {
+        title: "CMS Powered",
+        description: "Easily manage and update your content.",
+        image: "/assets/bg-s.svg",
+        bgColor: "#FFD700",
+      },
+      {
+        title: "Secure Hosting",
+        description: "Reliable and scalable hosting solutions.",
+        image: "/assets/bg-s.svg",
+        bgColor: "#FF5733",
+      },
+      {
+        title: "SEO Optimization",
+        description: "Enhance visibility and search ranking.",
+        image: "/assets/bg-s.svg",
+        bgColor: "#33A1FF",
+      },
+      {
+        title: "Custom UI/UX",
+        description: "Tailored experiences for better engagement.",
+        image: "/assets/bg-s.svg",
+        bgColor: "#28A745",
+      },
+      {
+        title: "Scalable Solutions",
+        description: "Future-proof web development strategies.",
+        image: "/assets/bg-s.svg",
+        bgColor: "#9C27B0",
+      },
+    ],
+  },
+  "web-development": {
+    label: "Web Solutions",
+    title: "Web Development",
+    description:
+      "We create high-quality websites with Next.js, React, and modern technologies.",
+    services: [
+      "CMS Powered Website",
+      "Scalable Web Solution",
+      "Secure Hosting & Deployments",
+      "Dynamic Content Management",
+      "SEO & Performance Optimization",
+      "Custom UI/UX Development",
+    ],
+    whyChooseUs:
+      "We build fully dynamic, CMS-driven websites that put content control in your hands without compromising performance or security.",
+    carouselItems: [
+      {
+        title: "CMS Powered",
+        description: "Easily manage and update your content.",
+        image: "/assets/bg-s.svg",
+        bgColor: "#FFD700",
+      },
+      {
+        title: "Secure Hosting",
+        description: "Reliable and scalable hosting solutions.",
+        image: "/assets/bg-s.svg",
+        bgColor: "#FF5733",
+      },
+      {
+        title: "SEO Optimization",
+        description: "Enhance visibility and search ranking.",
+        image: "/assets/bg-s.svg",
+        bgColor: "#33A1FF",
+      },
+      {
+        title: "Custom UI/UX",
+        description: "Tailored experiences for better engagement.",
+        image: "/assets/bg-s.svg",
+        bgColor: "#28A745",
+      },
+      {
+        title: "Scalable Solutions",
+        description: "Future-proof web development strategies.",
+        image: "/assets/bg-s.svg",
+        bgColor: "#9C27B0",
+      },
+    ],
+  },
+  "app-development": {
+    label: "App Solutions",
+    title: "App Development",
+    description:
+      "We create high-quality websites with Next.js, React, and modern technologies.",
+    services: [
+      "CMS Powered Website",
+      "Scalable Web Solution",
+      "Secure Hosting & Deployments",
+      "Dynamic Content Management",
+      "SEO & Performance Optimization",
+      "Custom UI/UX Development",
+    ],
+    whyChooseUs:
+      "We build fully dynamic, CMS-driven websites that put content control in your hands without compromising performance or security.",
+    carouselItems: [
+      {
+        title: "CMS Powered",
+        description: "Easily manage and update your content.",
+        image: "/assets/bg-s.svg",
+        bgColor: "#FFD700",
+      },
+      {
+        title: "Secure Hosting",
+        description: "Reliable and scalable hosting solutions.",
+        image: "/assets/bg-s.svg",
+        bgColor: "#FF5733",
+      },
+      {
+        title: "SEO Optimization",
+        description: "Enhance visibility and search ranking.",
+        image: "/assets/bg-s.svg",
+        bgColor: "#33A1FF",
+      },
+      {
+        title: "Custom UI/UX",
+        description: "Tailored experiences for better engagement.",
+        image: "/assets/bg-s.svg",
+        bgColor: "#28A745",
+      },
+      {
+        title: "Scalable Solutions",
+        description: "Future-proof web development strategies.",
+        image: "/assets/bg-s.svg",
+        bgColor: "#9C27B0",
+      },
+    ],
+  },
+};
+
+const OPTIONS: EmblaOptionsType = { loop: true };
+
+const ServicePage = () => {
+  // Get the dynamic parameter from the URL
+  const params = useParams<{ service: string }>();
+  const serviceName = params.service;
+
+  // Fetch the service data based on the dynamic parameter
+  const serviceData = services[serviceName];
+
+  // If the service doesn't exist, show a 404 page
+  if (!serviceData) {
+    return <p className="text-center py-10">Service not found.</p>;
+  }
+
+  return (
+    <>
+      <section className="w-full">
+        {/* <div className="md:px-28 px-6 pt-28 pb-16 text-white flex flex-col justify-between">
+          <p>{serviceData.label}</p>
+          <div className="flex justify-between flex-col md:flex-row">
+            <div className="flex gap-5">
+              <p className="flex items-end justify-center text-gray-300 text-sm">
+                Our Services
+              </p>
+              <div className="grid grid-cols-2 gap-6 text-sm">
+                {serviceData.services.map((service, index) => (
+                  <p
+                    key={index}
+                    className="flex items-center gap-1 font-normal"
+                  >
+                    <FiCheck />
+                    {service}
+                  </p>
+                ))}
+              </div>
+            </div>
+
+            <h1 className="text-5xl md:text-7xl font-normal md:text-end">{serviceData.title}</h1>
+          </div>
+        </div> */}
+        <div className="md:px-28 px-6 pt-28 pb-16 text-white">
+          <div className="flex flex-col justify-between gap-10 md:gap-64">
+            <p>{serviceData.label}</p>
+            <div className="flex justify-between flex-col md:flex-row gap-10">
+              <div className="flex flex-col md:flex-row gap-5">
+                <p className="flex items-end md:justify-center text-gray-300 text-sm">
+                  Our Services
+                </p>
+                <div className="grid grid-cols-2 gap-6 text-sm">
+                  {serviceData.services.map((service, index) => (
+                    <p
+                      key={index}
+                      className="flex items-center gap-1 font-normal"
+                    >
+                      <FiCheck />
+                      {service}
+                    </p>
+                  ))}
+                </div>
+              </div>
+              <h1 className="text-5xl md:text-7xl font-normal md:text-end">{serviceData.title}</h1>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-t-3xl px-6 md:px-28 pt-10 md:pt-16">
+          <div className="flex flex-col md:flex-row w-full h-full gap-5">
+            {/* Left Section - Headline & Paragraph */}
+            <div className="md:w-1/3 flex flex-col md:pt-4">
+              <h2 className="text-2xl font-semibold pb-4">Why Choose Us</h2>
+              <p className="text-base text-gray-700">
+                {serviceData.whyChooseUs}
+              </p>
+            </div>
+
+            {/* Right Section - Slider */}
+            <div className="md:w-2/3">
+              <EmblaCarousel
+                slides={serviceData.carouselItems}
+                options={OPTIONS}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};
+
+export default ServicePage;

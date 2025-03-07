@@ -4,7 +4,7 @@ const reviews = [
   {
     name: "Chandan Baruah",
     username: "CEO & Founder",
-    body: "Collaborating with Alterera, we are also getting new, innovative ideas that we could implement from our side to improve our business.",
+    body: "Collaborating with Alterera Networks, we are also getting new, innovative ideas that we could implement from our side to improve our business. Highly recommended.",
     img: "/assets/projects/xplora_ai.jpg",
   },
   {
@@ -50,7 +50,7 @@ const ReviewCard = ({
 
 export function Testimonials() {
   return (
-    <section className="bg-white px-6 md:px-16 py-10">
+    <section className="bg-white px-6 md:px-28 py-10">
       <div>
         <h1 className="text-4xl font-bold pb-2">Testimonials</h1>
         <p className="md:w-[50%]">

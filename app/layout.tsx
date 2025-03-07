@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
+import { Nav } from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import NextTopLoader from 'nextjs-toploader';
 
 const poppins = Poppins({
   variable: "--font-outfit",
@@ -23,7 +26,11 @@ export default function RootLayout({
       <body
         className={`${poppins.className} antialiased`}
       >
+        <NextTopLoader />
+        <Nav />
+
         {children}
+      <Footer/>
       </body>
     </html>
   );

@@ -3,8 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-// import GradientText from "./ui/gradient-text";
-import { IoMenu, IoClose } from "react-icons/io5"; // Import menu icons
+import { IoMenu, IoClose } from "react-icons/io5";
 import Image from "next/image";
 
 import {
@@ -16,42 +15,40 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
+import { Button } from "./ui/button";
 
 const components: { title: string; href: string; description: string }[] = [
   {
-    title: "Alert Dialog",
-    href: "/docs/primitives/alert-dialog",
+    title: "Locus Pro",
+    href: "#",
     description:
-      "A modal dialog that interrupts the user with important content and expects a response.",
+      "Real estate directory to list, connect, close sales or rentals easily.",
   },
   {
-    title: "Hover Card",
-    href: "/docs/primitives/hover-card",
+    title: "Sociopro",
+    href: "#",
     description:
-      "For sighted users to preview content available behind a link.",
+      "Private social platform that helps to connect, create groups, run business.",
   },
   {
-    title: "Progress",
-    href: "/docs/primitives/progress",
-    description:
-      "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
+    title: "Academy ERP",
+    href: "#",
+    description: "Simplifying daily school operations efficiently.",
   },
   {
-    title: "Scroll-area",
-    href: "/docs/primitives/scroll-area",
-    description: "Visually or semantically separates content.",
+    title: "Leoflex 3",
+    href: "#",
+    description: "An online streaming service platform.",
   },
   {
-    title: "Tabs",
-    href: "/docs/primitives/tabs",
-    description:
-      "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
+    title: "Next CRM",
+    href: "#",
+    description: "Most advance and super fast system to manage your customers.",
   },
   {
-    title: "Tooltip",
-    href: "/docs/primitives/tooltip",
-    description:
-      "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
+    title: "Fastmart",
+    href: "#",
+    description: "Multi-vendor online business solution.",
   },
 ];
 
@@ -75,18 +72,20 @@ export function Nav() {
   return (
     <nav
       className={cn(
-        "fixed top-0 left-0 w-full h-16 flex px-6 md:px-16 py-5 justify-between items-center z-50 transition-all duration-300",
+        "fixed top-0 left-0 w-full h-16 flex px-6 md:px-28 py-5 justify-between items-center z-50 transition-all duration-300",
         isScrolled
           ? "bg-[#F4FAFF]/10 backdrop-blur-lg shadow-md" // Blurred background on scroll
           : "bg-transparent"
       )}
     >
+      <Link href={'/'}>
       <Image
         src={isScrolled ? "/assets/logo/logo-b.svg" : "/assets/logo/logo-w.svg"}
         height={300}
         width={150}
         alt="logo"
-      />
+        />
+      </Link>
 
       {/* Desktop Navigation Menu */}
       <NavigationMenu className="hidden md:flex">
@@ -117,11 +116,11 @@ export function Nav() {
                 <li className="row-span-3">
                   <NavigationMenuLink asChild>
                     <Link
-                      className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
+                      className="flex h-full w-full select-none flex-col text-white font-semibold justify-end rounded-md bg-gradient-to-t from-fuchsia-500 via-red-600 to-orange-400 p-6 no-underline outline-none focus:shadow-md"
                       href="/services/saas-development"
                     >
                       SaaS Development
-                      <p className="text-sm leading-tight text-muted-foreground">
+                      <p className="text-sm font-light text-white leading-tight text-muted-foreground">
                         We provide scalable, reliable, and user focused SaaS
                         solutions.
                       </p>
@@ -132,19 +131,20 @@ export function Nav() {
                   href="/services/web-development"
                   title="Web Development"
                 >
-                  Re-usable components built using Radix UI and Tailwind CSS.
+                  We build fully dynamic websites with full control in your
+                  hands.
                 </ListItem>
                 <ListItem
                   href="/services/app-development"
                   title="App Development"
                 >
-                  How to install dependencies and structure your app.
+                  We build high-performance, cross-platform mobile apps.
                 </ListItem>
                 <ListItem
                   href="/services/devops-services"
                   title="DevOps Services"
                 >
-                  Styles for headings, paragraphs, lists...etc
+                  We help businesses deploy, manage, and optimise softwares.
                 </ListItem>
               </ul>
             </NavigationMenuContent>
@@ -200,12 +200,8 @@ export function Nav() {
       </NavigationMenu>
 
       <div className="flex items-center gap-4">
-        <Link
-          href="/get-started"
-          aria-label="Get Started"
-          className="text-white bg-[#192448] p-2 rounded-sm"
-        >
-          Get Quote
+        <Link href="/get-quote">
+          <Button variant="outline">Get Quote</Button>
         </Link>
 
         {/* Mobile Menu Icon */}
@@ -219,11 +215,11 @@ export function Nav() {
 
       {/* Mobile Navigation Menu */}
       <div
-        className={`fixed top-16 right-0 h-full w-full bg-black transform ${
+        className={`fixed top-16 right-0 h-full w-full bg-white transform ${
           isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
         } transition-transform duration-300 ease-in-out z-40 md:hidden`}
       >
-        <div className="flex flex-col text-white px-6 py-4 gap-5">
+        <div className="flex flex-col text-black px-6 py-4 gap-5">
           <Link href={"/"}>Home</Link>
           <Link href={"/services"}>Services</Link>
           <Link href={"/products"}>Products</Link>
@@ -242,10 +238,11 @@ const ListItem = React.forwardRef<
   return (
     <li>
       <NavigationMenuLink asChild>
-        <a
+        <Link
           ref={ref}
+          href={props.href ?? "#"} // ✅ Ensures href is always valid
           className={cn(
-            "block select-none space-y-1 rounded-md p-3 text-white leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
+            "block select-none space-y-1 rounded-md p-3 text-black leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
             className
           )}
           {...props}
@@ -254,9 +251,10 @@ const ListItem = React.forwardRef<
           <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
             {children}
           </p>
-        </a>
+        </Link>
       </NavigationMenuLink>
     </li>
   );
 });
 ListItem.displayName = "ListItem";
+
