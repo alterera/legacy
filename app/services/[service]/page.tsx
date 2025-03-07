@@ -3,9 +3,11 @@
 import React from "react";
 import { useParams } from "next/navigation";
 import { FiCheck } from "react-icons/fi";
-import EmblaCarousel from "@/components/embla/EmblaCarousel";
+import WhyUs from "@/components/embla/WhyUsSlider";
 import { EmblaOptionsType } from "embla-carousel";
 import "../../embla.css";
+import OurSerivesSlider from "@/components/embla/OurServicesSlider";
+import Image from "next/image";
 
 type CarouselItem = {
   title: string;
@@ -170,6 +172,57 @@ const services: Record<string, ServiceData> = {
   },
 };
 
+const ourServicesData = [
+  {
+    title: "SaaS Development",
+    description:
+      "Simplify and automate complex business logic with custom workflows. Our solutions handle intricate processes, ensuring accuracy, scalability, and efficiency, allowing your SaaS platform to operate smoothly and grow with your needs.",
+    image: "/assets/data.png",
+    bgColor: "#FEE2E2",
+  },
+  {
+    title: "Web Development",
+    description:
+      "Simplify and automate complex business logic with custom workflows. Our solutions handle intricate processes, ensuring accuracy, scalability, and efficiency, allowing your SaaS platform to operate smoothly and grow with your needs.",
+    image: "/assets/data.png",
+    bgColor: "#DBEAFE",
+  },
+  {
+    title: "App Development",
+    description:
+      "Simplify and automate complex business logic with custom workflows. Our solutions handle intricate processes, ensuring accuracy, scalability, and efficiency, allowing your SaaS platform to operate smoothly and grow with your needs.",
+    image: "/assets/data.png",
+    bgColor: "#D1FAE5",
+  },
+];
+
+const howItWorksData = [
+  {
+    icon: "/assets/icons/lightning.png",
+    title: "Plan",
+    description: "Define goals and and plan architecture.",
+    timeline: "1 Week",
+  },
+  {
+    icon: "/assets/icons/lightning.png",
+    title: "Develop",
+    description: "Building robust and scalable SaaS solutions.",
+    timeline: "4-8 Weeks",
+  },
+  {
+    icon: "/assets/icons/lightning.png",
+    title: "Test",
+    description: "Ensuring quality and security of the platform.",
+    timeline: "1 Week",
+  },
+  {
+    icon: "/assets/icons/lightning.png",
+    title: "Launch",
+    description: "Deploying your SaaS solution seamlessly.",
+    timeline: "Ongoing",
+  },
+];
+
 const OPTIONS: EmblaOptionsType = { loop: true };
 
 const ServicePage = () => {
@@ -188,29 +241,6 @@ const ServicePage = () => {
   return (
     <>
       <section className="w-full">
-        {/* <div className="md:px-28 px-6 pt-28 pb-16 text-white flex flex-col justify-between">
-          <p>{serviceData.label}</p>
-          <div className="flex justify-between flex-col md:flex-row">
-            <div className="flex gap-5">
-              <p className="flex items-end justify-center text-gray-300 text-sm">
-                Our Services
-              </p>
-              <div className="grid grid-cols-2 gap-6 text-sm">
-                {serviceData.services.map((service, index) => (
-                  <p
-                    key={index}
-                    className="flex items-center gap-1 font-normal"
-                  >
-                    <FiCheck />
-                    {service}
-                  </p>
-                ))}
-              </div>
-            </div>
-
-            <h1 className="text-5xl md:text-7xl font-normal md:text-end">{serviceData.title}</h1>
-          </div>
-        </div> */}
         <div className="md:px-28 px-6 pt-28 pb-16 text-white">
           <div className="flex flex-col justify-between gap-10 md:gap-64">
             <p>{serviceData.label}</p>
@@ -231,7 +261,9 @@ const ServicePage = () => {
                   ))}
                 </div>
               </div>
-              <h1 className="text-5xl md:text-7xl font-normal md:text-end">{serviceData.title}</h1>
+              <h1 className="text-5xl md:text-7xl font-normal md:text-end">
+                {serviceData.title}
+              </h1>
             </div>
           </div>
         </div>
@@ -248,11 +280,75 @@ const ServicePage = () => {
 
             {/* Right Section - Slider */}
             <div className="md:w-2/3">
-              <EmblaCarousel
-                slides={serviceData.carouselItems}
-                options={OPTIONS}
-              />
+              <WhyUs slides={serviceData.carouselItems} options={OPTIONS} />
             </div>
+          </div>
+
+          <div className="h-36 mt-10">
+            <video
+              className="w-full h-full object-cover rounded-xl"
+              autoPlay
+              loop
+              muted
+              playsInline
+            >
+              <source src="/assets/videos/about-l.mp4" type="video/mp4" />
+            </video>
+          </div>
+
+          <div className="py-10">
+            <p className="text-xs">Check Out</p>
+            <h1 className="text-4xl font-medium py-5">Our Services</h1>
+            <hr className="pb-10 w-52" />
+            <OurSerivesSlider slides={ourServicesData} options={OPTIONS} />
+          </div>
+
+          <div className="py-10">
+            <h1 className="text-4xl font-medium pb-2">How it Works</h1>
+            <p className="pb-10">A streamlined process for SaaS success.</p>
+
+            <div className="flex flex-col md:flex-row justify-between gap-5">
+              {howItWorksData.map((work, i) => (
+                <div key={i} className="hover:shadow-md w-full p-5 border rounded-xl flex flex-col gap-3">
+                  <Image
+                    src={work.icon}
+                    height={40}
+                    width={40}
+                    alt={work.title}
+                    className="bg-gray-300 p-2 rounded-full"
+                  />
+                  <h1 className="font-medium text-2xl">{work.title}</h1>
+                  <p className="text-sm">{work.description}</p>
+                  <p className="text-sm bg-gray-200 px-4 w-fit rounded-2xl">Timeline: {work.timeline}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="py-10 flex justify-between gap-5">
+            <div>
+              <span>Strategy</span>
+              <h1>SaaS Roadmap</h1>
+              <p>A well-defined strategy is crucial for a successful SaaS product. Our roadmap includes:</p>
+              <ul>
+                <li>Research: Understanding industry trends, customer needs, and competitors.</li>
+                <li>Research: Understanding industry trends, customer needs, and competitors.</li>
+                <li>Research: Understanding industry trends, customer needs, and competitors.</li>
+                <li>Research: Understanding industry trends, customer needs, and competitors.</li>
+                <li>Research: Understanding industry trends, customer needs, and competitors.</li>
+              </ul>
+              <p>With a robust strategy, we help you minimize risks, optimize costs, and accelerate time to market.</p>
+            </div>
+            <div><video
+              className="w-full h-full object-cover rounded-xl"
+              autoPlay
+              loop
+              muted
+              playsInline
+            >
+              <source src="/assets/videos/about-l.mp4" type="video/mp4" />
+            </video></div>
+            <div>2</div>
           </div>
         </div>
       </section>

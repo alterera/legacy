@@ -22,23 +22,9 @@ type PropType = {
   options?: EmblaOptionsType;
 }
 
-const EmblaCarousel: React.FC<PropType> = (props) => {
+const WhyUs: React.FC<PropType> = (props) => {
   const { slides, options } = props
   const [emblaRef, emblaApi] = useEmblaCarousel(options, [Autoplay()]);
-  
-
-  // const onNavButtonClick = useCallback((emblaApi: EmblaCarouselType) => {
-  //   const autoplay = emblaApi?.plugins()?.autoplay
-  //   if (!autoplay) return
-
-  //   const resetOrStop =
-  //     autoplay.options.stopOnInteraction === false
-  //       ? autoplay.reset
-  //       : autoplay.stop
-
-  //   resetOrStop()
-  // }, [])
-
   const { selectedIndex, scrollSnaps, onDotButtonClick } = useDotButton(
     emblaApi
   )
@@ -86,4 +72,4 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
   )
 }
 
-export default EmblaCarousel
+export default WhyUs
