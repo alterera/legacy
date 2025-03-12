@@ -7,12 +7,7 @@ import CountUp from "./ui/count-up";
 import Image from "next/image";
 // import Spline from "@splinetool/react-spline/next";
 
-// interface CardProps {
-//   title: string;
-//   description: string;
-//   variant?: "light" | "dark";
-//   className?: string;
-// }
+
 
 const Hero = () => {
   return (

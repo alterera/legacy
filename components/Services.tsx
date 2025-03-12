@@ -72,7 +72,7 @@ const Services = ({ className }: { className?: string }) => {
         <div className="w-full md:w-[60%] space-y-6">
           {services.map((service, index) => (
             <Link href={service.link} key={index} className="block group">
-              <div className="flex flex-col md:flex-row md:items-center gap-4 p-4 rounded-xl transition transform ">
+              <div className="flex flex-col md:flex-row md:items-center gap-4 md:p-4 rounded-xl transition transform ">
                 {/* Image */}
                 <Image
                   src={service.image}
