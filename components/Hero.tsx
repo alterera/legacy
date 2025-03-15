@@ -13,7 +13,7 @@ const Hero = () => {
   return (
     <section className="flex bg-[#192448] flex-col gap-8 md:justify-between px-6 md:px-28 py-10 md:py-28 pt-24 relative text-white">
       <div className="absolute inset-0 w-full h-full md:flex hidden">
-        {/* <Spline scene="https://prod.spline.design/rBQmLEFeaROb20fb/scene.splinecode" /> */}
+      {/* <Spline scene="https://prod.spline.design/gqYk0kZGpZRWTeS5/scene.splinecode" /> */}
       </div>
       {/* bg-blue-500 h-screen   justify-center text-white */}
       <div className="flex flex-col justify-between h-full z-20 gap-20">
@@ -47,13 +47,13 @@ const Hero = () => {
             <div className="flex flex-col md:flex-row gap-4 h-full pb-10 md:pb-0">
               {/* Left Section (Our Services) */}
               <div className="pr-10 flex flex-col justify-end">
-                <p className="text-sm md:text-base mt-auto">Our Services</p>
+                <p className="text-sm md:text-base mt-auto text-gray-400">Our Services</p>
               </div>
 
               {/* Right Section (Services List) */}
               <div className="grid grid-cols-2 gap-8">
                 {HeroData.services.map((service, index) => (
-                  <p key={index} className="flex items-center gap-1 text-sm text-gray-300 font-medium">
+                  <p key={index} className="flex items-center gap-1 text-base text-gray-300 font-normal cursor-pointer hover:text-gray-100">
                     <FiCheck />
                     {service}
                   </p>
@@ -65,7 +65,7 @@ const Hero = () => {
 
           {/* Right Section - Cards */}
           <div className="grid grid-cols-2 gap-4 w-full md:max-w-md">
-            <div className="p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full bg-[#1E2B51] hover:scale-[1.05] transition-all duration-300 cursor-pointer">
+            <div className="p-6 rounded-3xl shadow-lg flex flex-col justify-between aspect-square w-full bg-[#1E2B51] hover:scale-[1.05] transition-all duration-300 cursor-pointer">
               <div className="text-4xl md:text-5xl font-semibold">
                 <CountUp
                   from={0}
@@ -81,7 +81,7 @@ const Hero = () => {
               <p className="text-base md:text-xl">Of Experience</p>
             </div>
 
-            <div className="p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full bg-white hover:scale-[1.05] transition-all duration-300 cursor-pointer">
+            <div className="p-6 rounded-3xl shadow-lg flex flex-col justify-between aspect-square w-full bg-white hover:scale-[1.05] transition-all duration-300 cursor-pointer">
               <div className="flex ">
                 <Image
                   src="/assets/react.svg"
@@ -110,7 +110,7 @@ const Hero = () => {
               </p>
             </div>
 
-            <div className="p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full bg-white hover:scale-[1.05] transition-all duration-300 cursor-pointer">
+            <div className="p-6 rounded-3xl shadow-lg flex flex-col justify-between aspect-square w-full bg-white hover:scale-[1.05] transition-all duration-300 cursor-pointer">
               <div className="text-5xl font-semibold md:text-6xl text-black">
                 <CountUp
                   from={0}
@@ -126,12 +126,12 @@ const Hero = () => {
                 Customer Success Rate after we helped them with software
               </p>
             </div>
-            <div className="p-6 rounded-xl shadow-lg flex flex-col justify-between aspect-square w-full bg-[#00000066] hover:scale-[1.05] transition-all duration-300 cursor-pointer">
+            <div className="p-6 rounded-3xl shadow-lg flex flex-col justify-between aspect-square w-full bg-[#00000066] hover:scale-[1.05] transition-all duration-300 cursor-pointer">
               <div className="text-xs text-center bg-blue-950 px-1  md:px-4 rounded-full">
                 all round support
               </div>
               <div>
-                <p className="text-2xl md:text-lg font-semibold">
+                <p className="text-2xl md:text-lg font-semibold mb-2">
                   Quality Support
                 </p>
                 <span className="hidden md:flex text-xs">

@@ -17,8 +17,49 @@ import Collab from "@/components/Collab";
 type CarouselItem = {
   title: string;
   description: string;
-  image: string;
+  icon: string;
   bgColor: string;
+};
+
+type CoreService = {
+  title: string;
+  description: string;
+  btnTitle: string;
+  btnUrl: string;
+  image: string;
+};
+
+type WorkFlow = {
+  icon: string;
+  title: string;
+  description: string;
+  timeline: string;
+};
+
+type Strategy = {
+  icon: string;
+  title: string;
+  heading: string;
+  description: string;
+  listItems: string[];
+  ending: string;
+};
+
+type VisualData = {
+  title: string;
+  description: string;
+};
+
+type TechStack = {
+  image: string;
+  name: string;
+};
+
+type StackData = {
+  heading: string;
+  description: string;
+  listItems: string[];
+  stacks: TechStack[];
 };
 
 type ServiceData = {
@@ -28,6 +69,11 @@ type ServiceData = {
   services: Array<string>;
   whyChooseUs: string;
   carouselItems: CarouselItem[];
+  coreServices: CoreService[];
+  howItWorks: WorkFlow[];
+  strategies: Strategy;
+  visual: VisualData;
+  techStack: StackData;
 };
 
 const services: Record<string, ServiceData> = {
@@ -50,195 +96,123 @@ const services: Record<string, ServiceData> = {
       {
         title: "CMS Powered",
         description: "Easily manage and update your content.",
-        image: "/assets/bg-s.svg",
+        icon: "Cog",
         bgColor: "#FFD700",
       },
       {
         title: "Secure Hosting",
         description: "Reliable and scalable hosting solutions.",
-        image: "/assets/bg-s.svg",
+        icon: "Cog",
         bgColor: "#FF5733",
       },
       {
         title: "SEO Optimization",
         description: "Enhance visibility and search ranking.",
-        image: "/assets/bg-s.svg",
+        icon: "Cog",
         bgColor: "#33A1FF",
       },
       {
         title: "Custom UI/UX",
         description: "Tailored experiences for better engagement.",
-        image: "/assets/bg-s.svg",
+        icon: "Cog",
         bgColor: "#28A745",
       },
       {
         title: "Scalable Solutions",
         description: "Future-proof web development strategies.",
-        image: "/assets/bg-s.svg",
+        icon: "Cog",
         bgColor: "#9C27B0",
       },
     ],
-  },
-  "web-development": {
-    label: "Web Solutions",
-    title: "Web Development",
-    description:
-      "We create high-quality websites with Next.js, React, and modern technologies.",
-    services: [
-      "CMS Powered Website",
-      "Scalable Web Solution",
-      "Secure Hosting & Deployments",
-      "Dynamic Content Management",
-      "SEO & Performance Optimization",
-      "Custom UI/UX Development",
-    ],
-    whyChooseUs:
-      "We build fully dynamic, CMS-driven websites that put content control in your hands without compromising performance or security.",
-    carouselItems: [
+    coreServices: [
       {
-        title: "CMS Powered",
-        description: "Easily manage and update your content.",
-        image: "/assets/bg-s.svg",
-        bgColor: "#FFD700",
+        title: "Cloud Architecture and Management",
+        description:
+          "The backbone of every successful SaaS platform is a secure, scalable, and efficient cloud infrastructure. We specialise in designing and managing robust cloud solutions to ensure seamless operations, optimised performance, and minimal downtime.",
+        btnTitle: "Learn More",
+        btnUrl: "#",
+        image: "/assets/data.png",
       },
       {
-        title: "Secure Hosting",
-        description: "Reliable and scalable hosting solutions.",
-        image: "/assets/bg-s.svg",
-        bgColor: "#FF5733",
-      },
-      {
-        title: "SEO Optimization",
-        description: "Enhance visibility and search ranking.",
-        image: "/assets/bg-s.svg",
-        bgColor: "#33A1FF",
-      },
-      {
-        title: "Custom UI/UX",
-        description: "Tailored experiences for better engagement.",
-        image: "/assets/bg-s.svg",
-        bgColor: "#28A745",
-      },
-      {
-        title: "Scalable Solutions",
-        description: "Future-proof web development strategies.",
-        image: "/assets/bg-s.svg",
-        bgColor: "#9C27B0",
+        title: "Cloud Architecture and Management 2",
+        description:
+          "The backbone of every successful SaaS platform is a secure, scalable, and efficient cloud infrastructure. We specialise in designing and managing robust cloud solutions to ensure seamless operations, optimised performance, and minimal downtime.",
+        btnTitle: "Learn More",
+        btnUrl: "#",
+        image: "/assets/data.png",
       },
     ],
-  },
-  "app-development": {
-    label: "App Solutions",
-    title: "App Development",
-    description:
-      "We create high-quality websites with Next.js, React, and modern technologies.",
-    services: [
-      "CMS Powered Website",
-      "Scalable Web Solution",
-      "Secure Hosting & Deployments",
-      "Dynamic Content Management",
-      "SEO & Performance Optimization",
-      "Custom UI/UX Development",
-    ],
-    whyChooseUs:
-      "We build fully dynamic, CMS-driven websites that put content control in your hands without compromising performance or security.",
-    carouselItems: [
+    howItWorks: [
       {
-        title: "CMS Powered",
-        description: "Easily manage and update your content.",
-        image: "/assets/bg-s.svg",
-        bgColor: "#FFD700",
+        icon: "Wrench", // Lucide icon name
+        title: "Planning",
+        description: "Strategize for success.",
+        timeline: "1 Week",
       },
       {
-        title: "Secure Hosting",
-        description: "Reliable and scalable hosting solutions.",
-        image: "/assets/bg-s.svg",
-        bgColor: "#FF5733",
+        icon: "Code", // Lucide icon name
+        title: "Development",
+        description: "Code and build efficiently.",
+        timeline: "4-8 Weeks",
       },
       {
-        title: "SEO Optimization",
-        description: "Enhance visibility and search ranking.",
-        image: "/assets/bg-s.svg",
-        bgColor: "#33A1FF",
+        icon: "Bug", // Lucide icon name
+        title: "Testing",
+        description: "Ensure quality and security.",
+        timeline: "1 Week",
       },
       {
-        title: "Custom UI/UX",
-        description: "Tailored experiences for better engagement.",
-        image: "/assets/bg-s.svg",
-        bgColor: "#28A745",
-      },
-      {
-        title: "Scalable Solutions",
-        description: "Future-proof web development strategies.",
-        image: "/assets/bg-s.svg",
-        bgColor: "#9C27B0",
+        icon: "Rocket", // Lucide icon name
+        title: "Deployment",
+        description: "Launch the project successfully.",
+        timeline: "Ongoing",
       },
     ],
+    strategies: {
+      icon: "GiRecycle",
+      title: "Strategy",
+      heading: "SaaS Roadmap",
+      description:
+        "A well-defined strategy is crucial for a successful SaaS product. Our roadmap includes:",
+      listItems: ["List 1", "List 2"],
+      ending:
+        "With a robust strategy, we help you minimize risks, optimize costs, and accelerate time to market.",
+    },
+    visual: {
+      title: "Growth & Maintenance",
+      description:
+        "Post-launch, we provide continuous monitoring, updates, and support to keep your SaaS running smoothly.",
+    },
+    techStack: {
+      heading: "Tech We Use",
+      description:
+        "We leverage modern frameworks, cloud platforms, and security protocols to ensure a robust SaaS product.",
+      listItems: [
+        "✔️ Scalable Infrastructure",
+        "✔️ Cloud-Native",
+        "✔️ API-First Design",
+        "✔️ Multi-Tenancy Support",
+        "✔️ Security & Compliance",
+      ],
+      stacks: [
+        { image: "/assets/tech/svelte.svg", name: "React" },
+        { image: "/assets/tech/svelte.svg", name: "Node.js" },
+        { image: "/assets/tech/svelte.svg", name: "Tailwind CSS" },
+        { image: "/assets/tech/svelte.svg", name: "Docker" },
+        { image: "/assets/tech/svelte.svg", name: "Firebase" },
+      ],
+    },
   },
 };
-
-const ourServicesData = [
-  {
-    title: "SaaS Development",
-    description:
-      "Simplify and automate complex business logic with custom workflows. Our solutions handle intricate processes, ensuring accuracy, scalability, and efficiency, allowing your SaaS platform to operate smoothly and grow with your needs.",
-    image: "/assets/data.png",
-    bgColor: "#FEE2E2",
-  },
-  {
-    title: "Web Development",
-    description:
-      "Simplify and automate complex business logic with custom workflows. Our solutions handle intricate processes, ensuring accuracy, scalability, and efficiency, allowing your SaaS platform to operate smoothly and grow with your needs.",
-    image: "/assets/data.png",
-    bgColor: "#DBEAFE",
-  },
-  {
-    title: "App Development",
-    description:
-      "Simplify and automate complex business logic with custom workflows. Our solutions handle intricate processes, ensuring accuracy, scalability, and efficiency, allowing your SaaS platform to operate smoothly and grow with your needs.",
-    image: "/assets/data.png",
-    bgColor: "#D1FAE5",
-  },
-];
-
-const howItWorksData = [
-  {
-    icon: "/assets/icons/lightning.png",
-    title: "Plan",
-    description: "Define goals and and plan architecture.",
-    timeline: "1 Week",
-  },
-  {
-    icon: "/assets/icons/lightning.png",
-    title: "Develop",
-    description: "Building robust and scalable SaaS solutions.",
-    timeline: "4-8 Weeks",
-  },
-  {
-    icon: "/assets/icons/lightning.png",
-    title: "Test",
-    description: "Ensuring quality and security of the platform.",
-    timeline: "1 Week",
-  },
-  {
-    icon: "/assets/icons/lightning.png",
-    title: "Launch",
-    description: "Deploying your SaaS solution seamlessly.",
-    timeline: "Ongoing",
-  },
-];
 
 // const OPTIONS: EmblaOptionsType = { loop: true };
 
 const ServicePage = () => {
-  // Get the dynamic parameter from the URL
   const params = useParams<{ service: string }>();
   const serviceName = params.service;
 
-  // Fetch the service data based on the dynamic parameter
   const serviceData = services[serviceName];
 
-  // If the service doesn't exist, show a 404 page
   if (!serviceData) {
     return <p className="text-center py-10">Service not found.</p>;
   }
@@ -305,11 +279,14 @@ const ServicePage = () => {
             </video>
           </div>
 
-          <div className="py-10">
-            <p className="text-xs">Check Out</p>
+          <div className="py-16">
+            {/* <p className="text-xs">Check Out</p> */}
             <h1 className="text-4xl font-medium py-5">Our Services</h1>
             <hr className="pb-10 w-52" />
-            <OurSerivesSlider slides={ourServicesData} options={OPTIONS} />
+            <OurSerivesSlider
+              slides={serviceData.coreServices}
+              options={OPTIONS}
+            />
           </div>
 
           <div className="py-10">
@@ -317,25 +294,25 @@ const ServicePage = () => {
             <p className="pb-10">A streamlined process for SaaS success.</p>
 
             <div className="flex flex-col md:flex-row justify-between gap-5">
-              {howItWorksData.map((work, i) => (
-                <div
-                  key={i}
-                  className="hover:shadow-md w-full p-5 border rounded-xl flex flex-col gap-3"
-                >
-                  <Image
-                    src={work.icon}
-                    height={40}
-                    width={40}
-                    alt={work.title}
-                    className="bg-gray-300 p-2 rounded-full"
-                  />
-                  <h1 className="font-medium text-2xl">{work.title}</h1>
-                  <p className="text-sm">{work.description}</p>
-                  <p className="text-sm bg-gray-200 px-4 w-fit rounded-2xl">
-                    Timeline: {work.timeline}
-                  </p>
-                </div>
-              ))}
+              {serviceData.howItWorks.map((work, i) => {
+                return (
+                  <div
+                    key={i}
+                    className="hover:shadow-md w-full p-5 border rounded-xl flex flex-col gap-3"
+                  >
+                    {/* Dynamic Lucide Icon with Background */}
+                    <div className="bg-gray-100 p-4 rounded-full w-fit">
+                      <Image src={'/assets/icons/star.svg'} height={15} width={15} alt="ast" />
+                    </div>
+
+                    <h1 className="font-medium text-2xl">{work.title}</h1>
+                    <p className="text-sm">{work.description}</p>
+                    <p className="text-sm bg-gray-100 px-4 w-fit rounded-2xl">
+                      Timeline: {work.timeline}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -344,39 +321,19 @@ const ServicePage = () => {
           <div className="md:px-28 px-6 flex flex-col md:flex-row justify-between gap-5">
             <div className="md:w-1/3 border p-8 rounded-2xl bg-white hover:shadow-lg">
               <span className="bg-gray-100 py-2 px-4 rounded-full flex items-center w-fit gap-3 font-semibold mb-5">
-                <GiRecycle color="black" size={20} /> Strategy
+                <GiRecycle color="black" size={20} />
+                {serviceData.strategies.title}
               </span>
-              <h1 className="text-3xl font-semibold">SaaS Roadmap</h1>
-              <p className="py-5">
-                A well-defined strategy is crucial for a successful SaaS
-                product. Our roadmap includes:
-              </p>
-              <ul className="list-disc pl-4 leading-7">
-                <li>
-                  Research: Understanding industry trends, customer needs, and
-                  competitors.
-                </li>
-                <li>
-                  Research: Understanding industry trends, customer needs, and
-                  competitors.
-                </li>
-                <li>
-                  Research: Understanding industry trends, customer needs, and
-                  competitors.
-                </li>
-                <li>
-                  Research: Understanding industry trends, customer needs, and
-                  competitors.
-                </li>
-                <li>
-                  Research: Understanding industry trends, customer needs, and
-                  competitors.
-                </li>
+              <h1 className="text-3xl font-semibold">
+                {serviceData.strategies.heading}
+              </h1>
+              <p className="py-5">{serviceData.strategies.description}</p>
+              <ul className="list-disc leading-7">
+                {serviceData.strategies.listItems.map((item, i) => (
+                  <li key={i} className="flex items-center gap-2"> <FiCheck className="text-blue-500" size={16} /> {item}</li>
+                ))}
               </ul>
-              <p className="pt-10">
-                With a robust strategy, we help you minimize risks, optimize
-                costs, and accelerate time to market.
-              </p>
+              <p className="pt-10">{serviceData.strategies.ending}</p>
             </div>
             <div className="md:w-1/3 relative flex items-center flex-col justify-end overflow-hidden">
               {/* Background Video */}
@@ -394,123 +351,42 @@ const ServicePage = () => {
               {/* Content */}
               <div className="relative m-2 rounded-2xl z-10 text-white p-5">
                 <h1 className="text-2xl md:text-3xl py-5 font-medium border-b-[0.01px] border-slate-50">
-                  Growth & Maintenance
+                  {serviceData.visual.title}
                 </h1>
                 <div className="w-full flex flex-col md:flex-row justify-between py-5 gap-5">
-                  <p className="text-sm">
-                    Post-launch, we provide continuous monitoring, updates, and
-                    support to keep your SaaS running smoothly.
-                  </p>
+                  <p className="text-sm">{serviceData.visual.description}</p>
                 </div>
               </div>
             </div>
 
             <div className="md:w-1/3 rounded-2xl border bg-white p-6">
-              <div className="grid grid-cols-3 grid-rows-3 gap-3 pb-2">
-                <div className="bg-gray-50 hover:bg-gray-100 flex flex-col items-center gap-2 py-4 rounded-md">
-                  <Image
-                    src="/assets/tech/svelte.svg"
-                    alt="svelte"
-                    width={30}
-                    height={30}
-                    className=""
-                  />
-                  <p className="text-sm">Svelte</p>
-                </div>
-                <div className="bg-gray-50 hover:bg-gray-100 flex flex-col items-center gap-2 py-4 rounded-md">
-                  <Image
-                    src="/assets/tech/svelte.svg"
-                    alt="svelte"
-                    width={30}
-                    height={30}
-                    className=""
-                  />
-                  <p className="text-sm">Svelte</p>
-                </div>
-                <div className="bg-gray-50 hover:bg-gray-100 flex flex-col items-center gap-2 py-4 rounded-md">
-                  <Image
-                    src="/assets/tech/svelte.svg"
-                    alt="svelte"
-                    width={30}
-                    height={30}
-                    className=""
-                  />
-                  <p className="text-sm">Svelte</p>
-                </div>
-                <div className="bg-gray-50 hover:bg-gray-100 flex flex-col items-center gap-2 py-4 rounded-md">
-                  <Image
-                    src="/assets/tech/svelte.svg"
-                    alt="svelte"
-                    width={30}
-                    height={30}
-                    className=""
-                  />
-                  <p className="text-sm">Svelte</p>
-                </div>
-                <div className="bg-gray-50 hover:bg-gray-100 flex flex-col items-center gap-2 py-4 rounded-md">
-                  <Image
-                    src="/assets/tech/svelte.svg"
-                    alt="svelte"
-                    width={30}
-                    height={30}
-                    className=""
-                  />
-                  <p className="text-sm">Svelte</p>
-                </div>
-                <div className="bg-gray-50 hover:bg-gray-100 flex flex-col items-center gap-2 py-4 rounded-md">
-                  <Image
-                    src="/assets/tech/svelte.svg"
-                    alt="svelte"
-                    width={30}
-                    height={30}
-                    className=""
-                  />
-                  <p className="text-sm">Svelte</p>
-                </div>
-                <div className="bg-gray-50 hover:bg-gray-100 flex flex-col items-center gap-2 py-4 rounded-md">
-                  <Image
-                    src="/assets/tech/svelte.svg"
-                    alt="svelte"
-                    width={30}
-                    height={30}
-                    className=""
-                  />
-                  <p className="text-sm">Svelte</p>
-                </div>
-                <div className="bg-gray-50 hover:bg-gray-100 flex flex-col items-center gap-2 py-4 rounded-md">
-                  <Image
-                    src="/assets/tech/svelte.svg"
-                    alt="svelte"
-                    width={30}
-                    height={30}
-                    className=""
-                  />
-                  <p className="text-sm">Svelte</p>
-                </div>
-                <div className="bg-gray-50 hover:bg-gray-100 flex flex-col items-center gap-2 py-4 rounded-md">
-                  <Image
-                    src="/assets/tech/svelte.svg"
-                    alt="svelte"
-                    width={30}
-                    height={30}
-                    className=""
-                  />
-                  <p className="text-sm">Svelte</p>
-                </div>
+              <div className="grid grid-cols-3 gap-3 pb-2">
+                {serviceData.techStack.stacks.map((stack, i) => (
+                  <div
+                    key={i}
+                    className="bg-gray-50 hover:bg-gray-100 flex flex-col items-center gap-2 py-4 rounded-md h-[110px] justify-center"
+                  >
+                    <Image
+                      src={stack.image}
+                      alt={stack.name}
+                      width={30}
+                      height={30}
+                      className=""
+                    />
+                    <p className="text-sm text-center">{stack.name}</p>
+                  </div>
+                ))}
               </div>
 
               <div>
-                <h1 className="text-2xl font-semibold py-4">Tech We Use</h1>
-                <p className="">
-                  We leverage modern frameworks, cloud platforms, and security
-                  protocols to ensure a robust SaaS product.
-                </p>
+                <h1 className="text-2xl font-semibold py-4">
+                  {serviceData.techStack.heading}
+                </h1>
+                <p className="">{serviceData.techStack.description}</p>
                 <ul className="py-4 leading-7">
-                  <li>✔️ Scalable Infrastructure</li>
-                  <li>✔️ Cloud-Native</li>
-                  <li>✔️ API-First Design</li>
-                  <li>✔️ Multi-Tenancy Support</li>
-                  <li>✔️ Security & Compliance</li>
+                  {serviceData.techStack.listItems.map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -520,7 +396,6 @@ const ServicePage = () => {
         <Statics />
         <Collab />
 
-        
         {/* <div className="bg-white py-20">
           <EmblaCarousel slides={SLIDES} options={OPTIONS} />
         </div> */}

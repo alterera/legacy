@@ -59,12 +59,14 @@
     height: var(--slide-height);
     user-select: none;
   }
+
   .embla__controls {
     display: grid;
     grid-template-columns: auto 1fr;
     justify-content: space-between;
     gap: 1.2rem;
   }
+
   .embla__buttons {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -138,7 +140,8 @@
   }
   .embla__dot--selected:after {
     box-shadow: inset 0 0 0 0.2rem var(--text-body);
-    background-color: red;
+    background: rgb(94,25,133);
+background: radial-gradient(circle, rgba(94,25,133,1) 0%, rgba(9,121,99,1) 100%);
 
   }
 
@@ -169,13 +172,13 @@
   .embla__progress {
     border-radius: 1.8rem;
     box-shadow: inset 0 0 0 0.2rem var(--detail-medium-contrast);
-    background-color: var(--background-site);
+    background-color: green;
     position: relative;
     height: 0.6rem;
     justify-self: flex-end;
     align-self: center;
-    width: 13rem;
-    max-width: 90%;
+    width: 100%;
+    max-width: 100%;
     overflow: hidden;
   }
   .embla__progress__bar {
@@ -190,11 +193,13 @@
   .embla__controls {
     grid-template-columns: auto 1fr auto;
   }
+  
   .embla__progress {
     justify-self: center;
     transition: opacity 0.3s ease-in-out;
-    width: 8rem;
+    width: 100%;
   }
+
   .embla__progress--hidden {
     opacity: 0;
   }
@@ -252,4 +257,24 @@
     grid-template-columns: repeat(2, 1fr);
     gap: 0.6rem;
     align-items: center;
+  }
+
+  .embla__slide__3 {
+    min-width: 0;
+    flex: 0 0 var(--slide-size);
+    padding-left: var(--slide-spacing);
+    /* border: 1px solid black; */
+  }
+
+  @media (min-width: 750px) {
+    .embla__slide__3 {
+      flex: 0 0 var(--slide-size-sm);
+      padding-left: var(--slide-spacing-sm);
+    }
+  }
+  @media (min-width: 1200px) {
+    .embla__slide__3 {
+      flex: 0 0 var(--slide-size-lg);
+      padding-left: var(--slide-spacing-lg);
+    }
   }

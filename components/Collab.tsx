@@ -6,12 +6,20 @@ import { BsArrowRight } from "react-icons/bs";
 
 const Collab = () => {
   return (
-    <section className="w-full flex items-center justify-center text-black px-2 pt-2 overflow-hidden bg-white">
-      <div className="flex flex-col items-center text-center py-28 w-full gap-3 rounded-t-md bg-gray-300">
+    <section className="flex items-center justify-center text-black md:px-20 px-2 pt-2 overflow-hidden bg-white">
+      {/* <Ripple /> */}
+      <div
+        className="flex flex-col items-center text-center py-28 w-full gap-3 rounded-t-xl bg-[#F5F5F5]"
+        style={{
+          backgroundImage: `url("/assets/rip.png")`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
         <p className="text-sm font-medium mb-2">Open for collaboration</p>
         <div className="flex flex-col items-center">
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">
-            Book Now to Boost Your Business!
+          <h2 className="text-3xl md:text-6xl font-semibold mb-4">
+            Book Now to Boost Your <br /> Business!
           </h2>
           <p className="text-sm max-w-2xl mb-6">
             Take the First Step Toward Success by Scheduling a Free Consultation

@@ -4,6 +4,7 @@ import "./globals.css";
 import { Nav } from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import NextTopLoader from 'nextjs-toploader';
+import Script from "next/script";
 
 const poppins = Poppins({
   variable: "--font-outfit",
@@ -26,6 +27,10 @@ export default function RootLayout({
       <body
         className={`${poppins.className} antialiased`}
       >
+        <Script
+        src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"
+        strategy="beforeInteractive"
+      />
         <NextTopLoader />
         <Nav />
 

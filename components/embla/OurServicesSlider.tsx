@@ -17,7 +17,8 @@ type PropType = {
     title: string;
     description: string;
     image: string;
-    bgColor: string;
+    btnTitle: string;
+    btnUrl: string;
   }[];
   options?: EmblaOptionsType;
 };
@@ -48,7 +49,7 @@ const OurSerivesSlider: React.FC<PropType> = (props) => {
                   {slide.title}
                 </h1>
                 <p className="text-sm pb-5">{slide.description}</p>
-                <Button>Learn More</Button>
+                <Button>{slide.btnTitle}</Button>
               </div>
 
               {/* Right: Image */}
