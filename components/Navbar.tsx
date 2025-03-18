@@ -57,25 +57,25 @@ const mobileMenu = [
     title: "SaaS Development",
     url: "/services/saas-development",
     image: "/assets/saas.png",
-    description: "Lorem ipsum dolor sit amet."
+    description: "Result driven SaaS solutions."
   },
   {
-    title: "SaaS Development",
-    url: "/services/saas-development",
-    image: "/assets/saas.png",
-    description: "Lorem ipsum dolor sit amet."
+    title: "Web Development",
+    url: "/services/web-development",
+    image: "/assets/desktop.png",
+    description: "Dynamic content based websites."
   },
   {
-    title: "SaaS Development",
-    url: "/services/saas-development",
-    image: "/assets/saas.png",
-    description: "Lorem ipsum dolor sit amet."
+    title: "DevOps Solutions",
+    url: "/services/devops-solutions",
+    image: "/assets/data.png",
+    description: "Cloud scalable secure architecture."
   },
   {
-    title: "SaaS Development",
-    url: "/services/saas-development",
-    image: "/assets/saas.png",
-    description: "Lorem ipsum dolor sit amet."
+    title: "App Development",
+    url: "/services/app-development",
+    image: "/assets/app.png",
+    description: "Cross platform mobile solutions."
   },
 ];
 

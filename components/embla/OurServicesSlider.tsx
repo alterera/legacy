@@ -40,12 +40,12 @@ const OurSerivesSlider: React.FC<PropType> = (props) => {
         <div className="flex">
           {slides.map((slide, i) => (
             <div
-              className="embla__slide_2 flex flex-col md:flex-row items-center mx-1 bg-slate-50 rounded-2xl h-full"
+              className="embla__slide_2 flex flex-col md:flex-row items-center mx-1 bg-slate-50 rounded-2xl h-fit"
               key={i}
             >
               {/* Left: Text Content */}
               <div className="md:w-1/2 p-10">
-                <h1 className="font-medium text-gray-700 text-3xl pb-5">
+                <h1 className="font-medium text-gray-700 text-2xl md:text-3xl pb-5">
                   {slide.title}
                 </h1>
                 <p className="text-sm pb-5">{slide.description}</p>
@@ -65,8 +65,7 @@ const OurSerivesSlider: React.FC<PropType> = (props) => {
             </div>
           ))}
         </div>
-
-        <div className="embla__controls md:ml-1 pt-4 md:pt-0 absolute bottom-3 right-3">
+        <div className="embla__controls md:ml-1 pt-4 md:pt-0 absolute bottom-3 right-0">
           <div className="embla__buttons">
             <PrevButton
               onClick={onPrevButtonClick}
@@ -78,6 +77,7 @@ const OurSerivesSlider: React.FC<PropType> = (props) => {
             />
           </div>
         </div>
+
       </div>
     </section>
   );
