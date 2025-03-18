@@ -138,22 +138,22 @@ const Page = () => {
 
   return (
     <section className="w-full">
-      <div className="px-6 md:px-28 py-10 md:pt-28 md:pb-20 pt-24 text-gray-100 flex flex-col gap-10">
+      <div className="px-6 md:px-28 py-10 md:pt-36 md:pb-20 pt-28 text-gray-100 flex flex-col gap-10">
         <div className="flex justify-between pb-10 flex-col md:flex-row">
           <div className="flex flex-col gap-5">
             <div className="flex items-center gap-5">
-              <div className="w-10 bg-white h-[1px]"></div>
+              <div className="w-10 bg-white/40 h-[1px]"></div>
               <p className="">Get Started</p>
             </div>
-            <p className="text-gray-300 font-medium">
+            <p className="text-white/60 font-medium">
               Estimate time to complete: 2-3 minutes
             </p>
           </div>
 
-          <div className="flex gap-5 pt-8">
-            <p>
+          <div className="flex gap-5 pt-8 font-medium text-white/80">
+            <p className="">
               Selected Services:{" "}
-              <span className="font-medium">{selectedServices.length}</span>
+              <span className="font-medium text-white">{selectedServices.length}</span>
             </p>
             <span className="text-gray-200/30">|</span>
             <p>
@@ -164,14 +164,14 @@ const Page = () => {
 
         <div className="flex flex-col md:flex-row gap-10 ">
           <div className="md:w-1/2">
-            <h1 className="text-5xl md:text-6xl mb-8">
+            <h1 className="text-3xl font-medium text-white md:text-6xl lg:text-7xl leading-tight pb-5">
               Let&apos;s Build Your Next{" "}
               <span className="relative">
                 Project
                 <div className="absolute -bottom-2 left-0 h-1 w-full bg-white/20"></div>
               </span>
             </h1>
-            <p className="py-5">
+            <p className="py-5 text-white/80 font-medium">
               Tell us about your project and we&apos;ll help you bring it to
               life with our expertise in digital solutions.
             </p>
@@ -210,7 +210,7 @@ const Page = () => {
         </div>
       </div>
 
-      <div className="bg-white rounded-t-3xl relative">
+      <div className="bg-white rounded-t-[2rem] relative">
         <div className="flex justify-center gap-4 py-2 px-3 rounded-xl absolute top-0 bg-white left-1/2 -translate-x-1/2 -translate-y-1/2 shadow-md">
           {Array.from({ length: 4 }).map((_, index) => (
             <div

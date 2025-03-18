@@ -12,9 +12,12 @@ const categories = ["All Work", "Web Development", "SaaS Development"];
 const industries = [
   "All Industries",
   "IT Services",
-  "Gaming",
   "Retail",
-  "Manufacturing",
+  "Hospitality",
+  "B2C SaaS",
+  "Education",
+  "Healthcare",
+  
 ];
 
 interface Project {
@@ -63,8 +66,8 @@ const Page = () => {
 
   return (
     <section className="w-full">
-      <div className="md:px-28 px-6 pt-28 pb-16 text-white">
-        <div className="flex flex-col justify-between gap-10 md:gap-64">
+      <div className="md:px-28 px-6 pt-36 pb-16 text-white">
+        <div className="flex flex-col justify-between gap-10 md:gap-48">
           <p className="text-white/80 font-medium">
             We deliver results that matter.
           </p>
@@ -73,7 +76,7 @@ const Page = () => {
               <p className="flex items-end md:justify-center text-gray-300 text-sm">
                 Industries
               </p>
-              <div className="grid grid-cols-2 gap-6 text-base font-normal">
+              <div className="grid grid-cols-2 gap-4 gap-x-20 text-base font-medium">
                 {industries.slice(1).map((industry, index) => (
                   <p
                     key={index + 1}
@@ -85,12 +88,12 @@ const Page = () => {
                 ))}
               </div>
             </div>
-            <h1 className="text-5xl md:text-7xl md:text-end">Our Works</h1>
+            <h1 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl md:text-end">Our Works</h1>
           </div>
         </div>
       </div>
 
-      <div className="rounded-t-3xl bg-white">
+      <div className="rounded-t-[2rem] bg-white">
         <div className="relative flex py-16 md:px-16 px-6 gap-10">
           {/* Left Sidebar */}
           <aside className="hidden md:block w-1/5 sticky top-5 overflow-y-auto">
@@ -153,8 +156,8 @@ const Page = () => {
                       src={project.image}
                       // src={'/assets/projects/indic.png'}
                       alt={project.title}
-                      height={100}
-                      width={500}
+                      height={300}
+                      width={600}
                       className="w-full h-80 object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 shadow-2xl"></div>

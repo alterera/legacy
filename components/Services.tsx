@@ -71,8 +71,8 @@ const Services = ({ className }: { className?: string }) => {
             </h1>
             <div className="w-full flex flex-col md:flex-row justify-between py-5 gap-5">
               <p className="text-sm">
-                We provide scalable, reliable, and user-focused SaaS solutions
-                that deliver real results and set your business apart.
+                We provide scalable, reliable, & user-focused SaaS solutions
+                that deliver real results & set your business apart.
               </p>
               <Link href={"/services/saas-development"}>
                 <Button variant="outline" className="text-black w-fit">
@@ -100,7 +100,7 @@ const Services = ({ className }: { className?: string }) => {
                 {/* Text Content */}
                 <div className="flex justify-between w-full items-center">
                   <div>
-                    <h3 className="text-2xl font-semibold text-gray-900 group-hover:text-blue-600 transition">
+                    <h3 className="text-2xl font-semibold text-gray-900 transition">
                       {service.title}
                     </h3>
                     <p className="text-gray-600 text-sm">

@@ -52,6 +52,33 @@ const components: { title: string; href: string; description: string }[] = [
   },
 ];
 
+const mobileMenu = [
+  {
+    title: "SaaS Development",
+    url: "/services/saas-development",
+    image: "/assets/saas.png",
+    description: "Lorem ipsum dolor sit amet."
+  },
+  {
+    title: "SaaS Development",
+    url: "/services/saas-development",
+    image: "/assets/saas.png",
+    description: "Lorem ipsum dolor sit amet."
+  },
+  {
+    title: "SaaS Development",
+    url: "/services/saas-development",
+    image: "/assets/saas.png",
+    description: "Lorem ipsum dolor sit amet."
+  },
+  {
+    title: "SaaS Development",
+    url: "/services/saas-development",
+    image: "/assets/saas.png",
+    description: "Lorem ipsum dolor sit amet."
+  },
+];
+
 export function Nav() {
   const [lastScrollY, setLastScrollY] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
@@ -88,23 +115,22 @@ export function Nav() {
   }, [lastScrollY]);
 
   // const isHomePage = pathname === "/";
-  const navBg = lastScrollY === 0 ? "bg-transparent text-white" : "bg-white text-black";
+  const navBg =
+    lastScrollY === 0
+      ? "bg-transparent text-white"
+      : "bg-white text-black shadow-md";
 
   return (
     <nav
       className={cn(
-        "fixed top-0 left-0 w-full h-16 md:h-20 flex px-6 md:px-28 py-5 justify-between items-center z-50 transition-all duration-300 shadow-md",
+        "fixed top-0 left-0 w-full h-16 md:h-20 flex px-6 md:px-28 py-5 justify-between items-center z-50 transition-all duration-300",
         navBg,
         !isVisible ? "-translate-y-full" : "translate-y-0"
       )}
     >
       <Link href={"/"}>
         <Image
-          src={
-            lastScrollY === 0
-              ? "/logo-white.svg"
-              : "/logo-black.svg"
-          }
+          src={lastScrollY === 0 ? "/logo-white.svg" : "/logo-black.svg"}
           height={300}
           width={200}
           alt="logo"
@@ -240,19 +266,14 @@ export function Nav() {
 
       {/* Mobile Navigation Menu */}
       <div
-        className={`fixed top-0 right-0 h-screen w-full bg-white shadow-lg transform ${
+        className={`fixed top-0 right-0 h-screen w-full bg-white transform ${
           isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
         } transition-transform duration-300 ease-in-out z-50 md:hidden`}
       >
         {/* Logo + Close Button */}
-        <div className="flex items-center justify-between px-6 py-4 border-b bg-white">
+        <div className="flex items-center justify-between px-6 py-4 bg-white">
           <Link href="/">
-            <Image
-              src="/assets/logo/logo-b.svg"
-              height={40}
-              width={120}
-              alt="Logo"
-            />
+            <Image src="/logo-black.svg" height={80} width={160} alt="Logo" />
           </Link>
           <button onClick={toggleMobileMenu} className="text-gray-700">
             <IoClose size={24} />
@@ -261,7 +282,7 @@ export function Nav() {
 
         {/* Navigation Links */}
         <div className="flex flex-col px-6 py-4 text-gray-900 bg-white">
-          <Link href="/" className="py-3" onClick={toggleMobileMenu}>
+          <Link href="/" className="py-5" onClick={toggleMobileMenu}>
             Home
           </Link>
           <hr />
@@ -269,7 +290,7 @@ export function Nav() {
           {/* Services Dropdown */}
           <button
             onClick={toggleServicesDropdown}
-            className="flex justify-between items-center w-full py-3 focus:outline-none"
+            className="flex justify-between items-center w-full py-5 focus:outline-none"
           >
             <span>Services</span>
             <IoChevronDown
@@ -279,48 +300,40 @@ export function Nav() {
           </button>
 
           {isServicesOpen && (
-            <div className="pl-4 flex flex-col text-sm text-gray-700 bg-white">
+            <div className="pl-2 flex flex-col text-sm text-gray-700 bg-white">
+              {mobileMenu.map((menu, i) => (
               <Link
-                href="/services/saas-development"
-                className="py-2"
+                href={menu.url}
+                className="pb-5 flex items-center gap-2"
                 onClick={toggleMobileMenu}
+                key={i}
               >
-                SaaS Development
+                <Image
+                  src={menu.image}
+                  height={40}
+                  width={40}
+                  alt={menu.url}
+                  className="aspect-square rounded-md"
+                />
+                <div>
+                  <h1 className="font-medium">{menu.title}</h1>
+                  <p className="text-sm">{menu.description}</p>
+                </div>
               </Link>
-              <Link
-                href="/services/web-development"
-                className="py-2"
-                onClick={toggleMobileMenu}
-              >
-                Web Development
-              </Link>
-              <Link
-                href="/services/app-development"
-                className="py-2"
-                onClick={toggleMobileMenu}
-              >
-                App Development
-              </Link>
-              <Link
-                href="/services/devops-services"
-                className="py-2"
-                onClick={toggleMobileMenu}
-              >
-                DevOps Services
-              </Link>
+              ))}
             </div>
           )}
           <hr />
 
-          <Link href="/products" className="py-3" onClick={toggleMobileMenu}>
+          <Link href="/products" className="py-5" onClick={toggleMobileMenu}>
             Products
           </Link>
           <hr />
-          <Link href="/portfolio" className="py-3" onClick={toggleMobileMenu}>
+          <Link href="/portfolio" className="py-5" onClick={toggleMobileMenu}>
             Portfolio
           </Link>
           <hr />
-          <Link href="/contact" className="py-3" onClick={toggleMobileMenu}>
+          <Link href="/contact" className="py-5" onClick={toggleMobileMenu}>
             Contact Us
           </Link>
         </div>

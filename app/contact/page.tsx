@@ -33,16 +33,16 @@ const contactTabs = [
 const page = () => {
   return (
     <section className="w-full">
-      <div className="md:px-28 px-6 pt-20 pb-16 text-white">
-        <div className="flex flex-col py-10 justify-between gap-10 md:gap-52">
+      <div className="md:px-28 px-6 pt-24 pb-10 text-white">
+        <div className="flex flex-col py-10 justify-between gap-10 md:gap-48">
           <p className="font-medium text-white/80">Contact Us</p>
-          <div className="flex flex-col md:flex-row gap-32">
-            <div className="">
+          <div className="flex flex-col md:flex-row gap-16 md:gap-48">
+            <div className="md:w-2/3">
               <h1 className="text-5xl md:text-7xl font-normal mb-4">
                 Let&apos;s Start a <br />
                 Conversation
               </h1>
-              <p>
+              <p className="md:w-[60%] mt-2 text-base md:text-lg text-white/80 lg:text-xl">
                 Have a project in mind? We&apos;d love to hear about it.
                 Let&apos;s discuss how we can help bring your ideas to life.
               </p>
@@ -56,8 +56,8 @@ const page = () => {
         </div>
       </div>
 
-      <div className="rounded-t-3xl bg-white md:px-16 px-6 pt-20 pb-16">
-        <div className="flex justify-between gap-5">
+      <div className="rounded-t-[2rem] bg-white md:px-16 px-6 pt-10 md:pt-20 pb-16">
+        <div className="flex flex-col md:flex-row justify-between gap-5">
           {contactTabs.map((contact, i) => (
             <div
               className="group rounded-2xl bg-gray-50 p-8 w-full transition-all duration-300 hover:bg-[#192448] hover:shadow-xl"
@@ -79,7 +79,7 @@ const page = () => {
         </div>
 
         <div className="mt-10 flex flex-col md:flex-row gap-10">
-          <div className="bg-gray-100 w-full md:w-3/4 p-8 rounded-2xl">
+          <div className="bg-gray-100 w-full md:w-3/4 p-6 rounded-2xl shadow-lg">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
               <div>
                 <h1 className="text-3xl font-semibold mb-2">
@@ -97,15 +97,15 @@ const page = () => {
 
             <div className="pt-10">
               <form action="">
-                <div className="flex justify-between gap-10">
-                  <div className="w-1/2">
+                <div className="flex flex-col md:flex-row justify-between gap-5 md:gap-10">
+                  <div className="md:w-1/2">
                     <Label>Name</Label>
                     <Input
                       className="bg-white py-5"
                       placeholder="Your name"
                     ></Input>
                   </div>
-                  <div className="w-1/2">
+                  <div className="md:w-1/2">
                     <Label>Email</Label>
                     <Input
                       className="bg-white py-5"
@@ -127,7 +127,7 @@ const page = () => {
                     placeholder="Type your message here..."
                   />
                   <p className="text-sm text-muted-foreground pt-2">
-                    Your message will be copied to the support team.
+                    Your message will be copied to the team.
                   </p>
                 </div>
               </form>

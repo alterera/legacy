@@ -43,7 +43,7 @@ const About = () => {
         <div className="flex flex-col md:flex-row gap-10 w-full">
           <div className="flex flex-col justify-between items-start md:w-1/2">
           <div className="flex flex-col gap-5">
-            <h1 className="my-3">
+            <h1 className="my-2">
               <GradientText
                 colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
               >
@@ -56,7 +56,7 @@ const About = () => {
               Solutions For Success.
             </h1>
 
-            <p className=" text-slate-700">
+            <p className="text-[#6B6B6B]">
               Discover the difference with our human-centered approach. Click
               below to learn more about how we can support you on your journey.
             </p>
@@ -99,7 +99,7 @@ const About = () => {
           </div>
 
           <div className="flex flex-col justify-between md:w-1/2">
-            <p className="md:pt-20">
+            <p className="md:pt-20 text-[#6B6B6B]">
               Our team of skilled professionals combines expertise with
               compassion, ensuring the highest quality of products and services.
               We strive to empower every individual who works with us,

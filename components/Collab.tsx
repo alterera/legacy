@@ -24,17 +24,17 @@ const Collab = () => {
           • Open for collaboration
         </GradientText>
         <div className="flex flex-col items-center">
-          <h2 className="text-3xl md:text-6xl font-semibold mb-4">
+          <h2 className="text-3xl md:text-6xl font-medium mb-4 px-2">
             Book Now to Boost Your <br /> Business!
           </h2>
-          <p className="text-sm max-w-2xl mb-6">
+          <p className="text-sm max-w-2xl mb-6 px-3">
             Take the First Step Toward Success by Scheduling a Free Consultation
             Today.
           </p>
         </div>
 
         <Link
-          href="/get-quote"
+          href="/contact"
           aria-label="Get Started with our services"
           className="px-1 bg-[#192448] py-2 rounded-full text-white flex items-center gap-1 hover:bg-[#202d57] transition-all duration-300 hover:scale-[1.02] z-10"
         >

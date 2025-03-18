@@ -17,7 +17,7 @@ const Hero = () => {
       <div className="flex flex-col justify-between h-full z-20 gap-20">
         {/* Header */}
         <header className="flex justify-between flex-col gap-5 md:flex-row w-full h-full">
-          <p className="text-sm md:text-base w-1/3 text-white/80 font-medium">{HeroData.tagline}</p>
+          <p className="text-sm md:text-base md:w-1/3 text-white/80 font-medium">{HeroData.tagline}</p>
           <h1 className="md:text-end text-4xl md:text-7xl font-medium md:w-2/3">
             {HeroData.title}
           </h1>
@@ -88,28 +88,28 @@ const Hero = () => {
               <div className="flex">
                 <Image
                   src="/assets/react.svg"
-                  height={35}
-                  width={35}
+                  height={40}
+                  width={40}
                   alt="react"
-                  className="bg-[#1D1046] rounded-full p-1 border"
+                  className="bg-[#1D1046] rounded-full p-2 border"
                 />
                 <Image
-                  src="/assets/react.svg"
-                  height={35}
-                  width={35}
+                  src="/assets/tech/svelte.svg"
+                  height={40}
+                  width={40}
                   alt="react"
-                  className="bg-[#1D1046] rounded-full p-1 -ml-[8px] border border-white"
+                  className="bg-[#1D1046] rounded-full p-2 -ml-[9px] border border-white"
                 />
                 <Image
-                  src="/assets/react.svg"
-                  height={35}
-                  width={35}
+                  src="/assets/tech/cloudflare.svg"
+                  height={40}
+                  width={40}
                   alt="react"
-                  className="bg-[#1D1046] rounded-full p-1 -ml-[8px] border border-white"
+                  className="bg-[#1D1046] rounded-full p-2 -ml-[9px] border border-white"
                 />
               </div>
 
-              <p className="text-xs text-[#4B5563]">
+              <p className="text-xs md:text-sm text-[#4B5563]">
                 your partner in design excellence
               </p>
             </div>

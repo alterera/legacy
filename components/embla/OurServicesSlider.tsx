@@ -40,7 +40,7 @@ const OurSerivesSlider: React.FC<PropType> = (props) => {
         <div className="flex">
           {slides.map((slide, i) => (
             <div
-              className="embla__slide_2 flex flex-col md:flex-row items-center mx-1 bg-gray-100 rounded-2xl h-full"
+              className="embla__slide_2 flex flex-col md:flex-row items-center mx-1 bg-slate-50 rounded-2xl h-full"
               key={i}
             >
               {/* Left: Text Content */}

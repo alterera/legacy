@@ -18,6 +18,8 @@ import {
   PortableTextComponents,
   PortableTextComponentProps,
 } from "@portabletext/react";
+import GradientText from "@/components/ui/gradient-text";
+import { Clock } from "lucide-react";
 
 type CarouselItem = {
   title: string;
@@ -180,19 +182,19 @@ const ServicePage = () => {
   return (
     <>
       <section className="w-full">
-        <div className="md:px-28 px-6 pt-28 pb-16 text-white">
-          <div className="flex flex-col justify-between gap-10 md:gap-64">
+        <div className="md:px-28 px-6 pt-36 pb-16 text-white">
+          <div className="flex flex-col justify-between gap-10 md:gap-48">
             <p className="text-white/80 font-medium">{serviceData.label}</p>
             <div className="flex justify-between flex-col md:flex-row gap-10">
               <div className="flex flex-col md:flex-row gap-5">
                 <p className="flex items-end md:justify-center text-gray-300 text-sm">
                   Our Services
                 </p>
-                <div className="grid grid-cols-2 gap-6 cursor-pointer">
+                <div className="grid grid-cols-2 gap-4 md:gap-x-20 text-sm md:text-base font-medium cursor-pointer">
                   {serviceData.services.map((service, index) => (
                     <p
                       key={index}
-                      className="flex items-center gap-1 font-normal text-white/80 hover:text-white"
+                      className="flex items-center gap-1 text-white/80 hover:text-white"
                     >
                       <FiCheck />
                       {service}
@@ -200,19 +202,19 @@ const ServicePage = () => {
                   ))}
                 </div>
               </div>
-              <h1 className="text-5xl md:text-7xl font-normal md:text-end">
+              <h1 className="md:text-end text-5xl font-normal text-white md:w-[60%] md:text-6xl lg:text-right lg:text-7xl xl:text-8xl">
                 {serviceData.title}
               </h1>
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-t-3xl px-6 md:px-28 pt-10 md:pt-16">
+        <div className="bg-white rounded-t-[2rem] px-6 md:px-28 pt-10 md:pt-16">
           <div className="flex flex-col md:flex-row w-full h-full gap-5">
             {/* Left Section - Headline & Paragraph */}
             <div className="md:w-1/3 flex flex-col md:pt-4">
-              <h2 className="text-2xl font-semibold pb-4">Why Choose Us</h2>
-              <p className="text-base text-gray-700">
+              <h2 className="text-2xl font-semibold pb-4">• Why Choose Us</h2>
+              <p className="text-base text-[#807f7f]">
                 {serviceData.whyChooseUs}
               </p>
             </div>
@@ -236,6 +238,17 @@ const ServicePage = () => {
           </div>
 
           <div className="py-16">
+          <GradientText
+                  colors={[
+                    "#40ffaa",
+                    "#4079ff",
+                    "#40ffaa",
+                    "#4079ff",
+                    "#40ffaa",
+                  ]}
+                >
+                  • Our Solutions
+                </GradientText>
             <h1 className="text-4xl font-medium py-5">Our Services</h1>
             <hr className="pb-10 w-52" />
             <OurSerivesSlider
@@ -246,7 +259,7 @@ const ServicePage = () => {
 
           <div className="py-10">
             <h1 className="text-4xl font-medium pb-2">How it Works</h1>
-            <p className="pb-10">A streamlined process for SaaS success.</p>
+            <p className="pb-10 text-gray-600">A streamlined process for SaaS success.</p>
 
             <div className="flex flex-col md:flex-row justify-between gap-5">
               {serviceData.howItWorks.map((work, i) => (
@@ -260,16 +273,16 @@ const ServicePage = () => {
                       <Image
                         src={work.icon} // Use the resolved icon URL
                         alt={work.title || "Workflow icon"}
-                        width={15}
-                        height={15}
+                        width={25}
+                        height={25}
                       />
                     )}
                   </div>
 
-                  <h1 className="font-medium text-2xl">{work.title}</h1>
+                  <h1 className="font-medium text-2xl"><span className="text-3xl font-bold text-primary/20">{i+1} </span>{work.title}</h1>
                   <p className="text-sm">{work.description}</p>
-                  <p className="text-sm bg-gray-100 px-4 w-fit rounded-2xl">
-                    Timeline: {work.timeline}
+                  <p className="inline-flex items-center gap-2 rounded-full bg-primary/5 px-4 py-1 text-sm text-primary w-fit">
+                  <Clock size={14}/> {work.timeline}
                   </p>
                 </div>
               ))}

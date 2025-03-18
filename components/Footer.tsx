@@ -27,7 +27,7 @@ const socialLinks = [
 
 const Footer = () => {
   return (
-    <footer className=" text-white px-6 md:px-28 py-5">
+    <footer className="text-white px-6 md:px-28 py-5">
       <div className="grid md:grid-cols-2 gap-10 md:py-14 py-5">
         {/* Left Section */}
         <div>
@@ -109,13 +109,13 @@ const Footer = () => {
       <div className="container mx-auto flex flex-col md:flex-row justify-between text-center text-sm text-gray-400 gap-2">
         <p>© {new Date().getFullYear()} - Alterera Networks Pvt. Ltd.</p>
         <div className="flex gap-6">
-          <Link href="#" className="hover:underline">
+          <Link href="/privacy-policy" className="hover:underline">
             Privacy Policy
           </Link>
-          <Link href="#" className="hover:underline">
+          <Link href="/terms-of-use" className="hover:underline">
             Terms of Use
           </Link>
-          <Link href="#" className="hover:underline">
+          <Link href="/refund-policy" className="hover:underline">
             Refund Policy
           </Link>
         </div>
