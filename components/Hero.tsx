@@ -10,9 +10,9 @@ import Image from "next/image";
 const Hero = () => {
   return (
     <section className="flex bg-[#192448] flex-col gap-8 md:justify-between px-6 md:px-28 py-10 md:py-28 pt-24 relative text-white">
-      <div className="absolute inset-0 w-full h-full md:flex hidden">
-        {/* <Spline scene="https://prod.spline.design/gqYk0kZGpZRWTeS5/scene.splinecode" /> */}
-      </div>
+      {/* <div className="absolute inset-0 w-full h-full md:flex hidden">
+        <Spline scene="https://prod.spline.design/gqYk0kZGpZRWTeS5/scene.splinecode" />
+      </div> */}
       {/* bg-blue-500 h-screen   justify-center text-white */}
       <div className="flex flex-col justify-between h-full z-20 gap-20">
         {/* Header */}

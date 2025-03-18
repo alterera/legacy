@@ -83,26 +83,48 @@ type ServiceData = {
 const components: PortableTextComponents = {
   list: {
     bullet: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
-      <ul className="list-disc list-inside">{children}</ul>
+      <ul className="list-disc space-y-2">{children}</ul>
     ),
     number: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
-      <ol className="list-decimal list-inside">{children}</ol>
+      <ol className="list-decimal pl-5 space-y-2">{children}</ol>
     ),
   },
   listItem: {
     bullet: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
-      <li className="flex items-center gap-2">
-        <FiCheck className="text-blue-500" size={16} />
-        {children}
+      <li className="flex items-start gap-2">
+        <Image
+          src={'/assets/tick.svg'}
+          alt="tick-green"
+          height={18}
+          width={18}
+          className="pt-1"
+        />
+        <span className="leading-relaxed">{children}</span>
       </li>
     ),
     number: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
-      <li className="ml-4">{children}</li>
+      <li className="pl-2 leading-relaxed">{children}</li>
     ),
+  },
+  block: {
+    normal: ({ children }: PortableTextComponentProps<PortableTextBlock>) => {
+      // Split content by line breaks and map over it
+      const content = children?.toString().split('\n').map((line, index) => (
+          <span key={index}>
+            {line}
+            <br />
+          </span>
+        ));
+      return <p className="leading-relaxed">{content}</p>;
+    },
   },
 };
 
+
+
+
 const ServicePage = () => {
+  
   const params = useParams<{ service: string }>();
   const serviceName = params.service;
   const [serviceData, setServiceData] = useState<ServiceData | null>(null);
@@ -178,7 +200,7 @@ const ServicePage = () => {
   }
 
   const OPTIONS: EmblaOptionsType = { loop: true };
-
+  console.log(serviceData.techStack.richTextContent)
   return (
     <>
       <section className="w-full">

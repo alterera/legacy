@@ -17,22 +17,22 @@ interface SecProps {
 
 const statData: statData[] = [
   {
-    title: "SaaS Development",
+    title: "SaaS Delivered",
     count: 4,
     suffix: "+",
     subtitle: "SaaS Products",
   },
   {
-    title: "Software Solutions",
-    count: 21,
+    title: "Enterprise Solutions",
+    count: 12,
     suffix: "+",
     subtitle: "Softwares",
   },
   {
-    title: "Serving Customers",
-    count: 43,
+    title: "Total Clients",
+    count: 36,
     suffix: "+",
-    subtitle: "Clients Served",
+    subtitle: "Served",
   },
 ];
 

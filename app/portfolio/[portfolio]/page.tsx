@@ -11,6 +11,54 @@ import Statics from "@/components/Statics";
 import Collab from "@/components/Collab";
 import { useParams } from "next/navigation";
 import { sanityClient } from "@/lib/sanity"; // Ensure you have a configured Sanity client
+import {
+  PortableText,
+  PortableTextComponents,
+  PortableTextBlock,
+  PortableTextComponentProps,
+} from "@portabletext/react";
+
+const components: PortableTextComponents = {
+  list: {
+    bullet: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
+      <ul className="list-disc space-y-2">{children}</ul>
+    ),
+    number: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
+      <ol className="list-decimal pl-5 space-y-2">{children}</ol>
+    ),
+  },
+  listItem: {
+    bullet: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
+      <li className="flex items-start gap-2">
+        <Image
+          src={"/assets/tick.svg"}
+          alt="tick-green"
+          height={18}
+          width={18}
+          className="pt-1"
+        />
+        <span className="leading-relaxed">{children}</span>
+      </li>
+    ),
+    number: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
+      <li className="pl-2 leading-relaxed">{children}</li>
+    ),
+  },
+  block: {
+    normal: (props: PortableTextComponentProps<PortableTextBlock>) => {
+      const content = props.children
+        ?.toString()
+        .split("\n")
+        .map((line, index) => (
+          <span key={index}>
+            {line}
+            <br />
+          </span>
+        ));
+      return <p className="leading-relaxed">{content}</p>;
+    },
+  },
+};
 
 type PortfolioData = {
   category: string;
@@ -20,7 +68,7 @@ type PortfolioData = {
   industry: string;
   techs: techProps[];
   image: string;
-  overview: string;
+  overview: PortableTextBlock[];
   liveUrl: string;
   clientLogo: string;
   clientName: string;
@@ -90,36 +138,42 @@ const PortfolioPage = () => {
 
   return (
     <section className="w-full">
-      <div className="md:px-28 px-6 pt-28 pb-16 text-white">
-        <div className="flex flex-col justify-between gap-10 md:gap-56">
-          <p>{portfolioData.category}</p>
-          <div className="flex justify-between flex-col md:flex-row gap-32">
+      <div className="md:px-28 px-6 pt-36 pb-16 text-white">
+        <div className="flex flex-col justify-between gap-10 md:gap-40">
+          <p className="flex-shrink-0 text-base text-white/80">
+            {portfolioData.category}
+          </p>
+          <div className="flex justify-between flex-col md:flex-row gap-28">
             <div className="flex flex-col justify-center gap-5 md:w-3/5">
-              <h1 className="text-6xl font-medium">{portfolioData.name}</h1>
-              <p className="text-gray-300 font-medium">
+              <h1 className="font-custom text-5xl font-medium text-white md:text-6xl lg:text-7xl">
+                {portfolioData.name}
+              </h1>
+              <p className="mt-6 text-sm md:text-base lg:text-lg text-white/80">
                 {portfolioData.description}
               </p>
             </div>
 
             <div className="md:w-2/5 flex flex-col gap-5">
               <div>
-                <p className="text-lg text-gray-300 font-medium pb-1">Client</p>
-                <p className="text-xl font-medium">{portfolioData.client}</p>
-              </div>
-              <div>
-                <p className="text-lg text-gray-300 font-medium pb-1">
-                  Industry
+                <p className="text-lg font-medium text-white/60">Client</p>
+                <p className="text-xl font-medium py-2">
+                  {portfolioData.client}
                 </p>
-                <p className="text-xl font-medium">{portfolioData.industry}</p>
               </div>
               <div>
-                <p className="text-lg text-gray-300 font-medium pb-2">
+                <p className="text-lg font-medium text-white/60">Industry</p>
+                <p className="text-xl font-medium py-2">
+                  {portfolioData.industry}
+                </p>
+              </div>
+              <div>
+                <p className="text-lg font-medium text-white/60 pb-2">
                   Technologies
                 </p>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   {portfolioData.techs?.map((tech, i) => (
                     <div
-                      className="flex items-center gap-1 bg-white/10 w-fit px-3 py-1 rounded-2xl"
+                      className="flex gap-2 rounded-full bg-white/10 px-4 py-1 text-sm text-white"
                       key={i}
                     >
                       <Image
@@ -138,8 +192,9 @@ const PortfolioPage = () => {
         </div>
       </div>
 
-      <div className="rounded-t-3xl bg-white relative">
+      <div className="rounded-t-[2rem] bg-white">
         <div className="relative flex flex-col md:flex-row py-16 md:px-16 px-6 gap-10 w-full">
+          {/* Left Section */}
           <div className="md:w-2/3">
             <div className="w-full">
               <Image
@@ -152,12 +207,16 @@ const PortfolioPage = () => {
             </div>
 
             <div className="pt-10">
-              <h1>Project Overview</h1>
-              <p>{portfolioData.overview}</p>
+              <PortableText
+                value={portfolioData.overview}
+                components={components}
+              />
             </div>
           </div>
-          <div className="md:w-1/3 sticky top-5 flex flex-col gap-5">
-            <div className="bg-gray-100 p-5 rounded-2xl">
+
+          {/* Right Section - Sticky */}
+          <div className="md:w-1/3 flex flex-col gap-5 sticky top-5 self-start space-y-8">
+            <div className="bg-gray-50 p-5 rounded-2xl shadow-lg">
               <h1 className="text-2xl font-medium pb-3">Start Project</h1>
               <form action="">
                 <div className="">
@@ -178,12 +237,11 @@ const PortfolioPage = () => {
                     placeholder="Type your message here..."
                   />
                 </div>
-
                 <Button className="w-full mt-5">Let&apos;s Talk</Button>
               </form>
             </div>
 
-            <div className="bg-gray-100 p-5 rounded-2xl">
+            <div className="bg-gray-50 p-5 rounded-2xl shadow-lg">
               <h1 className="text-2xl font-medium pb-3">Project Resource</h1>
               <Link
                 href={portfolioData.liveUrl}
@@ -196,7 +254,7 @@ const PortfolioPage = () => {
               </Link>
             </div>
 
-            <div className="bg-gray-100 p-5 rounded-2xl">
+            <div className="bg-gray-50 p-5 rounded-2xl shadow-lg">
               <h1 className="text-2xl font-medium pb-3">Client Review</h1>
               <div className="flex justify-between gap-5 items-center ">
                 <Image

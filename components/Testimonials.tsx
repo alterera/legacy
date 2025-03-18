@@ -55,7 +55,7 @@ export function Testimonials() {
         <h1 className="text-4xl font-bold pb-2">Testimonials</h1>
         <p className="md:w-[50%]">
           Discover how Alterera has helped others achieve their goals. See
-          real stories about how Konceptslab overcame challenges
+          real stories about how Alterera overcame challenges.
         </p>
       </div>
 

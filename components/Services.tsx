@@ -11,23 +11,23 @@ import { Button } from "./ui/button";
 const services = [
   {
     title: "Web Development",
-    description: "We build modern, responsive, and high-performance websites.",
+    description: "We build responsive, fast, and scalable websites using modern technologies, ensuring a seamless user experience and robust performance.",
     image: "/assets/s-1.jpg",
     link: "/services/web-development",
   },
   {
-    title: "App Development",
-    description:
-      "We create powerful mobile and web applications tailored to your needs.",
-    image: "/assets/s-1.jpg",
-    link: "/services/app-development",
-  },
-  {
     title: "DevOps Solutions",
     description:
-      "We optimize and automate your infrastructure for maximum efficiency.",
-    image: "/assets/s-1.jpg",
+    "We streamline your development lifecycle with automated CI/CD pipelines, infrastructure as code, and efficient cloud deployment strategies.",
+    image: "/assets/desktop.png",
     link: "/services/devops-solutions",
+  },
+  {
+    title: "App Development",
+    description:
+      "We design and develop high-performance mobile and web apps with intuitive UI/UX, ensuring cross-platform compatibility and reliability.",
+    image: "/assets/app.png",
+    link: "/services/app-development",
   },
 ];
 
@@ -71,8 +71,8 @@ const Services = ({ className }: { className?: string }) => {
             </h1>
             <div className="w-full flex flex-col md:flex-row justify-between py-5 gap-5">
               <p className="text-sm">
-                We provide scalable, reliable, & user-focused SaaS solutions
-                that deliver real results & set your business apart.
+                We create secure and scalable SaaS solutions tailored to your
+                business needs, offering realtime results.
               </p>
               <Link href={"/services/saas-development"}>
                 <Button variant="outline" className="text-black w-fit">
@@ -84,10 +84,10 @@ const Services = ({ className }: { className?: string }) => {
         </div>
 
         {/* Services List */}
-        <div className="w-full md:w-[60%] space-y-6">
+        <div className="w-full md:w-[60%] space-y-8">
           {services.map((service, index) => (
             <Link href={service.link} key={index} className="block group">
-              <div className="flex flex-col md:flex-row md:items-center gap-4 md:p-4 rounded-xl transition transform ">
+              <div className="flex flex-col md:flex-row md:items-center gap-8 rounded-xl transition transform ">
                 {/* Image */}
                 <Image
                   src={service.image}
@@ -98,17 +98,17 @@ const Services = ({ className }: { className?: string }) => {
                 />
 
                 {/* Text Content */}
-                <div className="flex justify-between w-full items-center">
+                <div className="flex justify-between w-full items-center gap-3">
                   <div>
-                    <h3 className="text-2xl font-semibold text-gray-900 transition">
+                    <h3 className="text-2xl md:text-3xl font-semibold text-gray-900 transition mb-4 group-hover:text-blue-900">
                       {service.title}
                     </h3>
-                    <p className="text-gray-600 text-sm">
+                    <p className="text-gray-600 text-sm md:text-base">
                       {service.description}
                     </p>
                   </div>
                   <div className="p-2 md:p-3 rounded-full border border-blue-900 text-blue-900 group-hover:bg-blue-900 group-hover:text-white transition">
-                    <GoArrowUpRight size={24} />
+                    <GoArrowUpRight size={24} className="group-hover:rotate-45 transition-all duration-200"/>
                   </div>
                 </div>
               </div>

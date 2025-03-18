@@ -71,7 +71,7 @@ const Footer = () => {
                   href="mailto:hello@alterera.net"
                   className="hover:underline flex items-center gap-2"
                 >
-                  <Mail size={16}/> hello@alterera.net
+                  <Mail size={16} /> hello@alterera.net
                 </a>
               </p>
             </div>
@@ -97,9 +97,12 @@ const Footer = () => {
               rows={4}
               className="w-full bg-[#20305B] text-white px-4 py-3 rounded-md  flex-grow"
             ></textarea>
-            <button className="bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-md text-white font-medium">
-              Send Message
-            </button>
+            <div className="flex  items-center gap-10">
+              <button className="hover:outline bg-[#415eaf] outline-[#63739d] duration-300 transition px-5 py-2 rounded-full text-white font-medium w-fit text-sm">
+                Send Message
+              </button>
+              <p className="text-sm font-medium">Let&apos;s Connect and discuss your dream to make it a reality.</p>
+            </div>
           </form>
         </div>
       </div>

@@ -6,7 +6,7 @@ import Autoplay from "embla-carousel-autoplay";
 import {
   Carousel,
   CarouselContent,
-  CarouselItem
+  CarouselItem,
 } from "@/components/ui/carousel";
 import { BsArrowRight } from "react-icons/bs";
 import Link from "next/link";
@@ -22,13 +22,15 @@ const slides = [
   {
     image: "/assets/desktop.png",
     title: "Happy Devs. Happy Clients",
-    description: "We believe that great work comes from happy minds. At Alterera, our developers thrive in an environment of creativity and collaboration, which translates into exceptional results for our clients.",
+    description:
+      "We believe that great work comes from happy minds. At Alterera, our developers thrive in an environment of creativity and collaboration, which translates into exceptional results for our clients.",
     link: "/team",
   },
   {
     image: "/assets/bg-3.png",
     title: "We Embrace Complexity",
-    description: "At Alterera, we thrive on tackling challenging projects that require innovative thinking and technical mastery. From intricate software solutions to unique business demands, we transform complexity into elegant, user-friendly results.",
+    description:
+      "At Alterera, we thrive on tackling challenging projects that require innovative thinking and technical mastery. From intricate software solutions to unique business demands, we transform complexity into elegant, user-friendly results.",
     link: "/success-stories",
   },
 ];
@@ -42,34 +44,41 @@ const About = () => {
       <section className="w-full rounded-t-[2rem] px-6 md:px-28 pt-5 md:pt-10 bg-white pb-16">
         <div className="flex flex-col md:flex-row gap-10 w-full">
           <div className="flex flex-col justify-between items-start md:w-1/2">
-          <div className="flex flex-col gap-5">
-            <h1 className="my-2">
-              <GradientText
-                colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
+            <div className="flex flex-col gap-5">
+              <h1 className="my-2 pt-5">
+                <GradientText
+                  colors={[
+                    "#40ffaa",
+                    "#4079ff",
+                    "#40ffaa",
+                    "#4079ff",
+                    "#40ffaa",
+                  ]}
+                >
+                  &#x2022; ABOUT US
+                </GradientText>
+              </h1>
+
+              <h1 className="text-3xl md:text-4xl font-medium">
+                Focused On Your Goals We Provide Innovative And Personalized
+                Solutions For Success.
+              </h1>
+
+              <p className="text-[#6B6B6B]">
+                Discover the difference with our human-centered approach. Click
+                below to learn more about how we can support you on your
+                journey.
+              </p>
+              <Link
+                href="/about"
+                className="p-2 bg-[#16244B] mb-16 rounded-full flex items-center gap-2 hover:bg-[#1b2a52] text-white text-sm font-semibold transition-all duration-300 hover:scale-[1.02] w-fit"
               >
-                &#x2022; ABOUT US
-              </GradientText>
-            </h1>
-
-            <h1 className="text-3xl md:text-4xl font-medium">
-              Focused On Your Goals We Provide Innovative And Personalized
-              Solutions For Success.
-            </h1>
-
-            <p className="text-[#6B6B6B]">
-              Discover the difference with our human-centered approach. Click
-              below to learn more about how we can support you on your journey.
-            </p>
-            <Link
-              href="/about"
-              className="p-2 bg-[#16244B] mb-16 rounded-full flex items-center gap-2 hover:bg-[#1b2a52] text-white text-sm font-semibold transition-all duration-300 hover:scale-[1.02] w-fit"
-            >
-              <p className="px-2">View More</p>
-              <span className="rounded-full p-2 bg-white text-[#192448]">
-                <BsArrowRight size={20} />
-              </span>
-            </Link>
-          </div>
+                <p className="px-2">View More</p>
+                <span className="rounded-full p-2 bg-white text-[#192448]">
+                  <BsArrowRight size={20} />
+                </span>
+              </Link>
+            </div>
 
             <div className="relative flex h-[300px] md:h-[500px] w-full overflow-hidden rounded-2xl border flex-col items-center justify-center">
               <video
@@ -120,7 +129,9 @@ const About = () => {
                           <h1 className="text-black text-2xl md:text-4xl font-medium pb-5">
                             {slide.title}
                           </h1>
-                          <p className="pb-5 text-sm md:text-base">{slide.description}</p>
+                          <p className="pb-5 text-sm md:text-base">
+                            {slide.description}
+                          </p>
                         </div>
                       </div>
                     </CarouselItem>
