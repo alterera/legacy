@@ -15,7 +15,12 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: "Alterera Networks | A Software Enterprise",
   description: "Alterera Networks is #1 Software Enterprise in North East.",
+  icons: {
+    icon: "/fav.png",
+  }
 };
+
+
 
 export default function RootLayout({
   children,

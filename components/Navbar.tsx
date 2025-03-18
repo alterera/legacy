@@ -102,12 +102,13 @@ export function Nav() {
         <Image
           src={
             lastScrollY === 0
-              ? "/assets/logo/logo-w.svg"
-              : "/assets/logo/logo-b.svg"
+              ? "/logo-white.svg"
+              : "/logo-black.svg"
           }
           height={300}
-          width={150}
+          width={200}
           alt="logo"
+          className="h-[200px] w-[150px] md:w-[200px] md:h-[300px]"
         />
       </Link>
 
