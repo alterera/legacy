@@ -1,77 +1,152 @@
+import Link from "next/link";
 import React from "react";
-import RotatingText from "@/ui/RotatingText";
-import Spline from "@splinetool/react-spline/next";
-import LogoSlider from "@/ui/LogoWall";
-
-interface LogoItem {
-  imgUrl: string;
-  altText: string;
-}
-
-const logoImgs: LogoItem[] = [
-  { imgUrl: "/assets/brands/brand-1.svg", altText: "Brand 1" },
-  { imgUrl: "/assets/brands/brand-2.avif", altText: "Brand 2" },
-  { imgUrl: "/assets/brands/brand-3.avif", altText: "Brand 3" },
-  { imgUrl: "/assets/brands/brand-4.avif", altText: "Brand 4" },
-];
+import { BsArrowRight } from "react-icons/bs";
+import { FiCheck } from "react-icons/fi";
+import { HeroData } from "@/data/HeroData";
+import CountUp from "./ui/count-up";
+import Image from "next/image";
+// import Spline from "@splinetool/react-spline/next";
 
 const Hero = () => {
   return (
-    <>
-      <section className="relative max-w-7xl mx-auto">
-        {/* spline object background */}
-        <div className="absolute -top-36 md:top-0 inset-0 -z-10 h-[95vh]">
-          <Spline
-            scene="https://prod.spline.design/36Ou-AE4gY8TlnBG/scene.splinecode"
-            className="max-w-[1200px] md:max-w-[90%] md:max-h-[70vh]"
-          />
-        </div>
-
-        {/* Hero Text Content */}
-        <div className="container mx-auto flex flex-col justify-center gap-10 px-4 md:gap-5 md:items-center h-[69vh]">
-          <h1 className="text-6xl md:text-8xl leading-[4rem] md:text-center">
-            Grow Your{" "}
-            <span className="bg-[#163435] px-2 font-bold text-white">
-              Business <br />
-            </span>
-            <span className="font-bold">Digitally </span>& Increase{" "}
-            {/* Fixed-width container for rotating text */}
-            <span className="inline-block w-[4ch] text-center">
-              <RotatingText
-                texts={["Profits.", "Margins.", "Results.", "Leads.", "Sales."]}
-                mainClassName="inline-flex overflow-hidden"
-                staggerFrom={"last"}
-                initial={{ y: "100%" }}
-                animate={{ y: 0 }}
-                exit={{ y: "-120%" }}
-                staggerDuration={0.025}
-                splitLevelClassName="overflow-hidden"
-                transition={{ type: "spring", damping: 30, stiffness: 400 }}
-                rotationInterval={2500}
-              />
-            </span>
+    <section className="flex bg-[#192448] flex-col gap-8 md:justify-between px-6 md:px-28 py-10 md:py-28 pt-24 relative text-white">
+      <div className="absolute inset-0 w-full h-full md:flex hidden">
+        {/* <Spline scene="https://prod.spline.design/gqYk0kZGpZRWTeS5/scene.splinecode" /> */}
+      </div>
+      {/* bg-blue-500 h-screen   justify-center text-white */}
+      <div className="flex flex-col justify-between h-full z-20 gap-20">
+        {/* Header */}
+        <header className="flex justify-between flex-col gap-5 md:flex-row w-full h-full">
+          <p className="text-sm md:text-base w-1/3 text-white/80 font-medium">{HeroData.tagline}</p>
+          <h1 className="md:text-end text-4xl md:text-7xl font-medium md:w-2/3">
+            {HeroData.title}
           </h1>
+        </header>
 
-          <p className="text-xl font-normal md:max-w-lg md:text-center">
-            Unlock Growth Potential, Skyrocket Profits with Cutting-Edge
-            Technology Solutions Tailored to Your Business.
-          </p>
+        {/* Content */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between  h-full">
+          {/* Left Section - Text & Button */}
+          <div className="flex flex-col md:max-w-2xl gap-12 md:gap-36 h-full">
+            <div className="flex flex-col items-start gap-8">
+              <p className="text-white/80">{HeroData.description}</p>
+              <Link
+                href="/contact"
+                aria-label="Get Started with our services"
+                className="px-2 bg-white/20 py-2 rounded-full flex items-center gap-2 hover:bg-white/30 transition-all duration-300 hover:scale-[1.02]"
+              >
+                <p className="pl-4">Let&apos;s Talk</p>
+                <span className="rounded-full p-2 bg-white text-[#192448]">
+                  <BsArrowRight size={20} />
+                </span>
+              </Link>
+            </div>
+
+            {/* Services */}
+            <div className="flex flex-col md:flex-row gap-4 h-full pb-10 md:pb-0">
+              {/* Left Section (Our Services) */}
+              <div className="pr-10 flex flex-col justify-end">
+                <p className="text-sm md:text-base mt-auto text-gray-400">
+                  Our Services
+                </p>
+              </div>
+
+              {/* Right Section (Services List) */}
+              <div className="grid grid-cols-2 gap-8">
+                {HeroData.services.map((service, index) => (
+                  <p
+                    key={index}
+                    className="flex items-center gap-1 text-sm md:text-base text-gray-300 font-medium cursor-pointer hover:text-gray-100"
+                  >
+                    <FiCheck />
+                    {service}
+                  </p>
+                ))}
+              </div>
+            </div>
+            {/* </Slide> */}
+          </div>
+
+          {/* Right Section - Cards */}
+          <div className="grid grid-cols-2 gap-4 w-full md:max-w-md">
+            <div className="p-6 rounded-3xl shadow-lg flex flex-col justify-between aspect-square w-full bg-[#1E2B51] hover:scale-[1.05] transition-all duration-300 cursor-pointer">
+              <div className="text-4xl md:text-5xl font-semibold">
+                <CountUp
+                  from={0}
+                  to={4}
+                  separator=","
+                  direction="up"
+                  duration={1}
+                  className="count-up-text"
+                />
+                <span>+</span>
+                <p>Years</p>
+              </div>
+              <p className="text-base md:text-xl">Of Experience</p>
+            </div>
+
+            <div className="p-6 rounded-3xl shadow-lg flex flex-col justify-between aspect-square w-full bg-white hover:scale-[1.05] transition-all duration-300 cursor-pointer">
+              <div className="flex">
+                <Image
+                  src="/assets/react.svg"
+                  height={35}
+                  width={35}
+                  alt="react"
+                  className="bg-[#1D1046] rounded-full p-1 border"
+                />
+                <Image
+                  src="/assets/react.svg"
+                  height={35}
+                  width={35}
+                  alt="react"
+                  className="bg-[#1D1046] rounded-full p-1 -ml-[8px] border border-white"
+                />
+                <Image
+                  src="/assets/react.svg"
+                  height={35}
+                  width={35}
+                  alt="react"
+                  className="bg-[#1D1046] rounded-full p-1 -ml-[8px] border border-white"
+                />
+              </div>
+
+              <p className="text-xs text-[#4B5563]">
+                your partner in design excellence
+              </p>
+            </div>
+
+            <div className="p-6 rounded-3xl shadow-lg flex flex-col justify-between aspect-square w-full bg-white hover:scale-[1.05] transition-all duration-300 cursor-pointer">
+              <div className="text-5xl font-semibold md:text-6xl text-black">
+                <CountUp
+                  from={0}
+                  to={96}
+                  separator=","
+                  direction="up"
+                  duration={1}
+                  className="count-up-text"
+                />
+                %
+              </div>
+              <p className="text-xs text-[#4B5563]">
+                Customer Success Rate after we helped them with software
+              </p>
+            </div>
+            <div className="p-6 rounded-3xl shadow-lg flex flex-col justify-between aspect-square w-full bg-[#00000066] hover:scale-[1.05] transition-all duration-300 cursor-pointer">
+              <div className="text-xs text-center bg-blue-950 px-1  md:px-4 rounded-full">
+                all round support
+              </div>
+              <div>
+                <p className="text-2xl md:text-lg font-semibold mb-2">
+                  Quality Support
+                </p>
+                <span className="hidden md:flex text-xs">
+                  We support you throughout your digital transformation journey.
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
-        <div
-          style={{ height: "max-content", width: "100%", position: "relative" }}
-        >
-          <LogoSlider
-            items={logoImgs} // ✅ Type now correctly recognized
-            direction="horizontal"
-            pauseOnHover={true}
-            size="clamp(8rem, 1rem + 20vmin, 25rem)"
-            duration="30s"
-            bgColor="#FFFFFF00"
-            bgAccentColor="#FFFFFF00"
-          />
-        </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 };
 

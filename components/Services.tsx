@@ -1,225 +1,118 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import React from "react";
+import { GoArrowUpRight } from "react-icons/go";
+// import { cn } from "@/lib/utils";
 import Image from "next/image";
+import Link from "next/link";
+import GradientText from "./ui/gradient-text";
+import { Button } from "./ui/button";
 
-
-const sections = [
+const services = [
   {
-    id: "ai-services",
-    label: "AI Services",
-    title: "AI Services",
-    content:
-      "Harness the power of Artificial Intelligence to automate processes, gain insights, and improve efficiency. Our AI solutions help businesses stay ahead of the curve.",
-    image: "/assets/services/s-1.avif",
-    button1: "Explore More",
-    button2: "Our Portfolio",
-  },
-  {
-    id: "saas-development",
-    label: "SaaS Development",
-    title: "SaaS Development",
-    content:
-      "Our SaaS projects, featuring scalable web applications, intuitive mobile solutions, and data-driven platforms. Each project is designed for performance, reliability, and seamless user experience, helping businesses grow and innovate.",
-    image: "/assets/services/s-2.avif",
-    button1: "Explore More",
-    button2: "Our Portfolio",
-  },
-  {
-    id: "web-development",
-    label: "Web Development",
     title: "Web Development",
-    content:
-      "Explore our latest projects showcasing web development, mobile applications, and data visualization solutions.",
-    image: "/assets/services/s-1.avif",
-    button1: "Explore More",
-    button2: "Our Portfolio",
+    description: "We build modern, responsive, and high-performance websites.",
+    image: "/assets/s-1.jpg",
+    link: "/services/web-development",
   },
   {
-    id: "app-development",
-    label: "App Development",
     title: "App Development",
-    content:
-      "Explore our latest projects showcasing web development, mobile applications, and data visualization solutions.",
-    image: "/assets/services/s-2.avif",
-    button1: "Explore More",
-    button2: "Our Portfolio",
+    description:
+      "We create powerful mobile and web applications tailored to your needs.",
+    image: "/assets/s-1.jpg",
+    link: "/services/app-development",
   },
   {
-    id: "digital-marketing",
-    label: "Digital Marketing",
-    title: "Digital Marketing",
-    content:
-      "Explore our latest projects showcasing web development, mobile applications, and data visualization solutions.",
-    image: "/assets/services/s-1.avif",
-    button1: "Explore More",
-    button2: "Our Portfolio",
+    title: "DevOps Solutions",
+    description:
+      "We optimize and automate your infrastructure for maximum efficiency.",
+    image: "/assets/s-1.jpg",
+    link: "/services/devops-solutions",
   },
 ];
 
-const Services = () => {
-  const [activeSection, setActiveSection] = useState(sections[0].id);
-  const [currentImage, setCurrentImage] = useState(sections[0].image);
-  const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const [isTitleSticky, setIsTitleSticky] = useState(true);
-  const firstSectionRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-            const sectionIndex = sections.findIndex(
-              (section) => section.id === entry.target.id
-            );
-            setCurrentImage(sections[sectionIndex].image);
-          }
-        });
-      },
-      { threshold: 0.6 }
-    );
-
-    Object.values(sectionRefs.current).forEach((section) => {
-      if (section) observer.observe(section);
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (typeof window !== "undefined" && window.scrollY === 0) return;
-    if (menuRef.current) {
-      const activeButton = menuRef.current.querySelector(
-        `button[data-id="${activeSection}"]`
-      );
-      if (activeButton) {
-        activeButton.scrollIntoView({
-          behavior: "smooth",
-          block: "nearest",
-          inline: "center",
-        });
-      }
-    }
-  }, [activeSection]);
-
-  const scrollToSection = (id: string) => {
-    document
-      .getElementById(id)
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!firstSectionRef.current) return;
-      const rect = firstSectionRef.current.getBoundingClientRect();
-
-      setIsTitleSticky(rect.top > 0);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
+const Services = ({ className }: { className?: string }) => {
   return (
-    <section className="relative mx-auto max-w-6xl px-4 pb-12 pt-10">
-      {/* Sticky Header */}
-      <div className="sticky top-14 md:top-20 bg-white bg-opacity-95 z-40 pt-2">
-        <div className={`${isTitleSticky ? "block" : "hidden"}`} >
-          <h1 className="text-3xl md:text-5xl text-center py-2 md:pb-5">
-            The{" "}
-            <span className="bg-[#163435] px-2 font-bold text-white">
-              services
-            </span>{" "}
-            we <span className="font-bold">offer</span>
-          </h1>
-        </div>
+    <section
+      className={`w-full px-6 md:px-28 py-10 bg-white ${className || ""}`}
+    >
+      <h1 className="my-5">
+        <GradientText
+          colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
+        >
+          &#x2022; OUR SERVICES
+        </GradientText>
+      </h1>
 
-        {/* Carousel Menu */}
-        <div className="md:flex justify-center">
-          {/* <div className="relative"> */}
-            {/* Carousel Container */}
-            <div
-              ref={menuRef}
-              className="flex overflow-x-auto scroll-smooth snap-x snap-mandatory gap-4 px-4 py-2"
-              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-            >
-              {sections.map((section) => (
-                <button
-                  key={section.id}
-                  data-id={section.id}
-                  onClick={() => scrollToSection(section.id)}
-                  className={`flex-shrink-0 px-4 py-2 rounded-lg text-sm transition-colors duration-300 ${
-                    activeSection === section.id
-                      ? "bg-black text-white"
-                      : "bg-gray-200 text-black"
-                  }`}
-                >
-                  {section.label}
-                </button>
-              ))}
-            </div>
-        </div>
-      </div>
-
-      {/* Content Section */}
-      <div className="flex flex-col md:flex-row">
-        {/* Sticky Image for Desktop */}
-        <div className="hidden md:flex md:sticky top-32 h-[80vh] w-full max-w-xl justify-center items-center">
-          <motion.img
-            key={currentImage}
-            src={currentImage}
-            alt="Section Image"
-            className="max-w-full h-full object-contain"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
+      <div className="flex flex-col md:flex-row gap-7">
+        {/* Left Section with Background Video */}
+        <div className="md:w-[40%] flex items-center flex-col justify-end rounded-2xl relative overflow-hidden h-[400px] md:h-auto">
+          {/* Background Video */}
+          <video
+            src="/assets/videos/cubes.mp4"
+            autoPlay
+            loop
+            muted
+            className="absolute inset-0 w-full h-full object-cover z-0"
           />
+
+          {/* Content */}
+          <div className="relative bg-[#192448] px-4 py-2 m-3 rounded-xl z-10 text-white">
+            <Image
+              src="/assets/icons/star.svg"
+              alt="star"
+              height={33}
+              width={33}
+              className="absolute top-5 right-5"
+            />
+            <h1 className="text-2xl md:text-5xl py-5 md:py-10 border-b-[0.01px] border-slate-50">
+              <span className="font-semibold text-5xl md:text-7xl">SaaS</span>{" "}
+              Experts
+            </h1>
+            <div className="w-full flex flex-col md:flex-row justify-between py-5 gap-5">
+              <p className="text-sm">
+                We provide scalable, reliable, and user-focused SaaS solutions
+                that deliver real results and set your business apart.
+              </p>
+              <Link href={"/services/saas-development"}>
+                <Button variant="outline" className="text-black w-fit">
+                  Learn More
+                </Button>
+              </Link>
+            </div>
+          </div>
         </div>
 
-        {/* Scrollable Content */}
-        <div className="md:w-2/3 w-full flex flex-col gap-12" ref={firstSectionRef}>
-          {sections.map((section, index) => (
-            <div
-              key={section.id}
-              ref={(el) => {
-                sectionRefs.current[index] = el;
-              }}
-              id={section.id}
-              className="min-h-[80vh] flex flex-col justify-center items-center md:items-start"
-            >
-              {/* Title for Mobile */}
-              <h2 className="text-3xl text-center font-bold md:hidden mb-4 pt-10">
-                {section.title}
-              </h2>
-              {/* Image for Mobile */}
-              <div className="md:hidden w-full max-w-md mb-4">
+        {/* Services List */}
+        <div className="w-full md:w-[60%] space-y-6">
+          {services.map((service, index) => (
+            <Link href={service.link} key={index} className="block group">
+              <div className="flex flex-col md:flex-row md:items-center gap-4 md:p-4 rounded-xl transition transform ">
+                {/* Image */}
                 <Image
-                  src={section.image}
-                  alt="Section Image"
-                  className="w-full h-auto object-contain"
-                  width={100}
-                  height={50}
+                  src={service.image}
+                  alt={service.title}
+                  className="md:w-44 w-full h-44 object-cover rounded-2xl"
+                  width={176}
+                  height={176}
                 />
+
+                {/* Text Content */}
+                <div className="flex justify-between w-full items-center">
+                  <div>
+                    <h3 className="text-2xl font-semibold text-gray-900 group-hover:text-blue-600 transition">
+                      {service.title}
+                    </h3>
+                    <p className="text-gray-600 text-sm">
+                      {service.description}
+                    </p>
+                  </div>
+                  <div className="p-2 md:p-3 rounded-full border border-blue-900 text-blue-900 group-hover:bg-blue-900 group-hover:text-white transition">
+                    <GoArrowUpRight size={24} />
+                  </div>
+                </div>
               </div>
-              {/* Title for Desktop */}
-              <h2 className="text-3xl font-bold hidden md:block">
-                {section.title}
-              </h2>
-              <p className="text-xl mt-4 text-center md:text-left">
-                {section.content}
-              </p>
-              <div className="mt-4 flex gap-4 justify-center md:justify-start">
-                <button className="px-4 py-2 bg-black text-white rounded-lg">
-                  {section.button1}
-                </button>
-                <button className="px-4 py-2 bg-gray-300 text-black rounded-lg">
-                  {section.button2}
-                </button>
-              </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

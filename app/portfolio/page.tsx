@@ -1,144 +1,196 @@
 "use client";
 
-import React, { useState } from "react";
-import CountUp from "@/ui/CountUp";
+import Collab from "@/components/Collab";
+import Statics from "@/components/Statics";
+import Image from "next/image";
+import Link from "next/link";
+import React, { useEffect, useState } from "react";
+import { FiCheck } from "react-icons/fi";
+import { sanityClient } from "@/lib/sanity";
 
-const projects = [
-  {
-    id: 1,
-    title: "Al Haq Education",
-    image: "/assets/services/s-1.avif",
-    category: "App",
-    tags: ["Flutter", "Laravel", "Tailwind"],
-  },
-  {
-    id: 2,
-    title: "Mukaria Mart LLP",
-    image: "/assets/services/s-2.avif",
-    category: "Web",
-    tags: ["Wordpress", "Meta", "WhatsApp API"],
-  },
-  {
-    id: 3,
-    title: "RentnGo Travels India Pvt. Ltd.",
-    image: "/assets/services/s-1.avif",
-    category: "Web",
-    tags: ["Photoshop", "Illustrator", "Canva"],
-  },
-  {
-    id: 4,
-    title: "Density Electrohub Pvt. Ltd.",
-    image: "/assets/services/s-2.avif",
-    category: "Web",
-    tags: ["Wordpress", "Cloudinary", "SEO"],
-  },
-  {
-    id: 5,
-    title: "St. Mary's School",
-    image: "/assets/services/s-1.avif",
-    category: "Web",
-    tags: ["Wordpress", "SEO"],
-  },
+const categories = ["All Work", "Web Development", "SaaS Development"];
+const industries = [
+  "All Industries",
+  "IT Services",
+  "Gaming",
+  "Retail",
+  "Manufacturing",
 ];
 
-const stats = [
-  { title: "SaaS Platform", count: 3, label: "Active" },
-  { title: "Web Apps", count: 5, label: "Deployed" },
-  { title: "Mobile Apps", count: 4, label: "Live" },
-];
+interface Project {
+  id: string;
+  title: string;
+  category: string;
+  industry: string;
+  image: string;
+  stack: string[];
+  url: string;
+  slug: string;
+}
 
-const categories = ["All", "Web", "App", "Branding"];
+const Page = () => {
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All Work");
+  const [selectedIndustry, setSelectedIndustry] = useState("All Industries");
 
-const Portfolio = () => {
-  const [selectedCategory, setSelectedCategory] = useState("All");
+  useEffect(() => {
+    async function fetchProjects() {
+      const query = `*[_type == "portfolio"]{
+        _id,
+        title,
+        category,
+        industry,
+        "image": image.asset->url,
+        stack,
+        url,
+        "slug": slug.current
+      }`;
+      const data = await sanityClient.fetch(query);
+      setProjects(data);
+    }
+    fetchProjects();
+  }, []);
 
-  const filteredProjects =
-    selectedCategory === "All"
-      ? projects
-      : projects.filter((project) => project.category === selectedCategory);
+  const filteredProjects = projects.filter(
+    (project) =>
+      project.title.toLowerCase().includes(searchQuery.toLowerCase()) &&
+      (selectedCategory === "All Work" ||
+        project.category === selectedCategory) &&
+      (selectedIndustry === "All Industries" ||
+        project.industry === selectedIndustry)
+  );
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-12">
-      {/* Heading */}
-      <h1 className="text-3xl md:text-5xl text-center font-bold">
-        Our <span className="bg-[#163435] px-2 text-white">Portfolio</span>
-      </h1>
-      <p className="text-center text-lg text-gray-600 mt-4">
-        Showcasing our latest projects across multiple domains.
-      </p>
-
-      {/* Filter Section */}
-      <div className="flex justify-center gap-3 mt-6 flex-wrap">
-        {categories.map((category, index) => (
-          <button
-            key={index}
-            className={`px-4 py-2 rounded-md transition-all duration-300 text-sm md:text-base 
-              ${
-                selectedCategory === category
-                  ? "bg-black text-white"
-                  : "bg-gray-200 text-black"
-              }`}
-            onClick={() => setSelectedCategory(category)}
-          >
-            {category}
-          </button>
-        ))}
-      </div>
-
-      {/* Project Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
-        {filteredProjects.map((project) => (
-          <div
-            key={project.id}
-            className="relative group overflow-hidden rounded-lg shadow-xl cursor-pointer"
-          >
-            {/* Background Image */}
-            <div
-              className="w-full h-64 bg-cover bg-center transition-transform duration-300 group-hover:scale-110"
-              style={{ backgroundImage: `url(${project.image})` }}
-            ></div>
-
-            {/* Overlay */}
-            <div className="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end items-start p-8">
-              <h3 className="text-lg font-bold text-white">{project.title}</h3>
-              <div className="flex gap-2 mt-2">
-                {project.tags.map((tag, i) => (
-                  <span
-                    key={i}
-                    className="bg-white text-black px-2 py-1 text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+    <section className="w-full">
+      <div className="md:px-28 px-6 pt-28 pb-16 text-white">
+        <div className="flex flex-col justify-between gap-10 md:gap-64">
+          <p className="text-white/80 font-medium">
+            We deliver results that matter.
+          </p>
+          <div className="flex justify-between flex-col md:flex-row gap-10">
+            <div className="flex flex-col md:flex-row gap-5">
+              <p className="flex items-end md:justify-center text-gray-300 text-sm">
+                Industries
+              </p>
+              <div className="grid grid-cols-2 gap-6 text-base font-normal">
+                {industries.slice(1).map((industry, index) => (
+                  <p
+                    key={index + 1}
+                    className="flex items-center gap-1 text-white/80 hover:text-white cursor-pointer"
                   >
-                    {tag}
-                  </span>
+                    <FiCheck />
+                    {industry}
+                  </p>
                 ))}
               </div>
             </div>
+            <h1 className="text-5xl md:text-7xl md:text-end">Our Works</h1>
           </div>
-        ))}
+        </div>
       </div>
 
-      <div className="flex flex-col gap-10 md:flex-row md:justify-between py-10 mt-10">
-        {stats.map((stat, index) => (
-          <div key={index} className="relative flex flex-col mx-auto md:items-start px-6">
-            <p>{stat.title}</p>
-            <p className="flex items-baseline gap-2">
-              <CountUp
-                from={0}
-                to={stat.count}
-                separator=","
-                duration={1}
-                className="count-up-text text-6xl md:text-8xl font-bold"
-              />
-              <span>{stat.label}</span>
-            </p>
-            {/* Vertical line for desktop view except last item */}
-            {index < stats.length - 1 && (
-              <div className="hidden md:block absolute top-0 -right-16 h-full w-px bg-gray-300"></div>
-            )}
-          </div>
-        ))}
+      <div className="rounded-t-3xl bg-white">
+        <div className="relative flex py-16 md:px-16 px-6 gap-10">
+          {/* Left Sidebar */}
+          <aside className="hidden md:block w-1/5 sticky top-5 overflow-y-auto">
+            <h2 className="text-lg font-semibold mb-4">Search</h2>
+            <input
+              type="text"
+              placeholder="Search projects..."
+              className="w-full p-2 border rounded-md"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+
+            <h2 className="mt-6 text-lg font-semibold">Categories</h2>
+            <div className="flex flex-col gap-2 mt-2">
+              {categories.map((category) => (
+                <button
+                  key={category}
+                  className={`p-3 rounded-xl text-left text-sm ${
+                    selectedCategory === category
+                      ? "bg-[#192448] text-white"
+                      : "bg-gray-100"
+                  }`}
+                  onClick={() => setSelectedCategory(category)}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+
+            <h2 className="mt-6 text-lg font-semibold">Industries</h2>
+            <div className="flex flex-col gap-2 mt-2">
+              {industries.map((industry) => (
+                <button
+                  key={industry}
+                  className={`p-3 rounded-xl text-left text-sm ${
+                    selectedIndustry === industry
+                      ? "bg-[#192448] text-white"
+                      : "bg-gray-200"
+                  }`}
+                  onClick={() => setSelectedIndustry(industry)}
+                >
+                  {industry}
+                </button>
+              ))}
+            </div>
+          </aside>
+
+          {/* Right Content (Projects) */}
+          <main className="flex-1">
+            <div className="grid md:grid-cols-2 gap-6">
+              {filteredProjects.map((project, i) => (
+                <Link
+                  href={`/portfolio/${project.slug}`}
+                  key={i}
+                  className="relative group shadow-lg rounded-lg overflow-hidden"
+                >
+                  {/* Project Image with Shadow */}
+                  <div className="relative">
+                    <Image
+                      src={project.image}
+                      // src={'/assets/projects/indic.png'}
+                      alt={project.title}
+                      height={100}
+                      width={500}
+                      className="w-full h-80 object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 shadow-2xl"></div>
+                    {/* Shadow effect */}
+                  </div>
+
+                  {/* Overlay for Visibility */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/20 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300"></div>
+
+                  {/* Project Details (Show on Hover for larger screens) */}
+                  <div className="absolute bottom-5 left-5 flex flex-col text-white opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
+                    <h2 className="text-2xl font-semibold mb-2">
+                      {project.title}
+                    </h2>
+
+                    <div className="flex gap-5">
+                      {project.stack.map((stack, i) => (
+                        <p
+                          className="text-sm font-medium bg-white/20 px-3 py-1 rounded-2xl"
+                          key={i}
+                        >
+                          {stack}
+                        </p>
+                      ))}
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </main>
+        </div>
       </div>
+      <Statics />
+      <Collab />
     </section>
   );
 };
 
-export default Portfolio;
+export default Page;

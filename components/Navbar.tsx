@@ -1,220 +1,356 @@
 "use client";
 
+import React, { useState, useEffect } from "react";
+import { cn } from "@/lib/utils";
 import Link from "next/link";
-import React, { useState } from "react";
+import { IoClose, IoChevronDown } from "react-icons/io5";
 import Image from "next/image";
-import GradientText from "@/ui/GradientText";
-import { IoIosArrowDown } from "react-icons/io";
-import { RiMenu3Line } from "react-icons/ri";
-import { IoMdClose } from "react-icons/io";
+// import { usePathname } from "next/navigation";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu";
+import { RainbowButton } from "./magicui/rainbow-button";
 
-type NavItem = {
-  label: string;
-  link?: string;
-  children?: NavItem[];
-  iconImage?: string;
-};
-
-const navItems: NavItem[] = [
+const components: { title: string; href: string; description: string }[] = [
   {
-    label: "Home",
-    link: "/",
+    title: "Locus Pro",
+    href: "#",
+    description:
+      "Real estate directory to list, connect, close sales or rentals easily.",
   },
   {
-    label: "Services",
-    link: "services",
-    children: [
-      {
-        label: "AI Services",
-        link: "ai-services",
-      },
-      {
-        label: "App Development",
-        link: "app-development",
-      },
-      {
-        label: "Software Development",
-        link: "software-development",
-      },
-      {
-        label: "Web Development",
-        link: "web-development",
-      },
-      {
-        label: "Digital Marketing",
-        link: "digital-marketing",
-      },
-      {
-        label: "Creative Content Services",
-        link: "creative-services",
-      },
-    ],
+    title: "Sociopro",
+    href: "#",
+    description:
+      "Private social platform that helps to connect, create groups, run business.",
   },
   {
-    label: "Portfolio",
-    link: "portfolio",
+    title: "Academy ERP",
+    href: "#",
+    description: "Simplifying daily school operations efficiently.",
   },
   {
-    label: "About Us",
-    link: "about-us",
+    title: "Leoflex 3",
+    href: "#",
+    description: "An online streaming service platform.",
   },
   {
-    label: "Contact Us",
-    link: "contact-us",
+    title: "Next CRM",
+    href: "#",
+    description: "Most advance and super fast system to manage your customers.",
+  },
+  {
+    title: "Fastmart",
+    href: "#",
+    description: "Multi-vendor online business solution.",
   },
 ];
 
-const MobileNav = ({ isOpen }: { isOpen: boolean }) => {
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-
-  const toggleDropdown = (label: string) => {
-    setOpenDropdown(openDropdown === label ? null : label);
-  };
-  return (
-    <div
-      className={`fixed right-0 top-14 h-full w-full bg-white z-10 transition-transform duration-700 ${
-        isOpen ? "translate-x-0" : "translate-x-full"
-      }`}
-    >
-      <div className="h-full min-w-max bg-white px-3 py-4">
-        <section className="flex flex-col gap-5 p-3 justify-start">
-          <button className="h-fit bg-black px-4 py-2 rounded-md transition duration-700 hover:shadow-xl hover:scale-110">
-            <GradientText
-              colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
-              animationSpeed={3}
-              showBorder={false}
-              className="font-bold"
-            >
-              GET STARTED
-            </GradientText>
-          </button>
-          {navItems.map((d, i) => (
-            <div key={i} className="flex flex-col">
-              {/* Parent Menu */}
-              <div
-                className="flex items-center justify-between cursor-pointer font-bold text-base rounded-md shadow-[inset_0px_-1px_0px_0px_#e2e8f0] pb-1 pl-2"
-                onClick={() => d.children && toggleDropdown(d.label)}
-              >
-                <Link href={d.link ?? "#"}>{d.label}</Link>
-                {d.children && (
-                  <IoIosArrowDown
-                    className={`transition-all ${
-                      openDropdown === d.label ? "rotate-180" : ""
-                    }`}
-                  />
-                )}
-              </div>
-
-              {/* Dropdown Submenu */}
-              {d.children && openDropdown === d.label && (
-                <div className="flex flex-col min-w-max pt-1">
-                  {d.children.map((cd, i) => (
-                    <Link
-                      key={i}
-                      href={cd.link ?? "#"}
-                      className="py-2 px-3 text-sm text-gray-700"
-                    >
-                      {cd.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
-        </section>
-      </div>
-    </div>
-  );
-};
-
-const Navbar = () => {
+export function Nav() {
+  const [lastScrollY, setLastScrollY] = useState(0);
+  const [isVisible, setIsVisible] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isServicesOpen, setIsServicesOpen] = useState(false);
+  // const pathname = usePathname();
+
+  const toggleServicesDropdown = () => setIsServicesOpen(!isServicesOpen);
+
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+    if (!isMobileMenuOpen) {
+      document.body.classList.add("overflow-hidden");
+    } else {
+      document.body.classList.remove("overflow-hidden");
+    }
+  };
+
+  // Handle scroll to hide/show navbar
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY - lastScrollY > 10) {
+        // Scroll down
+        setIsVisible(false);
+      } else if (lastScrollY - window.scrollY > 10) {
+        // Scroll up
+        setIsVisible(true);
+      }
+      setLastScrollY(window.scrollY);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [lastScrollY]);
+
+  // const isHomePage = pathname === "/";
+  const navBg = lastScrollY === 0 ? "bg-transparent text-white" : "bg-white text-black";
+
   return (
-    <>
-      <nav className="sticky top-0 z-50 bg-white shadow-sm">
-        {/* left side */}
-        <div className="max-w-7xl mx-auto flex items-center justify-between px-4 py-4">
-          <section className="flex items-center gap-[10vw]">
-            <Link href="/">
-              <Image
-                src="/assets/logo/logo-b.svg"
-                alt="logo"
-                width={155}
-                height={85}
-                priority
-              />
-            </Link>
+    <nav
+      className={cn(
+        "fixed top-0 left-0 w-full h-16 md:h-20 flex px-6 md:px-28 py-5 justify-between items-center z-50 transition-all duration-300 shadow-md",
+        navBg,
+        !isVisible ? "-translate-y-full" : "translate-y-0"
+      )}
+    >
+      <Link href={"/"}>
+        <Image
+          src={
+            lastScrollY === 0
+              ? "/assets/logo/logo-w.svg"
+              : "/assets/logo/logo-b.svg"
+          }
+          height={300}
+          width={150}
+          alt="logo"
+        />
+      </Link>
 
-            {/* <MobileNav /> */}
-            <div className="hidden md:flex items-center gap-4 transition-all">
-              {navItems.map((d, i) => (
-                <div
-                  className="relative group px-4 py-3 transition-all"
-                  key={i}
-                >
-                  {/* ✅ Wrap Text in <Link> Instead of Wrapping <p> */}
-                  <Link
-                    href={d.link ?? "#"}
-                    className="flex items-center gap-1 cursor-pointer font-medium"
-                  >
-                    <span>{d.label}</span>
-                    {d.children && (
-                      <IoIosArrowDown className="rotate-180 transition-all group-hover:rotate-0" />
-                    )}
-                  </Link>
-
-                  {/* ✅ Render Dropdown Only If Children Exist */}
-                  {d.children && (
-                    <div className="absolute left-0 top-10 hidden min-w-max flex-col gap-1 rounded-lg bg-white py-3 shadow-md transition-all group-hover:flex">
-                      {d.children.map((cd, i) => (
-                        <Link
-                          href={cd.link ?? "#"}
-                          className="flex cursor-pointer items-center py-1 pl-6 pr-8 font-normal"
-                          key={i}
-                        >
-                          <span className="text-sm">{cd.label}</span>
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* right side */}
-          <section className="hidden md:flex items-center gap-8">
-            <button className="h-fit bg-black px-4 py-2 rounded-md transition duration-700 hover:shadow-xl hover:scale-110">
-              <GradientText
-                colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
-                animationSpeed={3}
-                showBorder={false}
-                className="font-bold"
+      {/* Desktop Navigation Menu */}
+      <NavigationMenu className="hidden md:flex">
+        <NavigationMenuList>
+          <NavigationMenuItem>
+            <Link href="/" legacyBehavior passHref>
+              <NavigationMenuLink
+                className={cn(
+                  navigationMenuTriggerStyle(),
+                  lastScrollY === 0 ? "text-white" : "text-black"
+                )}
               >
-                GET STARTED
-              </GradientText>
-            </button>
-          </section>
+                Home
+              </NavigationMenuLink>
+            </Link>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger
+              className={cn(
+                navigationMenuTriggerStyle(),
+                lastScrollY === 0 ? "text-white" : "text-black"
+              )}
+            >
+              Services
+            </NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <ul className="grid gap-3 p-4 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
+                <li className="row-span-3">
+                  <NavigationMenuLink asChild>
+                    <Link
+                      className="flex h-full w-full select-none flex-col text-white font-semibold justify-end rounded-md bg-gradient-to-t from-fuchsia-500 via-red-600 to-orange-400 p-6 no-underline outline-none focus:shadow-md"
+                      href="/services/saas-development"
+                    >
+                      SaaS Development
+                      <p className="text-sm font-light text-white leading-tight text-muted-foreground">
+                        We provide scalable, reliable, and user focused SaaS
+                        solutions.
+                      </p>
+                    </Link>
+                  </NavigationMenuLink>
+                </li>
+                <ListItem
+                  href="/services/web-development"
+                  title="Web Development"
+                >
+                  We build fully dynamic websites with full control in your
+                  hands.
+                </ListItem>
+                <ListItem
+                  href="/services/app-development"
+                  title="App Development"
+                >
+                  We build high-performance, cross-platform mobile apps.
+                </ListItem>
+                <ListItem
+                  href="/services/devops-services"
+                  title="DevOps Services"
+                >
+                  We help businesses deploy, manage, and optimise softwares.
+                </ListItem>
+              </ul>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger
+              className={cn(
+                navigationMenuTriggerStyle(),
+                lastScrollY === 0 ? "text-white" : "text-black"
+              )}
+            >
+              Products
+            </NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+                {components.map((component) => (
+                  <ListItem
+                    key={component.title}
+                    title={component.title}
+                    href={component.href}
+                  >
+                    {component.description}
+                  </ListItem>
+                ))}
+              </ul>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <Link href="/portfolio" legacyBehavior passHref>
+              <NavigationMenuLink
+                className={cn(
+                  navigationMenuTriggerStyle(),
+                  lastScrollY === 0 ? "text-white" : "text-black"
+                )}
+              >
+                Portfolio
+              </NavigationMenuLink>
+            </Link>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <Link href="/contact" legacyBehavior passHref>
+              <NavigationMenuLink
+                className={cn(
+                  navigationMenuTriggerStyle(),
+                  lastScrollY === 0 ? "text-white" : "text-black"
+                )}
+              >
+                Contact Us
+              </NavigationMenuLink>
+            </Link>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
 
-          {/* Mobile Menu Toggle */}
-          {isMobileMenuOpen ? (
-            <IoMdClose
-              className="text-3xl md:hidden cursor-pointer"
-              onClick={() => setIsMobileMenuOpen(false)}
-            />
-          ) : (
-            <RiMenu3Line
-              className="text-3xl md:hidden cursor-pointer"
-              onClick={() => setIsMobileMenuOpen(true)}
-            />
-          )}
+      <div className="flex items-center gap-4 text-black">
+        <Link href="/get-quote">
+          <RainbowButton className="text-sm">Get Quote</RainbowButton>
+        </Link>
 
-          {/* Mobile Navigation */}
-          <MobileNav isOpen={isMobileMenuOpen} />
+        {/* Mobile Menu Icon */}
+        <button
+          onClick={toggleMobileMenu}
+          className="md:hidden focus:outline-none"
+        >
+          <Image src={"/assets/menu.png"} height={25} width={25} alt="menu" />
+        </button>
+      </div>
+
+      {/* Mobile Navigation Menu */}
+      <div
+        className={`fixed top-0 right-0 h-screen w-full bg-white shadow-lg transform ${
+          isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
+        } transition-transform duration-300 ease-in-out z-50 md:hidden`}
+      >
+        {/* Logo + Close Button */}
+        <div className="flex items-center justify-between px-6 py-4 border-b bg-white">
+          <Link href="/">
+            <Image
+              src="/assets/logo/logo-b.svg"
+              height={40}
+              width={120}
+              alt="Logo"
+            />
+          </Link>
+          <button onClick={toggleMobileMenu} className="text-gray-700">
+            <IoClose size={24} />
+          </button>
         </div>
-      </nav>
-    </>
-  );
-};
 
-export default Navbar;
+        {/* Navigation Links */}
+        <div className="flex flex-col px-6 py-4 text-gray-900 bg-white">
+          <Link href="/" className="py-3" onClick={toggleMobileMenu}>
+            Home
+          </Link>
+          <hr />
+
+          {/* Services Dropdown */}
+          <button
+            onClick={toggleServicesDropdown}
+            className="flex justify-between items-center w-full py-3 focus:outline-none"
+          >
+            <span>Services</span>
+            <IoChevronDown
+              size={20}
+              className={`transition-transform ${isServicesOpen ? "rotate-180" : ""}`}
+            />
+          </button>
+
+          {isServicesOpen && (
+            <div className="pl-4 flex flex-col text-sm text-gray-700 bg-white">
+              <Link
+                href="/services/saas-development"
+                className="py-2"
+                onClick={toggleMobileMenu}
+              >
+                SaaS Development
+              </Link>
+              <Link
+                href="/services/web-development"
+                className="py-2"
+                onClick={toggleMobileMenu}
+              >
+                Web Development
+              </Link>
+              <Link
+                href="/services/app-development"
+                className="py-2"
+                onClick={toggleMobileMenu}
+              >
+                App Development
+              </Link>
+              <Link
+                href="/services/devops-services"
+                className="py-2"
+                onClick={toggleMobileMenu}
+              >
+                DevOps Services
+              </Link>
+            </div>
+          )}
+          <hr />
+
+          <Link href="/products" className="py-3" onClick={toggleMobileMenu}>
+            Products
+          </Link>
+          <hr />
+          <Link href="/portfolio" className="py-3" onClick={toggleMobileMenu}>
+            Portfolio
+          </Link>
+          <hr />
+          <Link href="/contact" className="py-3" onClick={toggleMobileMenu}>
+            Contact Us
+          </Link>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+const ListItem = React.forwardRef<
+  React.ElementRef<"a">,
+  React.ComponentPropsWithoutRef<"a">
+>(({ className, title, children, ...props }, ref) => {
+  return (
+    <li>
+      <NavigationMenuLink asChild>
+        <Link
+          ref={ref}
+          href={props.href ?? "#"} // ✅ Ensures href is always valid
+          className={cn(
+            "block select-none space-y-1 rounded-md p-3 text-black leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
+            className
+          )}
+          {...props}
+        >
+          <div className="text-sm font-medium leading-none">{title}</div>
+          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+            {children}
+          </p>
+        </Link>
+      </NavigationMenuLink>
+    </li>
+  );
+});
+ListItem.displayName = "ListItem";

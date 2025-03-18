@@ -1,61 +1,71 @@
-"use client";
+import Image from "next/image";
 
-import React from "react";
-import { InfiniteMovingCards } from "@/ui/MovingCards";
-
-const testimonials = [
+const reviews = [
   {
-    quote: "It was the best of times, it was the worst of times...",
-    name: "Charles Dickens",
-    title: "A Tale of Two Cities",
-    star: 4,
+    name: "Chandan Baruah",
+    username: "CEO & Founder",
+    body: "Collaborating with Alterera Networks, we are also getting new, innovative ideas that we could implement from our side to improve our business. Highly recommended.",
+    img: "/assets/projects/xplora_ai.jpg",
   },
   {
-    quote: "To be, or not to be, that is the question...",
-    name: "William Shakespeare",
-    title: "Hamlet",
-    star: 5,
+    name: "Jill Hutson",
+    username: "Vice Chancelor",
+    body: "It's been 3 years with Alterera, and they consistently give us better results. Their innovation in design, content, and lead generation sets them apart.",
+    img: "/assets/projects/xplora_ai.jpg",
   },
   {
-    quote: "All that we see or seem is but a dream within a dream.",
-    name: "Edgar Allan Poe",
-    title: "A Dream Within a Dream",
-    star: 4,
-  },
-  {
-    quote: "It is a truth universally acknowledged...",
-    name: "Jane Austen",
-    title: "Pride and Prejudice",
-    star: 5,
-  },
-  {
-    quote: "Call me Ishmael. Some years ago...",
-    name: "Herman Melville",
-    title: "Moby-Dick",
-    star: 5,
+    name: "Amrit Mishra",
+    username: "Manager",
+    body: "Working with Alterera is smooth and productive. They did really well with our last two projects, which is why we are giving them our next project too.",
+    img: "/assets/projects/xplora_ai.jpg",
   },
 ];
 
-const Testimonials = () => {
+const ReviewCard = ({
+  img,
+  name,
+  username,
+  body,
+}: {
+  img: string;
+  name: string;
+  username: string;
+  body: string;
+}) => {
   return (
-    <section className="max-w-7xl mx-auto px-4 bg-white bg-opacity-95 pt-20 md:pt-36">
-      {/* Heading Section */}
-      <div className="flex flex-col gap-4 md:gap-8 text-center">
-        <h1 className="text-3xl md:text-4xl font-bold">
-          Our{" "}
-          <span className="bg-[#163435] px-2 text-white">testimonials</span>
-        </h1>
-        <p className="text-lg md:text-xl text-gray-700">
-          Some of the reviews we received from our clients.
-        </p>
+    <figure className="relative flex flex-col justify-between h-full md:w-full cursor-pointer overflow-hidden rounded-xl border p-4 border-gray-950/[.1] bg-white">
+      <div className="flex flex-row items-center gap-3">
+        <Image className="rounded-md" width="70" height="70" alt="" src={img} />
+        <div className="flex flex-col">
+          <figcaption className="text-lg font-medium dark:text-white">
+            {name}
+          </figcaption>
+          <p className="text-sm font-normal dark:text-white/40">{username}</p>
+        </div>
       </div>
-
-      {/* Testimonial Cards */}
-      <div className="w-full flex justify-center md:mt-5">
-        <InfiniteMovingCards items={testimonials} direction="left" speed="slow" />
-      </div>
-    </section>
+      <blockquote className="mt-2 text-lg">{body}</blockquote>
+    </figure>
   );
 };
 
-export default Testimonials;
+export function Testimonials() {
+  return (
+    <section className="bg-white px-6 md:px-28 py-10">
+      <div>
+        <h1 className="text-4xl font-bold pb-2">Testimonials</h1>
+        <p className="md:w-[50%]">
+          Discover how Alterera has helped others achieve their goals. See
+          real stories about how Konceptslab overcame challenges
+        </p>
+      </div>
+
+      <div className="flex flex-col md:flex-row justify-between gap-5 my-8">
+        {/* <Marquee pauseOnHover className="[--duration:30s]"> */}
+        {reviews.map((review) => (
+          <ReviewCard key={review.username} {...review} />
+        ))}
+        {/* </Marquee> */}
+      </div>
+    </section>
+  );
+}

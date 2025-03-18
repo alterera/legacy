@@ -1,23 +1,27 @@
-import Faq from "@/components/Faq";
+
+import About from "@/components/About";
+// import Careers from "@/components/Careers";
+import Collab from "@/components/Collab";
 import Hero from "@/components/Hero";
-import Process from "@/components/Process";
-import Quote from "@/components/Quote";
+import Industries from "@/components/Industries";
 import Services from "@/components/Services";
-import Tech from "@/components/Tech";
-import Testimonials from "@/components/Testimonials";
-import Us from "@/components/Us";
+import Statics from "@/components/Statics";
+import { Testimonials } from "@/components/Testimonials";
+import Trending from "@/components/Trending";
 
 export default function Home() {
   return (
     <>
+      
       <Hero />
-      <Tech />
-      <Quote />
+      <About />
+      <Statics />
       <Services />
-      <Process />
+      <Industries />
       <Testimonials />
-      <Us />
-      <Faq />
+      <Trending />
+      {/* <Careers /> */}
+      <Collab />
     </>
   );
 }
