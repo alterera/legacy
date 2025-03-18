@@ -7,20 +7,18 @@ import CountUp from "./ui/count-up";
 import Image from "next/image";
 // import Spline from "@splinetool/react-spline/next";
 
-
-
 const Hero = () => {
   return (
     <section className="flex bg-[#192448] flex-col gap-8 md:justify-between px-6 md:px-28 py-10 md:py-28 pt-24 relative text-white">
       <div className="absolute inset-0 w-full h-full md:flex hidden">
-      {/* <Spline scene="https://prod.spline.design/gqYk0kZGpZRWTeS5/scene.splinecode" /> */}
+        {/* <Spline scene="https://prod.spline.design/gqYk0kZGpZRWTeS5/scene.splinecode" /> */}
       </div>
       {/* bg-blue-500 h-screen   justify-center text-white */}
       <div className="flex flex-col justify-between h-full z-20 gap-20">
         {/* Header */}
         <header className="flex justify-between flex-col gap-5 md:flex-row w-full h-full">
-          <p className="text-sm md:text-base w-1/2">{HeroData.tagline}</p>
-          <h1 className="md:text-end text-4xl md:text-6xl font-semibold md:w-1/2">
+          <p className="text-sm md:text-base w-1/3 text-white/80 font-medium">{HeroData.tagline}</p>
+          <h1 className="md:text-end text-4xl md:text-7xl font-medium md:w-2/3">
             {HeroData.title}
           </h1>
         </header>
@@ -30,9 +28,9 @@ const Hero = () => {
           {/* Left Section - Text & Button */}
           <div className="flex flex-col md:max-w-2xl gap-12 md:gap-36 h-full">
             <div className="flex flex-col items-start gap-8">
-              <p className="">{HeroData.description}</p>
+              <p className="text-white/80">{HeroData.description}</p>
               <Link
-                href="/get-started"
+                href="/contact"
                 aria-label="Get Started with our services"
                 className="px-2 bg-white/20 py-2 rounded-full flex items-center gap-2 hover:bg-white/30 transition-all duration-300 hover:scale-[1.02]"
               >
@@ -47,13 +45,18 @@ const Hero = () => {
             <div className="flex flex-col md:flex-row gap-4 h-full pb-10 md:pb-0">
               {/* Left Section (Our Services) */}
               <div className="pr-10 flex flex-col justify-end">
-                <p className="text-sm md:text-base mt-auto text-gray-400">Our Services</p>
+                <p className="text-sm md:text-base mt-auto text-gray-400">
+                  Our Services
+                </p>
               </div>
 
               {/* Right Section (Services List) */}
               <div className="grid grid-cols-2 gap-8">
                 {HeroData.services.map((service, index) => (
-                  <p key={index} className="flex items-center gap-1 text-base text-gray-300 font-normal cursor-pointer hover:text-gray-100">
+                  <p
+                    key={index}
+                    className="flex items-center gap-1 text-sm md:text-base text-gray-300 font-medium cursor-pointer hover:text-gray-100"
+                  >
                     <FiCheck />
                     {service}
                   </p>
@@ -82,29 +85,30 @@ const Hero = () => {
             </div>
 
             <div className="p-6 rounded-3xl shadow-lg flex flex-col justify-between aspect-square w-full bg-white hover:scale-[1.05] transition-all duration-300 cursor-pointer">
-              <div className="flex ">
+              <div className="flex">
                 <Image
                   src="/assets/react.svg"
-                  height={30}
-                  width={30}
+                  height={35}
+                  width={35}
                   alt="react"
-                  className="bg-[#1D1046] rounded-full p-1"
+                  className="bg-[#1D1046] rounded-full p-1 border"
                 />
                 <Image
                   src="/assets/react.svg"
-                  height={30}
-                  width={30}
+                  height={35}
+                  width={35}
                   alt="react"
-                  className="bg-[#1D1046] rounded-full p-1"
+                  className="bg-[#1D1046] rounded-full p-1 -ml-[8px] border border-white"
                 />
                 <Image
                   src="/assets/react.svg"
-                  height={30}
-                  width={30}
+                  height={35}
+                  width={35}
                   alt="react"
-                  className="bg-[#1D1046] rounded-full p-1"
+                  className="bg-[#1D1046] rounded-full p-1 -ml-[8px] border border-white"
                 />
               </div>
+
               <p className="text-xs text-[#4B5563]">
                 your partner in design excellence
               </p>

@@ -52,14 +52,14 @@ const OurSerivesSlider: React.FC<PropType> = (props) => {
                 <Button>{slide.btnTitle}</Button>
               </div>
 
-              {/* Right: Image */}
-              <div className="md:w-1/2 h-full">
+              {/* Right: Image with Fixed Height */}
+              <div className="md:w-1/2 h-[300px] md:h-[500px]">
                 <Image
                   src={slide.image}
-                  height={300}
                   width={400}
+                  height={300} 
                   alt="slide"
-                  className="w-full object-cover rounded-b-2xl md:rounded-r-2xl md:rounded-bl-none"
+                  className="w-full h-full object-cover rounded-b-2xl md:rounded-r-2xl md:rounded-bl-none"
                 />
               </div>
             </div>

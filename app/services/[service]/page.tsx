@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { FiCheck } from "react-icons/fi";
 import { GiRecycle } from "react-icons/gi";
@@ -11,8 +11,13 @@ import OurSerivesSlider from "@/components/embla/OurServicesSlider";
 import Image from "next/image";
 import Statics from "@/components/Statics";
 import Collab from "@/components/Collab";
-
-// import EmblaCarousel from '@/components/testimonials/EmblaCarousel'
+import { sanityClient } from "@/lib/sanity";
+import {
+  PortableText,
+  PortableTextBlock,
+  PortableTextComponents,
+  PortableTextComponentProps,
+} from "@portabletext/react";
 
 type CarouselItem = {
   title: string;
@@ -40,9 +45,7 @@ type Strategy = {
   icon: string;
   title: string;
   heading: string;
-  description: string;
-  listItems: string[];
-  ending: string;
+  richTextContent: PortableTextBlock[];
 };
 
 type VisualData = {
@@ -57,8 +60,7 @@ type TechStack = {
 
 type StackData = {
   heading: string;
-  description: string;
-  listItems: string[];
+  richTextContent: PortableTextBlock[];
   stacks: TechStack[];
 };
 
@@ -76,167 +78,121 @@ type ServiceData = {
   techStack: StackData;
 };
 
-const services: Record<string, ServiceData> = {
-  "saas-development": {
-    label: "SaaS Solutions",
-    title: "SaaS Development",
-    description:
-      "We create high-quality websites with Next.js, React, and modern technologies.",
-    services: [
-      "CMS Powered Website",
-      "Scalable Web Solution",
-      "Secure Hosting & Deployments",
-      "Dynamic Content Management",
-      "SEO & Performance Optimization",
-      "Custom UI/UX Development",
-    ],
-    whyChooseUs:
-      "We build fully dynamic, CMS-driven websites that put content control in your hands without compromising performance or security.",
-    carouselItems: [
-      {
-        title: "CMS Powered",
-        description: "Easily manage and update your content.",
-        icon: "Cog",
-        bgColor: "#FFD700",
-      },
-      {
-        title: "Secure Hosting",
-        description: "Reliable and scalable hosting solutions.",
-        icon: "Cog",
-        bgColor: "#FF5733",
-      },
-      {
-        title: "SEO Optimization",
-        description: "Enhance visibility and search ranking.",
-        icon: "Cog",
-        bgColor: "#33A1FF",
-      },
-      {
-        title: "Custom UI/UX",
-        description: "Tailored experiences for better engagement.",
-        icon: "Cog",
-        bgColor: "#28A745",
-      },
-      {
-        title: "Scalable Solutions",
-        description: "Future-proof web development strategies.",
-        icon: "Cog",
-        bgColor: "#9C27B0",
-      },
-    ],
-    coreServices: [
-      {
-        title: "Cloud Architecture and Management",
-        description:
-          "The backbone of every successful SaaS platform is a secure, scalable, and efficient cloud infrastructure. We specialise in designing and managing robust cloud solutions to ensure seamless operations, optimised performance, and minimal downtime.",
-        btnTitle: "Learn More",
-        btnUrl: "#",
-        image: "/assets/data.png",
-      },
-      {
-        title: "Cloud Architecture and Management 2",
-        description:
-          "The backbone of every successful SaaS platform is a secure, scalable, and efficient cloud infrastructure. We specialise in designing and managing robust cloud solutions to ensure seamless operations, optimised performance, and minimal downtime.",
-        btnTitle: "Learn More",
-        btnUrl: "#",
-        image: "/assets/data.png",
-      },
-    ],
-    howItWorks: [
-      {
-        icon: "Wrench", // Lucide icon name
-        title: "Planning",
-        description: "Strategize for success.",
-        timeline: "1 Week",
-      },
-      {
-        icon: "Code", // Lucide icon name
-        title: "Development",
-        description: "Code and build efficiently.",
-        timeline: "4-8 Weeks",
-      },
-      {
-        icon: "Bug", // Lucide icon name
-        title: "Testing",
-        description: "Ensure quality and security.",
-        timeline: "1 Week",
-      },
-      {
-        icon: "Rocket", // Lucide icon name
-        title: "Deployment",
-        description: "Launch the project successfully.",
-        timeline: "Ongoing",
-      },
-    ],
-    strategies: {
-      icon: "GiRecycle",
-      title: "Strategy",
-      heading: "SaaS Roadmap",
-      description:
-        "A well-defined strategy is crucial for a successful SaaS product. Our roadmap includes:",
-      listItems: ["List 1", "List 2"],
-      ending:
-        "With a robust strategy, we help you minimize risks, optimize costs, and accelerate time to market.",
-    },
-    visual: {
-      title: "Growth & Maintenance",
-      description:
-        "Post-launch, we provide continuous monitoring, updates, and support to keep your SaaS running smoothly.",
-    },
-    techStack: {
-      heading: "Tech We Use",
-      description:
-        "We leverage modern frameworks, cloud platforms, and security protocols to ensure a robust SaaS product.",
-      listItems: [
-        "✔️ Scalable Infrastructure",
-        "✔️ Cloud-Native",
-        "✔️ API-First Design",
-        "✔️ Multi-Tenancy Support",
-        "✔️ Security & Compliance",
-      ],
-      stacks: [
-        { image: "/assets/tech/svelte.svg", name: "React" },
-        { image: "/assets/tech/svelte.svg", name: "Node.js" },
-        { image: "/assets/tech/svelte.svg", name: "Tailwind CSS" },
-        { image: "/assets/tech/svelte.svg", name: "Docker" },
-        { image: "/assets/tech/svelte.svg", name: "Firebase" },
-      ],
-    },
+const components: PortableTextComponents = {
+  list: {
+    bullet: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
+      <ul className="list-disc list-inside">{children}</ul>
+    ),
+    number: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
+      <ol className="list-decimal list-inside">{children}</ol>
+    ),
+  },
+  listItem: {
+    bullet: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
+      <li className="flex items-center gap-2">
+        <FiCheck className="text-blue-500" size={16} />
+        {children}
+      </li>
+    ),
+    number: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
+      <li className="ml-4">{children}</li>
+    ),
   },
 };
-
-// const OPTIONS: EmblaOptionsType = { loop: true };
 
 const ServicePage = () => {
   const params = useParams<{ service: string }>();
   const serviceName = params.service;
+  const [serviceData, setServiceData] = useState<ServiceData | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  const serviceData = services[serviceName];
+  useEffect(() => {
+    const fetchServiceData = async () => {
+      try {
+        const query = `*[_type == "service" && slug.current == $serviceName][0]{
+          label,
+          title,
+          whyChooseUs,
+          services,
+          carouselItems[] {
+        title,
+        description,
+        "icon": icon.asset->url,        
+        bgColor
+      },
+          coreServices[]{
+            title,
+            description,
+            btnTitle,
+            btnUrl,
+            "image": image.asset->url
+          },
+          howItWorks[] {
+    "icon": icon.asset->url,
+    title,
+    description,
+    timeline
+  },
+          strategies {
+    title,
+    heading,
+    richTextContent
+  },
+          visual,
+          techStack {
+            heading,
+            richTextContent,
+            stacks[] {
+              "image": image.asset->url,
+              name
+            }
+          }
+        }`;
+        const data = await sanityClient.fetch(query, { serviceName });
+        console.log(data); // Debug the fetched data
+        setServiceData(data);
+      } catch (err) {
+        setError("Failed to fetch service data");
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchServiceData();
+  }, [serviceName]);
+
+  if (loading) {
+    return <p className="text-center py-10">Loading...</p>;
+  }
+
+  if (error) {
+    return <p className="text-center py-10">{error}</p>;
+  }
 
   if (!serviceData) {
     return <p className="text-center py-10">Service not found.</p>;
   }
 
   const OPTIONS: EmblaOptionsType = { loop: true };
-  // const SLIDE_COUNT = 5
-  // const SLIDES = Array.from(Array(SLIDE_COUNT).keys())
 
   return (
     <>
       <section className="w-full">
         <div className="md:px-28 px-6 pt-28 pb-16 text-white">
           <div className="flex flex-col justify-between gap-10 md:gap-64">
-            <p>{serviceData.label}</p>
+            <p className="text-white/80 font-medium">{serviceData.label}</p>
             <div className="flex justify-between flex-col md:flex-row gap-10">
               <div className="flex flex-col md:flex-row gap-5">
                 <p className="flex items-end md:justify-center text-gray-300 text-sm">
                   Our Services
                 </p>
-                <div className="grid grid-cols-2 gap-6 text-sm">
+                <div className="grid grid-cols-2 gap-6 cursor-pointer">
                   {serviceData.services.map((service, index) => (
                     <p
                       key={index}
-                      className="flex items-center gap-1 font-normal"
+                      className="flex items-center gap-1 font-normal text-white/80 hover:text-white"
                     >
                       <FiCheck />
                       {service}
@@ -280,7 +236,6 @@ const ServicePage = () => {
           </div>
 
           <div className="py-16">
-            {/* <p className="text-xs">Check Out</p> */}
             <h1 className="text-4xl font-medium py-5">Our Services</h1>
             <hr className="pb-10 w-52" />
             <OurSerivesSlider
@@ -294,25 +249,30 @@ const ServicePage = () => {
             <p className="pb-10">A streamlined process for SaaS success.</p>
 
             <div className="flex flex-col md:flex-row justify-between gap-5">
-              {serviceData.howItWorks.map((work, i) => {
-                return (
-                  <div
-                    key={i}
-                    className="hover:shadow-md w-full p-5 border rounded-xl flex flex-col gap-3"
-                  >
-                    {/* Dynamic Lucide Icon with Background */}
-                    <div className="bg-gray-100 p-4 rounded-full w-fit">
-                      <Image src={'/assets/icons/star.svg'} height={15} width={15} alt="ast" />
-                    </div>
-
-                    <h1 className="font-medium text-2xl">{work.title}</h1>
-                    <p className="text-sm">{work.description}</p>
-                    <p className="text-sm bg-gray-100 px-4 w-fit rounded-2xl">
-                      Timeline: {work.timeline}
-                    </p>
+              {serviceData.howItWorks.map((work, i) => (
+                <div
+                  key={i}
+                  className="hover:shadow-md w-full p-5 border rounded-xl flex flex-col gap-3"
+                >
+                  {/* Dynamic Icon with Background */}
+                  <div className="bg-gray-100 p-4 rounded-full w-fit">
+                    {work.icon && (
+                      <Image
+                        src={work.icon} // Use the resolved icon URL
+                        alt={work.title || "Workflow icon"}
+                        width={15}
+                        height={15}
+                      />
+                    )}
                   </div>
-                );
-              })}
+
+                  <h1 className="font-medium text-2xl">{work.title}</h1>
+                  <p className="text-sm">{work.description}</p>
+                  <p className="text-sm bg-gray-100 px-4 w-fit rounded-2xl">
+                    Timeline: {work.timeline}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -324,16 +284,15 @@ const ServicePage = () => {
                 <GiRecycle color="black" size={20} />
                 {serviceData.strategies.title}
               </span>
-              <h1 className="text-3xl font-semibold">
+              <h1 className="text-3xl font-semibold pb-5">
                 {serviceData.strategies.heading}
               </h1>
-              <p className="py-5">{serviceData.strategies.description}</p>
-              <ul className="list-disc leading-7">
-                {serviceData.strategies.listItems.map((item, i) => (
-                  <li key={i} className="flex items-center gap-2"> <FiCheck className="text-blue-500" size={16} /> {item}</li>
-                ))}
-              </ul>
-              <p className="pt-10">{serviceData.strategies.ending}</p>
+              <div className="prose max-w-none">
+                <PortableText
+                  value={serviceData.strategies.richTextContent}
+                  components={components}
+                />
+              </div>
             </div>
             <div className="md:w-1/3 relative flex items-center flex-col justify-end overflow-hidden">
               {/* Background Video */}
@@ -364,16 +323,17 @@ const ServicePage = () => {
                 {serviceData.techStack.stacks.map((stack, i) => (
                   <div
                     key={i}
-                    className="bg-gray-50 hover:bg-gray-100 flex flex-col items-center gap-2 py-4 rounded-md h-[110px] justify-center"
+                    className="bg-gray-50 flex flex-col items-center gap-2 py-6 rounded-lg hover:bg-gray-100"
                   >
-                    <Image
-                      src={stack.image}
-                      alt={stack.name}
-                      width={30}
-                      height={30}
-                      className=""
-                    />
-                    <p className="text-sm text-center">{stack.name}</p>
+                    {stack.image && (
+                      <Image
+                        src={stack.image}
+                        alt={stack.name}
+                        width={30}
+                        height={30}
+                      />
+                    )}
+                    <p className="text-sm">{stack.name}</p>
                   </div>
                 ))}
               </div>
@@ -382,12 +342,12 @@ const ServicePage = () => {
                 <h1 className="text-2xl font-semibold py-4">
                   {serviceData.techStack.heading}
                 </h1>
-                <p className="">{serviceData.techStack.description}</p>
-                <ul className="py-4 leading-7">
-                  {serviceData.techStack.listItems.map((item, i) => (
-                    <li key={i}>{item}</li>
-                  ))}
-                </ul>
+                <div className="prose max-w-none">
+                  <PortableText
+                    value={serviceData.techStack.richTextContent}
+                    components={components}
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -395,10 +355,6 @@ const ServicePage = () => {
 
         <Statics />
         <Collab />
-
-        {/* <div className="bg-white py-20">
-          <EmblaCarousel slides={SLIDES} options={OPTIONS} />
-        </div> */}
       </section>
     </>
   );

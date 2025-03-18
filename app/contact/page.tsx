@@ -1,7 +1,7 @@
 import { InteractiveHoverButton } from "@/components/magicui/interactive-hover-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { MoveRight } from "lucide-react";
+import { Mail, MoveRight, Phone } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 import { Textarea } from "@/components/ui/textarea";
@@ -35,7 +35,7 @@ const page = () => {
     <section className="w-full">
       <div className="md:px-28 px-6 pt-20 pb-16 text-white">
         <div className="flex flex-col py-10 justify-between gap-10 md:gap-52">
-          <p>Contact Us</p>
+          <p className="font-medium text-white/80">Contact Us</p>
           <div className="flex flex-col md:flex-row gap-32">
             <div className="">
               <h1 className="text-5xl md:text-7xl font-normal mb-4">
@@ -47,10 +47,10 @@ const page = () => {
                 Let&apos;s discuss how we can help bring your ideas to life.
               </p>
             </div>
-            <div className="flex flex-col gap-2 ">
-              <p>Quick Contact</p>
-              <p>+91 990-651-4212</p>
-              <p>hello@alterera.net</p>
+            <div className="flex flex-col gap-2">
+              <p className="text-lg font-medium text-white/60 mb-2">Quick Contact</p>
+              <p className="flex items-center gap-1"><Phone size={16} />+91 990-651-4212</p>
+              <p className="flex items-center gap-2"><Mail size={16} />hello@alterera.net</p>
             </div>
           </div>
         </div>
@@ -60,20 +60,20 @@ const page = () => {
         <div className="flex justify-between gap-5">
           {contactTabs.map((contact, i) => (
             <div
-              className="bg-gray-50 w-full p-8 rounded-2xl hover:bg-[#192448] hover:text-white hover:shadow-md"
+              className="group rounded-2xl bg-gray-50 p-8 w-full transition-all duration-300 hover:bg-[#192448] hover:shadow-xl"
               key={i}
             >
-              <h1 className="text-xl font-semibold mb-2">{contact.title}</h1>
-              <p className="text-gray-600 text-sm mb-5">
+              <h3 className="text-xl font-medium group-hover:text-white">{contact.title}</h3>
+              <p className="mt-2 text-gray-600 group-hover:text-white/80">
                 {contact.description}
               </p>
               <Link
                 href={contact.url}
-                className="mb-2 text-sm flex items-center gap-2 font-medium"
+                className="mt-4 inline-flex items-center gap-2 text-primary group-hover:text-white"
               >
                 {contact.email} <MoveRight size={16} />
               </Link>
-              <p className="text-sm text-gray-500">{contact.time}</p>
+              <p className="mt-2 text-sm text-gray-500 group-hover:text-white/60">{contact.time}</p>
             </div>
           ))}
         </div>
@@ -147,8 +147,8 @@ const page = () => {
               </div>
               <div>
                 <h1 className="text-lg font-medium">Contact Information</h1>
-                <p>+91 990-651-4212</p>
-                <p>hello@alterera.net</p>
+                <p className="flex items-center gap-1"><Phone size={16} />+91 990-651-4212</p>
+                <p className="flex items-center gap-2"><Mail size={16} /> hello@alterera.net</p>
               </div>
             </div>
 

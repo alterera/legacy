@@ -14,7 +14,7 @@ const reviews = [
     img: "/assets/projects/xplora_ai.jpg",
   },
   {
-    name: "John Doe",
+    name: "Amrit Mishra",
     username: "Manager",
     body: "Working with Alterera is smooth and productive. They did really well with our last two projects, which is why we are giving them our next project too.",
     img: "/assets/projects/xplora_ai.jpg",
@@ -54,7 +54,7 @@ export function Testimonials() {
       <div>
         <h1 className="text-4xl font-bold pb-2">Testimonials</h1>
         <p className="md:w-[50%]">
-          Discover how Konceptslab has helped others achieve their goals. See
+          Discover how Alterera has helped others achieve their goals. See
           real stories about how Konceptslab overcame challenges
         </p>
       </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import { ChevronRight, Link as LinkIcon } from "lucide-react";
 import Statics from "@/components/Statics";
 import Collab from "@/components/Collab";
 import { useParams } from "next/navigation";
+import { sanityClient } from "@/lib/sanity"; // Ensure you have a configured Sanity client
 
 type PortfolioData = {
   category: string;
@@ -32,40 +33,61 @@ type techProps = {
   image: string;
 };
 
-const projects: Record<string, PortfolioData> = {
-  "saint-vivekanand-school": {
-    category: "Web Development",
-    name: "St. Vivekanand School",
-    description:
-      "We were tasked with transforming a complex Figma design into a fully functional website for Indic Lancers, emphasizing a sophisticated user interface (UI) and user experience (UX). The project involved implementing a dark mode tailored for gaming servers and developing multiple interconnected pages to showcase their diverse services.",
-    client: "St. Vivekanand School - Nipun Gupta",
-    industry: "Education",
-    techs: [
-      {
-        name: "SvelteKit",
-        image: "/assets/tech/svelte.svg",
-      },
-    ],
-    image: "/assets/projects/indic.png",
-    overview: "lorem ipsum",
-    liveUrl: "https://stvivekanandschool.com",
-    clientLogo: "/assets/clients/indic.png",
-    clientName: "Nipun Gupta",
-    clientPosition: "Director at St. Vivekanand School",
-    clientReview:
-      "The team successfully brought our complex design to life, delivering a website that is both visually stunning and highly functional. The dark mode and intricate UI elements have been executed flawlessly, providing our users with an exceptional experience.",
-  },
-};
-
 const PortfolioPage = () => {
   const params = useParams<{ portfolio: string }>();
-  const portfolioName = params.portfolio;
+  const portfolioSlug = params.portfolio;
+  const [portfolioData, setPortfolioData] = useState<PortfolioData | null>(
+    null
+  );
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  const portfolioData = projects[portfolioName];
+  useEffect(() => {
+    const fetchPortfolioData = async () => {
+      try {
+        const query = `*[_type == "project" && slug.current == $portfolioSlug][0]{
+          category,
+          name,
+          description,
+          client,
+          industry,
+          techs[] {
+            name,
+            "image": image.asset->url
+          },
+          "image": image.asset->url,
+          overview,
+          liveUrl,
+          "clientLogo": clientLogo.asset->url,
+          clientName,
+          clientPosition,
+          clientReview
+        }`;
+        const data = await sanityClient.fetch(query, { portfolioSlug });
+        setPortfolioData(data);
+      } catch (err) {
+        setError("Failed to fetch portfolio data");
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPortfolioData();
+  }, [portfolioSlug]);
+
+  if (loading) {
+    return <p className="text-center py-10">Loading...</p>;
+  }
+
+  if (error) {
+    return <p className="text-center py-10">{error}</p>;
+  }
 
   if (!portfolioData) {
     return <p className="text-center py-10">Portfolio not found.</p>;
   }
+
   return (
     <section className="w-full">
       <div className="md:px-28 px-6 pt-28 pb-16 text-white">
@@ -95,7 +117,7 @@ const PortfolioPage = () => {
                   Technologies
                 </p>
                 <div className="flex gap-2">
-                  {portfolioData.techs.map((tech, i) => (
+                  {portfolioData.techs?.map((tech, i) => (
                     <div
                       className="flex items-center gap-1 bg-white/10 w-fit px-3 py-1 rounded-2xl"
                       key={i}
@@ -138,7 +160,6 @@ const PortfolioPage = () => {
             <div className="bg-gray-100 p-5 rounded-2xl">
               <h1 className="text-2xl font-medium pb-3">Start Project</h1>
               <form action="">
-                {/* <div className="flex justify-between gap-10"> */}
                 <div className="">
                   <Input
                     className="bg-white py-5"
@@ -151,7 +172,6 @@ const PortfolioPage = () => {
                     placeholder="Your email"
                   ></Input>
                 </div>
-                {/* </div> */}
                 <div className="w-full pt-5">
                   <Textarea
                     className="bg-white pb-10"

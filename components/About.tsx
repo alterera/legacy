@@ -39,9 +39,10 @@ const About = () => {
   );
   return (
     <>
-      <section className="w-full rounded-t-3xl px-6 md:px-28 pt-16 bg-white pb-16">
+      <section className="w-full rounded-t-[2rem] px-6 md:px-28 pt-5 md:pt-10 bg-white pb-16">
         <div className="flex flex-col md:flex-row gap-10 w-full">
-          <div className="flex flex-col items-start justify-between md:w-1/2">
+          <div className="flex flex-col justify-between items-start md:w-1/2">
+          <div className="flex flex-col gap-5">
             <h1 className="my-3">
               <GradientText
                 colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
@@ -50,25 +51,25 @@ const About = () => {
               </GradientText>
             </h1>
 
-            <h1 className="text-4xl font-medium">
+            <h1 className="text-3xl md:text-4xl font-medium">
               Focused On Your Goals We Provide Innovative And Personalized
               Solutions For Success.
             </h1>
 
-            <p className="my-5">
+            <p className=" text-slate-700">
               Discover the difference with our human-centered approach. Click
               below to learn more about how we can support you on your journey.
             </p>
             <Link
-              href="/get-started"
-              aria-label="Get Started with our services"
-              className="p-2 bg-[#16244B] mb-16 rounded-full flex items-center gap-2 hover:bg-[#1b2a52] text-white text-sm font-semibold transition-all duration-300 hover:scale-[1.02]"
+              href="/about"
+              className="p-2 bg-[#16244B] mb-16 rounded-full flex items-center gap-2 hover:bg-[#1b2a52] text-white text-sm font-semibold transition-all duration-300 hover:scale-[1.02] w-fit"
             >
               <p className="px-2">View More</p>
               <span className="rounded-full p-2 bg-white text-[#192448]">
                 <BsArrowRight size={20} />
               </span>
             </Link>
+          </div>
 
             <div className="relative flex h-[300px] md:h-[500px] w-full overflow-hidden rounded-2xl border flex-col items-center justify-center">
               <video
@@ -111,12 +112,12 @@ const About = () => {
                   {slides.map((slide) => (
                     <CarouselItem key={slide.link}>
                       <div
-                        className="relative rounded-2xl overflow-hidden bg-cover bg-center min-h-[600px] md:min-h-[800px] flex items-end"
+                        className="relative rounded-3xl overflow-hidden bg-cover bg-center min-h-[600px] md:min-h-[800px] flex items-end"
                         style={{ backgroundImage: `url(${slide.image})` }}
                       >
                         {/* Content inside the slide */}
-                        <div className=" bg-[#E7EBF3] p-6 m-4 rounded-2xl z-10">
-                          <h1 className="text-black text-3xl md:text-4xl font-medium pb-5">
+                        <div className=" bg-[#efefef] p-6 m-4 rounded-2xl z-10">
+                          <h1 className="text-black text-2xl md:text-4xl font-medium pb-5">
                             {slide.title}
                           </h1>
                           <p className="pb-5 text-sm md:text-base">{slide.description}</p>

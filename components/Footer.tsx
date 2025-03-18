@@ -1,70 +1,80 @@
+import { Phone, Mail } from "lucide-react";
 import Link from "next/link";
-import { FaPhoneAlt } from "react-icons/fa";
-import { MdOutlineEmail, MdArrowOutward } from "react-icons/md";
+import { MdArrowOutward } from "react-icons/md";
+
+const socialLinks = [
+  {
+    name: "Instagram",
+    url: "https://instagram.com/alterera_net",
+  },
+  {
+    name: "Facebook",
+    url: "https://facebook.com/alterera.net",
+  },
+  {
+    name: "LinkedIn",
+    url: "https://linkedin.com/company/Alterera",
+  },
+  {
+    name: "Github",
+    url: "https://github.com/Alterera",
+  },
+  {
+    name: "WhatsApp",
+    url: "https://wa.me/+919906514212",
+  },
+];
 
 const Footer = () => {
   return (
-    <footer className="bg-[#0E1A3A] text-white px-6 md:px-28 py-5">
+    <footer className=" text-white px-6 md:px-28 py-5">
       <div className="grid md:grid-cols-2 gap-10 md:py-14 py-5">
         {/* Left Section */}
         <div>
-          <h2 className="text-4xl md:text-5xl font-medium mb-14">
+          <h2 className="text-3xl md:text-5xl font-medium mb-14">
             Let&apos;s Start a Meaningful Conversation and Create Something
             Great Together.
           </h2>
           {/* Social Media Links */}
           <div className="mb-14">
             <h3 className="font-semibold mb-2">Social Media</h3>
-            <div className="flex flex-wrap gap-4">
-              <Link
-                href="#"
-                className="hover:underline flex items-center gap-2"
-              >
-                Instagram <MdArrowOutward />
-              </Link>
-              <Link
-                href="#"
-                className="hover:underline flex items-center gap-2"
-              >
-                Facebook <MdArrowOutward />
-              </Link>
-              <Link
-                href="#"
-                className="hover:underline flex items-center gap-2"
-              >
-                LinkedIn <MdArrowOutward />
-              </Link>
-            </div>
-            <div className="flex flex-wrap gap-4 mt-5">
-              <Link
-                href="#"
-                className="hover:underline flex items-center gap-2"
-              >
-                Github <MdArrowOutward />
-              </Link>
-              <Link
-                href="#"
-                className="hover:underline flex items-center gap-2"
-              >
-                WhatsApp <MdArrowOutward />
-              </Link>
+            <div className="flex flex-wrap gap-4 text-sm md:text-base md:w-[60%]">
+              {socialLinks.map((social) => (
+                <Link
+                  href={social.url}
+                  className="hover:underline flex items-center gap-2"
+                  key={social.url.slice(5, 9)}
+                >
+                  {social.name} <MdArrowOutward />
+                </Link>
+              ))}
             </div>
           </div>
 
           {/* Address */}
           <div>
             <h3 className="font-semibold mb-2">Address</h3>
-            <p>2nd Floor, Kalpana Market, GNB Rd</p>
-            <p>Guwahati, Assam - 781003</p>
-            <Link href='tel:+919906514212' className="mt-5 flex gap-2 items-center"><FaPhoneAlt />+91 990 651 4212</Link>
-            <p>
-              <a
-                href="mailto:hello@alterera.net"
-                className="hover:underline flex items-center gap-2"
+            <div className="text-sm md:text-base flex flex-col gap-2">
+              <p>2nd Floor, Kalpana Market, GNB Rd</p>
+              <p>Guwahati, Assam - 781003</p>
+            </div>
+            <div className="text-sm md:text-base flex flex-col gap-2">
+              <Link
+                href="tel:+919906514212"
+                className="mt-5 flex gap-1 items-center"
               >
-                <MdOutlineEmail /> hello@alterera.net
-              </a>
-            </p>
+                <Phone size={16} />
+                +91 990 651 4212
+              </Link>
+              <p>
+                <a
+                  href="mailto:hello@alterera.net"
+                  className="hover:underline flex items-center gap-2"
+                >
+                  <Mail size={16}/> hello@alterera.net
+                </a>
+              </p>
+            </div>
           </div>
         </div>
 
@@ -75,17 +85,17 @@ const Footer = () => {
             <input
               type="text"
               placeholder="Your Name"
-              className="w-full bg-[#15244D] text-white px-4 py-3 rounded-md focus:outline-none"
+              className="w-full bg-[#20305B] text-white px-4 py-3 rounded-md focus:ring-blue-400"
             />
             <input
               type="email"
               placeholder="Email"
-              className="w-full bg-[#15244D] text-white px-4 py-3 rounded-md focus:outline-none"
+              className="w-full bg-[#20305B] text-white px-4 py-3 rounded-md focus:ring-blue-400"
             />
             <textarea
               placeholder="Your Message"
               rows={4}
-              className="w-full bg-[#15244D] text-white px-4 py-3 rounded-md focus:outline-none flex-grow"
+              className="w-full bg-[#20305B] text-white px-4 py-3 rounded-md  flex-grow"
             ></textarea>
             <button className="bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-md text-white font-medium">
               Send Message

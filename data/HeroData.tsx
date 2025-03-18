@@ -2,7 +2,7 @@ export const HeroData = {
     tagline: "A Software Enterprise",
     title: "Transforming Digital Experiences.",
     description:
-      "We help businesses of all sizes turn ideas into digital reality—seamlessly and humanely. With technology-driven solutions, we create value and drive growth.",
+      "We help businesses of all sizes turn ideas into digital reality — seamlessly and humanely. With technology - driven solutions, we create value and drive growth.",
     buttonText: "Let's Talk",
     buttonLink: "/get-started",
     services: [

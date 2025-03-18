@@ -46,13 +46,13 @@ const WhyUs: React.FC<PropType> = ({ slides, options }) => {
               >
                 {/* Dynamic Lucide Icon with Background Color */}
                 <div
-                  className="rounded-md p-2 w-fit"
-                  style={{ backgroundColor: slide.bgColor }}
+                  className="rounded-md p-3 w-fit"
+                  style={{background: slide.bgColor}}
                 >
                   <Image
-                    src={"/assets/icons/star.svg"}
-                    height={35}
-                    width={35}
+                    src={slide.icon}
+                    height={25}
+                    width={25}
                     alt="dsd"
                   />
                 </div>

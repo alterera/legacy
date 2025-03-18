@@ -3,9 +3,9 @@
 import React, { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { IoMenu, IoClose } from "react-icons/io5";
+import { IoClose, IoChevronDown } from "react-icons/io5";
 import Image from "next/image";
-
+// import { usePathname } from "next/navigation";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -15,7 +15,7 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-import { Button } from "./ui/button";
+import { RainbowButton } from "./magicui/rainbow-button";
 
 const components: { title: string; href: string; description: string }[] = [
   {
@@ -53,37 +53,61 @@ const components: { title: string; href: string; description: string }[] = [
 ];
 
 export function Nav() {
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [lastScrollY, setLastScrollY] = useState(0);
+  const [isVisible, setIsVisible] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isServicesOpen, setIsServicesOpen] = useState(false);
+  // const pathname = usePathname();
 
+  const toggleServicesDropdown = () => setIsServicesOpen(!isServicesOpen);
+
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+    if (!isMobileMenuOpen) {
+      document.body.classList.add("overflow-hidden");
+    } else {
+      document.body.classList.remove("overflow-hidden");
+    }
+  };
+
+  // Handle scroll to hide/show navbar
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 1); // Change state when scrolled past 50px
+      if (window.scrollY - lastScrollY > 10) {
+        // Scroll down
+        setIsVisible(false);
+      } else if (lastScrollY - window.scrollY > 10) {
+        // Scroll up
+        setIsVisible(true);
+      }
+      setLastScrollY(window.scrollY);
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [lastScrollY]);
 
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
-  };
+  // const isHomePage = pathname === "/";
+  const navBg = lastScrollY === 0 ? "bg-transparent text-white" : "bg-white text-black";
 
   return (
     <nav
       className={cn(
-        "fixed top-0 left-0 w-full h-16 flex px-6 md:px-28 py-5 justify-between items-center z-50 transition-all duration-300",
-        isScrolled
-          ? "bg-[#F4FAFF]/10 backdrop-blur-lg shadow-md" // Blurred background on scroll
-          : "bg-transparent"
+        "fixed top-0 left-0 w-full h-16 md:h-20 flex px-6 md:px-28 py-5 justify-between items-center z-50 transition-all duration-300 shadow-md",
+        navBg,
+        !isVisible ? "-translate-y-full" : "translate-y-0"
       )}
     >
-      <Link href={'/'}>
-      <Image
-        src={isScrolled ? "/assets/logo/logo-b.svg" : "/assets/logo/logo-w.svg"}
-        height={300}
-        width={150}
-        alt="logo"
+      <Link href={"/"}>
+        <Image
+          src={
+            lastScrollY === 0
+              ? "/assets/logo/logo-w.svg"
+              : "/assets/logo/logo-b.svg"
+          }
+          height={300}
+          width={150}
+          alt="logo"
         />
       </Link>
 
@@ -95,7 +119,7 @@ export function Nav() {
               <NavigationMenuLink
                 className={cn(
                   navigationMenuTriggerStyle(),
-                  isScrolled ? "text-black" : "text-white"
+                  lastScrollY === 0 ? "text-white" : "text-black"
                 )}
               >
                 Home
@@ -106,7 +130,7 @@ export function Nav() {
             <NavigationMenuTrigger
               className={cn(
                 navigationMenuTriggerStyle(),
-                isScrolled ? "text-black" : "text-white"
+                lastScrollY === 0 ? "text-white" : "text-black"
               )}
             >
               Services
@@ -153,7 +177,7 @@ export function Nav() {
             <NavigationMenuTrigger
               className={cn(
                 navigationMenuTriggerStyle(),
-                isScrolled ? "text-black" : "text-white"
+                lastScrollY === 0 ? "text-white" : "text-black"
               )}
             >
               Products
@@ -177,7 +201,7 @@ export function Nav() {
               <NavigationMenuLink
                 className={cn(
                   navigationMenuTriggerStyle(),
-                  isScrolled ? "text-black" : "text-white"
+                  lastScrollY === 0 ? "text-white" : "text-black"
                 )}
               >
                 Portfolio
@@ -189,7 +213,7 @@ export function Nav() {
               <NavigationMenuLink
                 className={cn(
                   navigationMenuTriggerStyle(),
-                  isScrolled ? "text-black" : "text-white"
+                  lastScrollY === 0 ? "text-white" : "text-black"
                 )}
               >
                 Contact Us
@@ -199,32 +223,105 @@ export function Nav() {
         </NavigationMenuList>
       </NavigationMenu>
 
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-4 text-black">
         <Link href="/get-quote">
-          <Button variant="outline">Get Quote</Button>
+          <RainbowButton className="text-sm">Get Quote</RainbowButton>
         </Link>
 
         {/* Mobile Menu Icon */}
         <button
           onClick={toggleMobileMenu}
-          className="md:hidden text-white focus:outline-none"
+          className="md:hidden focus:outline-none"
         >
-          {isMobileMenuOpen ? <IoClose size={24} /> : <IoMenu size={24} />}
+          <Image src={"/assets/menu.png"} height={25} width={25} alt="menu" />
         </button>
       </div>
 
       {/* Mobile Navigation Menu */}
       <div
-        className={`fixed top-16 right-0 h-full w-full bg-white transform ${
+        className={`fixed top-0 right-0 h-screen w-full bg-white shadow-lg transform ${
           isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
-        } transition-transform duration-300 ease-in-out z-40 md:hidden`}
+        } transition-transform duration-300 ease-in-out z-50 md:hidden`}
       >
-        <div className="flex flex-col text-black px-6 py-4 gap-5">
-          <Link href={"/"}>Home</Link>
-          <Link href={"/services"}>Services</Link>
-          <Link href={"/products"}>Products</Link>
-          <Link href={"portfolio"}>Portfolio</Link>
-          <Link href={"/contact"}>Contact Us</Link>
+        {/* Logo + Close Button */}
+        <div className="flex items-center justify-between px-6 py-4 border-b bg-white">
+          <Link href="/">
+            <Image
+              src="/assets/logo/logo-b.svg"
+              height={40}
+              width={120}
+              alt="Logo"
+            />
+          </Link>
+          <button onClick={toggleMobileMenu} className="text-gray-700">
+            <IoClose size={24} />
+          </button>
+        </div>
+
+        {/* Navigation Links */}
+        <div className="flex flex-col px-6 py-4 text-gray-900 bg-white">
+          <Link href="/" className="py-3" onClick={toggleMobileMenu}>
+            Home
+          </Link>
+          <hr />
+
+          {/* Services Dropdown */}
+          <button
+            onClick={toggleServicesDropdown}
+            className="flex justify-between items-center w-full py-3 focus:outline-none"
+          >
+            <span>Services</span>
+            <IoChevronDown
+              size={20}
+              className={`transition-transform ${isServicesOpen ? "rotate-180" : ""}`}
+            />
+          </button>
+
+          {isServicesOpen && (
+            <div className="pl-4 flex flex-col text-sm text-gray-700 bg-white">
+              <Link
+                href="/services/saas-development"
+                className="py-2"
+                onClick={toggleMobileMenu}
+              >
+                SaaS Development
+              </Link>
+              <Link
+                href="/services/web-development"
+                className="py-2"
+                onClick={toggleMobileMenu}
+              >
+                Web Development
+              </Link>
+              <Link
+                href="/services/app-development"
+                className="py-2"
+                onClick={toggleMobileMenu}
+              >
+                App Development
+              </Link>
+              <Link
+                href="/services/devops-services"
+                className="py-2"
+                onClick={toggleMobileMenu}
+              >
+                DevOps Services
+              </Link>
+            </div>
+          )}
+          <hr />
+
+          <Link href="/products" className="py-3" onClick={toggleMobileMenu}>
+            Products
+          </Link>
+          <hr />
+          <Link href="/portfolio" className="py-3" onClick={toggleMobileMenu}>
+            Portfolio
+          </Link>
+          <hr />
+          <Link href="/contact" className="py-3" onClick={toggleMobileMenu}>
+            Contact Us
+          </Link>
         </div>
       </div>
     </nav>
@@ -257,4 +354,3 @@ const ListItem = React.forwardRef<
   );
 });
 ListItem.displayName = "ListItem";
-

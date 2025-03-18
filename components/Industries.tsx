@@ -47,7 +47,7 @@ const Industries = () => {
         </p>
       </div>
       <div className="flex gap-5">
-        <div className="md:w-1/2">
+        <div className="w-full md:w-1/2">
           <h1 className="text-2xl md:text-4xl font-bold mb-5">
             Industries we serve
           </h1>

@@ -4,8 +4,9 @@ import Collab from "@/components/Collab";
 import Statics from "@/components/Statics";
 import Image from "next/image";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FiCheck } from "react-icons/fi";
+import { sanityClient } from "@/lib/sanity";
 
 const categories = ["All Work", "Web Development", "SaaS Development"];
 const industries = [
@@ -16,49 +17,40 @@ const industries = [
   "Manufacturing",
 ];
 
-const projects = [
-  {
-    id: 1,
-    title: "St. Vivekanand School",
-    category: "Web Development",
-    industry: "Education",
-    image: "/assets/projects/indic.png",
-    stack: ["React", "Tailwind CSS", "Sanity"],
-    url: "/portfolio/saint-vivekanand-school"
-  },
-  {
-    id: 2,
-    title: "Al Haq Education",
-    category: "SaaS Development",
-    industry: "Education",
-    image: "/assets/projects/lulu.jpg",
-    stack: ["React", "Tailwind CSS", "Sanity"],
-    url: ""
-  },
-  {
-    id: 3,
-    title: "Mukaria Mart LLP",
-    category: "Web Development",
-    industry: "Retail",
-    image: "/assets/projects/xplora_ai.jpg",
-    stack: ["React", "Tailwind CSS", "Sanity"],
-    url: ""
-  },
-  {
-    id: 4,
-    title: "St. Mary's School",
-    category: "Web Development",
-    industry: "Education",
-    image: "/assets/projects/xplora_ai.jpg",
-    stack: ["React", "Tailwind CSS", "Sanity"],
-    url: ""
-  },
-];
+interface Project {
+  id: string;
+  title: string;
+  category: string;
+  industry: string;
+  image: string;
+  stack: string[];
+  url: string;
+  slug: string;
+}
 
 const Page = () => {
+  const [projects, setProjects] = useState<Project[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All Work");
   const [selectedIndustry, setSelectedIndustry] = useState("All Industries");
+
+  useEffect(() => {
+    async function fetchProjects() {
+      const query = `*[_type == "portfolio"]{
+        _id,
+        title,
+        category,
+        industry,
+        "image": image.asset->url,
+        stack,
+        url,
+        "slug": slug.current
+      }`;
+      const data = await sanityClient.fetch(query);
+      setProjects(data);
+    }
+    fetchProjects();
+  }, []);
 
   const filteredProjects = projects.filter(
     (project) =>
@@ -68,31 +60,32 @@ const Page = () => {
       (selectedIndustry === "All Industries" ||
         project.industry === selectedIndustry)
   );
+
   return (
     <section className="w-full">
       <div className="md:px-28 px-6 pt-28 pb-16 text-white">
         <div className="flex flex-col justify-between gap-10 md:gap-64">
-          <p>We deliver results that matter.</p>
+          <p className="text-white/80 font-medium">
+            We deliver results that matter.
+          </p>
           <div className="flex justify-between flex-col md:flex-row gap-10">
             <div className="flex flex-col md:flex-row gap-5">
               <p className="flex items-end md:justify-center text-gray-300 text-sm">
                 Industries
               </p>
-              <div className="grid grid-cols-2 gap-6 text-sm">
-                {industries.map((service, index) => (
+              <div className="grid grid-cols-2 gap-6 text-base font-normal">
+                {industries.slice(1).map((industry, index) => (
                   <p
-                    key={index}
-                    className="flex items-center gap-1 font-normal"
+                    key={index + 1}
+                    className="flex items-center gap-1 text-white/80 hover:text-white cursor-pointer"
                   >
                     <FiCheck />
-                    {service}
+                    {industry}
                   </p>
                 ))}
               </div>
             </div>
-            <h1 className="text-5xl md:text-7xl font-normal md:text-end">
-              Our Works
-            </h1>
+            <h1 className="text-5xl md:text-7xl md:text-end">Our Works</h1>
           </div>
         </div>
       </div>
@@ -148,16 +141,17 @@ const Page = () => {
           {/* Right Content (Projects) */}
           <main className="flex-1">
             <div className="grid md:grid-cols-2 gap-6">
-              {filteredProjects.map((project) => (
+              {filteredProjects.map((project, i) => (
                 <Link
-                  href={project.url}
-                  key={project.id}
+                  href={`/portfolio/${project.slug}`}
+                  key={i}
                   className="relative group shadow-lg rounded-lg overflow-hidden"
                 >
                   {/* Project Image with Shadow */}
                   <div className="relative">
                     <Image
                       src={project.image}
+                      // src={'/assets/projects/indic.png'}
                       alt={project.title}
                       height={100}
                       width={500}
@@ -168,10 +162,10 @@ const Page = () => {
                   </div>
 
                   {/* Overlay for Visibility */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/20 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300"></div>
 
-                  {/* Project Details (Show on Hover) */}
-                  <div className="absolute bottom-5 left-5 flex flex-col text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  {/* Project Details (Show on Hover for larger screens) */}
+                  <div className="absolute bottom-5 left-5 flex flex-col text-white opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
                     <h2 className="text-2xl font-semibold mb-2">
                       {project.title}
                     </h2>
@@ -179,7 +173,7 @@ const Page = () => {
                     <div className="flex gap-5">
                       {project.stack.map((stack, i) => (
                         <p
-                          className="text-sm font-medium bg-white/10 px-4 py-1 rounded-2xl"
+                          className="text-sm font-medium bg-white/20 px-3 py-1 rounded-2xl"
                           key={i}
                         >
                           {stack}
