@@ -18,6 +18,7 @@ import {
   PortableTextComponentProps,
 } from "@portabletext/react";
 
+
 const components: PortableTextComponents = {
   list: {
     bullet: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
@@ -45,20 +46,26 @@ const components: PortableTextComponents = {
     ),
   },
   block: {
-    normal: (props: PortableTextComponentProps<PortableTextBlock>) => {
-      const content = props.children
-        ?.toString()
-        .split("\n")
-        .map((line, index) => (
-          <span key={index}>
-            {line}
-            <br />
-          </span>
-        ));
-      return <p className="leading-relaxed">{content}</p>;
-    },
+    normal: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
+      <p className="mb-6 leading-relaxed">{children}</p>
+    ),
+    h1: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
+      <h1 className="text-4xl font-bold mb-4">{children}</h1>
+    ),
+    h2: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
+      <h2 className="text-3xl font-semibold mb-4">{children}</h2>
+    ),
+    h3: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
+      <h3 className="text-2xl font-medium mb-4">{children}</h3>
+    ),
+    blockquote: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
+      <blockquote className="border-l-4 border-gray-300 pl-4 italic mb-6">
+        {children}
+      </blockquote>
+    ),
   },
 };
+
 
 type PortfolioData = {
   category: string;

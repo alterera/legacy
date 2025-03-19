@@ -16,6 +16,8 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { RainbowButton } from "./magicui/rainbow-button";
+import { AnimatedGradientText } from "./magicui/animated-gradient-text";
+import { ChevronRight } from "lucide-react";
 
 const components: { title: string; href: string; description: string }[] = [
   {
@@ -69,7 +71,7 @@ const mobileMenu = [
     title: "DevOps Solutions",
     url: "/services/devops-solutions",
     image: "/assets/data.png",
-    description: "Cloud scalable secure architecture."
+    description: "Scalable secure cloud architecture."
   },
   {
     title: "App Development",
@@ -271,18 +273,36 @@ export function Nav() {
         } transition-transform duration-300 ease-in-out z-50 md:hidden`}
       >
         {/* Logo + Close Button */}
-        <div className="flex items-center justify-between px-6 py-4 bg-white">
+        <div className="flex items-center justify-between px-6 py-5 bg-white">
           <Link href="/">
             <Image src="/logo-black.svg" height={80} width={160} alt="Logo" />
           </Link>
+          <div className="group relative mx-auto flex items-center justify-center rounded-full px-2 py-1 shadow-[inset_0_-8px_10px_#8fdfff1f] transition-shadow duration-500 ease-out hover:shadow-[inset_0_-5px_10px_#8fdfff3f] ">
+      <span
+        className={cn(
+          "absolute inset-0 block h-full w-full animate-gradient rounded-[inherit] bg-gradient-to-r from-[#ffaa40]/50 via-[#9c40ff]/50 to-[#ffaa40]/50 bg-[length:300%_100%] p-[1px]",
+        )}
+        style={{
+          WebkitMask:
+            "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+          WebkitMaskComposite: "destination-out",
+          mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+          maskComposite: "subtract",
+          WebkitClipPath: "padding-box",
+        }}
+      />
+      <AnimatedGradientText className="text-xs font-medium">
+        New Launch
+      </AnimatedGradientText>
+    </div>
           <button onClick={toggleMobileMenu} className="text-gray-700">
-            <IoClose size={24} />
+            <IoClose size={28} className="hover:rotate-45 transition-all duration-75"/>
           </button>
         </div>
 
         {/* Navigation Links */}
         <div className="flex flex-col px-6 py-4 text-gray-900 bg-white">
-          <Link href="/" className="py-5" onClick={toggleMobileMenu}>
+          <Link href="/" className="py-5 font-medium" onClick={toggleMobileMenu}>
             Home
           </Link>
           <hr />
@@ -292,7 +312,7 @@ export function Nav() {
             onClick={toggleServicesDropdown}
             className="flex justify-between items-center w-full py-5 focus:outline-none"
           >
-            <span>Services</span>
+            <span className="font-medium">Services</span>
             <IoChevronDown
               size={20}
               className={`transition-transform ${isServicesOpen ? "rotate-180" : ""}`}
@@ -317,7 +337,7 @@ export function Nav() {
                 />
                 <div>
                   <h1 className="font-medium">{menu.title}</h1>
-                  <p className="text-sm">{menu.description}</p>
+                  <p className="text-xs">{menu.description}</p>
                 </div>
               </Link>
               ))}
@@ -325,15 +345,15 @@ export function Nav() {
           )}
           <hr />
 
-          <Link href="/products" className="py-5" onClick={toggleMobileMenu}>
+          <Link href="/products" className="py-5 font-medium" onClick={toggleMobileMenu}>
             Products
           </Link>
           <hr />
-          <Link href="/portfolio" className="py-5" onClick={toggleMobileMenu}>
+          <Link href="/portfolio " className="py-5 font-medium" onClick={toggleMobileMenu}>
             Portfolio
           </Link>
           <hr />
-          <Link href="/contact" className="py-5" onClick={toggleMobileMenu}>
+          <Link href="/contact" className="py-5 font-medium" onClick={toggleMobileMenu}>
             Contact Us
           </Link>
         </div>

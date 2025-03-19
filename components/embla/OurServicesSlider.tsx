@@ -11,6 +11,7 @@ import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
 import Image from "next/image";
 import { Button } from "../ui/button";
+import { ArrowUpRight } from "lucide-react";
 
 type PropType = {
   slides: {
@@ -40,32 +41,33 @@ const OurSerivesSlider: React.FC<PropType> = (props) => {
         <div className="flex">
           {slides.map((slide, i) => (
             <div
-              className="embla__slide_2 flex flex-col md:flex-row items-center mx-1 bg-slate-50 rounded-2xl h-fit"
+              className="embla__slide_2 grid grid-cols-1 overflow-hidden h-full lg:grid-cols-2 items-center mx-1 bg-slate-50 rounded-2xl"
               key={i}
             >
               {/* Left: Text Content */}
-              <div className="md:w-1/2 p-10">
-                <h1 className="font-medium text-gray-700 text-2xl md:text-3xl pb-5">
+              <div className="relative p-5 md:px-10 space-y-5">
+                <h1 className="text-3xl font-medium md:text-4xl">
                   {slide.title}
                 </h1>
-                <p className="text-sm pb-5">{slide.description}</p>
-                <Button>{slide.btnTitle}</Button>
+                <p className="text-sm md:text-base pb-5">{slide.description}</p>
+                <button className="bg-[#192448] text-white px-4 py-2 rounded-full flex gap-1 items-center group hover:bg-[#243364]">{slide.btnTitle}<ArrowUpRight size={18} className="group-hover:rotate-45 transition-all duration-150"/></button>
               </div>
 
               {/* Right: Image with Fixed Height */}
-              <div className="md:w-1/2 h-[300px] md:h-[500px]">
+              <div className="relative aspect-square lg:aspect-auto h-full">
                 <Image
                   src={slide.image}
                   width={400}
-                  height={300} 
+                  height={300}
                   alt="slide"
-                  className="w-full h-full object-cover rounded-b-2xl md:rounded-r-2xl md:rounded-bl-none"
+                  className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/20 to-transparent"></div>
               </div>
             </div>
           ))}
         </div>
-        <div className="embla__controls md:ml-1 pt-4 md:pt-0 absolute bottom-3 right-0">
+        <div className="absolute bottom-8 right-8 flex gap-4">
           <div className="embla__buttons">
             <PrevButton
               onClick={onPrevButtonClick}
@@ -77,7 +79,6 @@ const OurSerivesSlider: React.FC<PropType> = (props) => {
             />
           </div>
         </div>
-
       </div>
     </section>
   );

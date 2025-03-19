@@ -315,7 +315,7 @@ const ServicePage = () => {
         <div className="bg-gray-50 py-14">
           <div className="md:px-28 px-6 flex flex-col md:flex-row justify-between gap-5">
             <div className="md:w-1/3 border p-8 rounded-2xl bg-white hover:shadow-lg">
-              <span className="bg-gray-100 py-2 px-4 rounded-full flex items-center w-fit gap-3 font-semibold mb-5">
+              <span className="bg-gray-100 py-2 px-4 rounded-full flex items-center w-fit gap-3 font-medium mb-5">
                 <GiRecycle color="black" size={20} />
                 {serviceData.strategies.title}
               </span>

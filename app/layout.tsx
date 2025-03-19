@@ -1,15 +1,46 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import NextTopLoader from 'nextjs-toploader';
-import Script from "next/script";
+import localFont from 'next/font/local';
 
-const poppins = Poppins({
-  variable: "--font-outfit",
-  subsets: ['latin'],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+
+const myFont = localFont({
+  src: [
+    {
+      path: '../public/fonts/Extralight.woff',
+      weight: '100',
+      style: 'extrathin',
+    },
+    {
+      path: '../public/fonts/Light.woff',
+      weight: '200',
+      style: 'thin',
+    },
+    {
+      path: '../public/fonts/Regular.woff',
+      weight: '400',
+      style: 'normal',
+    },
+    {
+      path: '../public/fonts/Medium.woff',
+      weight: '500',
+      style: 'medium',
+    },
+    {
+      path: '../public/fonts/Semibold.woff',
+      weight: '600',
+      style: 'semibold',
+    },
+    {
+      path: '../public/fonts/Bold.woff',
+      weight: '700',
+      style: 'bold',
+    },
+  ],
+  variable: '--font-custom', // Use this in Tailwind or CSS
+  display: 'swap'
 });
 
 export const metadata: Metadata = {
@@ -20,8 +51,6 @@ export const metadata: Metadata = {
   }
 };
 
-
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -29,18 +58,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${poppins.className} antialiased`}
-      >
-        <Script
-        src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"
-        strategy="beforeInteractive"
-      />
+      <body className={`${myFont.className}`}>
         <NextTopLoader />
         <Nav />
-
         {children}
-      <Footer/>
+        <Footer/>
       </body>
     </html>
   );

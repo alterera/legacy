@@ -97,7 +97,7 @@ const Footer = () => {
               rows={4}
               className="w-full bg-[#20305B] text-white px-4 py-3 rounded-md  flex-grow"
             ></textarea>
-            <div className="flex  items-center gap-10">
+            <div className="flex flex-col md:flex-row  md:items-center gap-4 md:gap-10">
               <button className="hover:outline bg-[#415eaf] outline-[#63739d] duration-300 transition px-5 py-2 rounded-full text-white font-medium w-fit text-sm">
                 Send Message
               </button>

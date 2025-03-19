@@ -24,6 +24,9 @@ export default {
   				},
   				'100%': {
   					backgroundPosition: '0% 50%'
+  				},
+  				to: {
+  					backgroundPosition: 'var(--bg-size, 300%) 0'
   				}
   			},
   			orbit: {

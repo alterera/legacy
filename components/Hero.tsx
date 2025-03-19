@@ -69,7 +69,7 @@ const Hero = () => {
           {/* Right Section - Cards */}
           <div className="grid grid-cols-2 gap-4 w-full md:max-w-md">
             <div className="p-6 rounded-3xl shadow-lg flex flex-col justify-between aspect-square w-full bg-[#1E2B51] hover:scale-[1.05] transition-all duration-300 cursor-pointer">
-              <div className="text-4xl md:text-5xl font-semibold">
+              <div className="text-4xl md:text-5xl font-medium md:font-semibold">
                 <CountUp
                   from={0}
                   to={4}

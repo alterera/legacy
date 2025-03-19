@@ -41,7 +41,7 @@ const WhyUs: React.FC<PropType> = ({ slides, options }) => {
           {slides.map((slide, i) => {
             return (
               <div
-                className="embla__slide py-10 mx-1 border rounded-lg hover:shadow-md flex flex-col justify-between h-52"
+                className="embla__slide py-10 px-5 mx-1 border rounded-lg hover:shadow-md flex flex-col justify-between h-52"
                 key={i}
               >
                 {/* Dynamic Lucide Icon with Background Color */}
