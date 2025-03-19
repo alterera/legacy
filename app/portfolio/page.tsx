@@ -176,7 +176,7 @@ const Page = () => {
                     <div className="flex gap-5">
                       {project.stack.map((stack, i) => (
                         <p
-                          className="text-sm font-medium bg-white/20 px-3 py-1 rounded-2xl"
+                          className="text-sm font-medium bg-white/20 px-3 py-1 rounded-2xl flex-wrap"
                           key={i}
                         >
                           {stack}
