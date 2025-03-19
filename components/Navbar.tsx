@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/navigation-menu";
 import { RainbowButton } from "./magicui/rainbow-button";
 import { AnimatedGradientText } from "./magicui/animated-gradient-text";
-import { ChevronRight } from "lucide-react";
+// import { ChevronRight } from "lucide-react";
 
 const components: { title: string; href: string; description: string }[] = [
   {
