@@ -71,10 +71,10 @@ const About = () => {
               </p>
               <Link
                 href="/about"
-                className="p-2 bg-[#16244B] mb-16 rounded-full flex items-center gap-2 hover:bg-[#1b2a52] text-white text-sm font-semibold transition-all duration-300 hover:scale-[1.02] w-fit"
+                className="p-2 bg-[#16244B] mb-16 rounded-full flex items-center gap-2 hover:bg-[#1b2a52] text-white text-sm font-medium transition-all duration-300 w-fit group"
               >
                 <p className="px-2">View More</p>
-                <span className="rounded-full p-2 bg-white text-[#192448]">
+                <span className="rounded-full p-2 bg-white text-[#192448] group-hover:scale-[1.15] transition-all duration-300">
                   <BsArrowRight size={20} />
                 </span>
               </Link>
@@ -88,7 +88,7 @@ const About = () => {
                 muted
                 playsInline
               >
-                <source src="/assets/videos/about-l.mp4" type="video/mp4" />
+                <source src="/assets/videos/test.mp4" type="video/mp4" />
               </video>
 
               <h1 className="z-10 whitespace-pre-wrap text-center text-5xl font-medium tracking-tighter">

@@ -3,8 +3,8 @@ import React from "react";
 import { BsArrowRight } from "react-icons/bs";
 import { FiCheck } from "react-icons/fi";
 import { HeroData } from "@/data/HeroData";
-import CountUp from "./ui/count-up";
 import Image from "next/image";
+import { NumberTicker } from "./magicui/number-ticker";
 // import Spline from "@splinetool/react-spline/next";
 
 const Hero = () => {
@@ -69,15 +69,8 @@ const Hero = () => {
           {/* Right Section - Cards */}
           <div className="grid grid-cols-2 gap-4 w-full md:max-w-md">
             <div className="p-6 rounded-3xl shadow-lg flex flex-col justify-between aspect-square w-full bg-[#1E2B51] hover:scale-[1.05] transition-all duration-300 cursor-pointer">
-              <div className="text-4xl md:text-5xl font-medium md:font-semibold">
-                <CountUp
-                  from={0}
-                  to={4}
-                  separator=","
-                  direction="up"
-                  duration={1}
-                  className="count-up-text"
-                />
+              <div className="text-4xl md:text-5xl font-medium">
+                <NumberTicker value={2} className="text-white" />
                 <span>+</span>
                 <p>Years</p>
               </div>
@@ -116,14 +109,7 @@ const Hero = () => {
 
             <div className="p-6 rounded-3xl shadow-lg flex flex-col justify-between aspect-square w-full bg-white hover:scale-[1.05] transition-all duration-300 cursor-pointer">
               <div className="text-5xl font-semibold md:text-6xl text-black">
-                <CountUp
-                  from={0}
-                  to={96}
-                  separator=","
-                  direction="up"
-                  duration={1}
-                  className="count-up-text"
-                />
+                <NumberTicker value={96} />
                 %
               </div>
               <p className="text-xs text-[#4B5563]">

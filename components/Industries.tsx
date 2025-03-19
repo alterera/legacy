@@ -39,7 +39,7 @@ const Industries = () => {
         <h1 className="text-3xl md:text-4xl md:w-[40%]">
           Why you should partner with Alterera Networks
         </h1>
-        <p className="md:w-[60%] text-md md:text-lg font-light">
+        <p className="md:w-[60%] text-md md:text-lg font-light md:text-end">
           Partner with us to benefit from our extensive industry expertise,
           innovative solutions, and customer-focused approach. Together,
           we&apos;ll help your business achieve its goals and flourish in a
@@ -48,7 +48,7 @@ const Industries = () => {
       </div>
       <div className="flex gap-5">
         <div className="w-full md:w-1/2">
-          <h1 className="text-2xl md:text-4xl font-bold mb-5">
+          <h1 className="text-2xl md:text-4xl font-semibold mb-5">
             Industries we serve
           </h1>
           <div style={{ height: "400px", position: "relative" }}>
@@ -65,7 +65,7 @@ const Industries = () => {
               muted
               playsInline
             >
-              <source src="/assets/videos/about-l.mp4" type="video/mp4" />
+              <source src="/assets/videos/industry.mp4" type="video/mp4" />
             </video>
           </div>
         </div>

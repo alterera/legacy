@@ -6,7 +6,7 @@ import { GoArrowUpRight } from "react-icons/go";
 import Image from "next/image";
 import Link from "next/link";
 import GradientText from "./ui/gradient-text";
-import { Button } from "./ui/button";
+import { ArrowUpRight } from "lucide-react";
 
 const services = [
   {
@@ -46,7 +46,7 @@ const Services = ({ className }: { className?: string }) => {
 
       <div className="flex flex-col md:flex-row gap-7">
         {/* Left Section with Background Video */}
-        <div className="md:w-[40%] flex items-center flex-col justify-end rounded-2xl relative overflow-hidden h-[400px] md:h-auto">
+        <div className="md:w-[40%] flex items-center flex-col justify-end rounded-2xl relative overflow-hidden h-[500px] md:h-auto">
           {/* Background Video */}
           <video
             src="/assets/videos/cubes.mp4"
@@ -66,7 +66,7 @@ const Services = ({ className }: { className?: string }) => {
               className="absolute top-5 right-5"
             />
             <h1 className="text-2xl md:text-5xl py-5 md:py-10 border-b-[0.01px] border-slate-50">
-              <span className="font-semibold text-5xl md:text-7xl">SaaS</span>{" "}
+              <span className="font-semibold text-5xl md:text-7xl">SaaS</span>
               Experts
             </h1>
             <div className="w-full flex flex-col md:flex-row justify-between py-5 gap-5">
@@ -74,11 +74,9 @@ const Services = ({ className }: { className?: string }) => {
                 We create secure and scalable SaaS solutions tailored to your
                 business needs, offering realtime results.
               </p>
-              <Link href={"/services/saas-development"}>
-                <Button variant="outline" className="text-black w-fit">
-                  Learn More
-                </Button>
-              </Link>
+              <Link href={"/services/saas-development"} className="flex items-center whitespace-nowrap gap-1 font-medium group hover:underline">
+                Learn More <ArrowUpRight size={18} className="group-hover:rotate-45 transition-all duration-150"/>
+                </Link>
             </div>
           </div>
         </div>
@@ -107,7 +105,7 @@ const Services = ({ className }: { className?: string }) => {
                       {service.description}
                     </p>
                   </div>
-                  <div className="p-2 md:p-3 rounded-full border border-blue-900 text-blue-900 group-hover:bg-blue-900 group-hover:text-white transition">
+                  <div className="p-2 md:p-3 rounded-full border border-blue-900 text-blue-900 group-hover:bg-[#192448] group-hover:text-white transition">
                     <GoArrowUpRight size={24} className="group-hover:rotate-45 transition-all duration-200"/>
                   </div>
                 </div>
