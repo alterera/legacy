@@ -38,12 +38,12 @@ const Footer = () => {
           {/* Social Media Links */}
           <div className="mb-14">
             <h3 className="font-semibold mb-2">Social Media</h3>
-            <div className="flex flex-wrap gap-4 text-sm md:text-base md:w-[60%]">
-              {socialLinks.map((social) => (
+            <div className="flex flex-wrap gap-4 text-sm md:text-base md:w-[50%]">
+              {socialLinks.map((social, i) => (
                 <Link
                   href={social.url}
                   className="hover:underline flex items-center gap-2"
-                  key={social.url.slice(5, 9)}
+                  key={i}
                 >
                   {social.name} <MdArrowOutward />
                 </Link>
@@ -111,7 +111,7 @@ const Footer = () => {
       <hr className="my-5 border-gray-700" />
       <div className="container mx-auto flex flex-col md:flex-row justify-between text-center text-sm text-gray-400 gap-2">
         <p>© {new Date().getFullYear()} - Alterera Networks Pvt. Ltd.</p>
-        <div className="flex gap-6">
+        <div className="flex gap-6 justify-center">
           <Link href="/privacy-policy" className="hover:underline">
             Privacy Policy
           </Link>

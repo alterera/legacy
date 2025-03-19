@@ -147,7 +147,7 @@ const PortfolioPage = () => {
     <section className="w-full">
       <div className="md:px-28 px-6 pt-36 pb-16 text-white">
         <div className="flex flex-col justify-between gap-10 md:gap-40">
-          <p className="flex-shrink-0 text-base text-white/80">
+          <p className="flex-shrink-0 text-base font-medium text-white/80">
             {portfolioData.category}
           </p>
           <div className="flex justify-between flex-col md:flex-row gap-28">

@@ -36,7 +36,7 @@ const SLIDES = [
 const Testimonials = () => {
   return (
     <section className="bg-white w-full py-10">
-      <div className="flex flex-col md:flex-row items-center justify-between gap-10 px-6 md:px-28">
+      <div className="flex flex-col md:flex-row items-center justify-between gap-5 px-6 md:px-28">
         {/* Left Section: Text */}
         <div className="w-full md:w-1/2">
           <h1 className="my-2 pt-5">
@@ -64,7 +64,7 @@ const Testimonials = () => {
               height={60}
               width={60}
               alt="quote-ic"
-              className="absolute top-36 md:top-40 left-2 md:left-5 opacity-20 h-[40px] w-[40px] md:h-16 md:w-16"
+              className="absolute top-36 md:top-40 left-2 md:left-5 opacity-10 h-[40px] w-[40px] md:h-16 md:w-16"
             />
             <Review slides={SLIDES} options={OPTIONS} />
           </div>

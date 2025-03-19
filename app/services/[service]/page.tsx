@@ -249,13 +249,13 @@ const ServicePage = () => {
 
           <div className="h-36 mt-10">
             <video
-              className="w-full h-full object-cover rounded-xl"
+              className="w-full h-full object-cover rounded-2xl"
               autoPlay
               loop
               muted
               playsInline
             >
-              <source src="/assets/videos/about-l.mp4" type="video/mp4" />
+              <source src="/assets/videos/industry.mp4" type="video/mp4" />
             </video>
           </div>
 
@@ -332,7 +332,7 @@ const ServicePage = () => {
             <div className="md:w-1/3 relative flex items-center flex-col justify-end overflow-hidden">
               {/* Background Video */}
               <video
-                src="/assets/videos/about-l.mp4"
+                src="/assets/videos/industry.mp4"
                 autoPlay
                 loop
                 muted

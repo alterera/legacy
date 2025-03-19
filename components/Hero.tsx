@@ -90,14 +90,14 @@ const Hero = () => {
                   src="/assets/tech/svelte.svg"
                   height={40}
                   width={40}
-                  alt="react"
+                  alt="svelte"
                   className="bg-[#1D1046] rounded-full p-2 -ml-[9px] border border-white"
                 />
                 <Image
                   src="/assets/tech/cloudflare.svg"
                   height={40}
                   width={40}
-                  alt="react"
+                  alt="cloudflare"
                   className="bg-[#1D1046] rounded-full p-2 -ml-[9px] border border-white"
                 />
               </div>
@@ -110,7 +110,7 @@ const Hero = () => {
             <div className="p-6 rounded-3xl shadow-lg flex flex-col justify-between aspect-square w-full bg-white hover:scale-[1.05] transition-all duration-300 cursor-pointer">
               <div className="text-5xl font-semibold md:text-6xl text-black">
                 <NumberTicker value={96} />
-                %
+                <span className="text-3xl">%</span>
               </div>
               <p className="text-xs text-[#4B5563]">
                 Customer Success Rate after we helped them with software
