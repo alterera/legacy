@@ -81,22 +81,22 @@ const Hero = () => {
               <div className="flex">
                 <Image
                   src="/assets/react.svg"
-                  height={40}
-                  width={40}
+                  height={45}
+                  width={45}
                   alt="react"
                   className="bg-[#1D1046] rounded-full p-2 border"
                 />
                 <Image
                   src="/assets/tech/svelte.svg"
-                  height={40}
-                  width={40}
+                  height={45}
+                  width={45}
                   alt="svelte"
                   className="bg-[#1D1046] rounded-full p-2 -ml-[9px] border border-white"
                 />
                 <Image
                   src="/assets/tech/cloudflare.svg"
-                  height={40}
-                  width={40}
+                  height={45}
+                  width={45}
                   alt="cloudflare"
                   className="bg-[#1D1046] rounded-full p-2 -ml-[9px] border border-white"
                 />
@@ -108,7 +108,7 @@ const Hero = () => {
             </div>
 
             <div className="p-6 rounded-3xl shadow-lg flex flex-col justify-between aspect-square w-full bg-white hover:scale-[1.05] transition-all duration-300 cursor-pointer">
-              <div className="text-5xl font-semibold md:text-6xl text-black">
+              <div className="text-5xl font-medium md:text-6xl text-black">
                 <NumberTicker value={96} />
                 <span className="text-3xl">%</span>
               </div>

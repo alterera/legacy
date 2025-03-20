@@ -107,15 +107,33 @@ const components: PortableTextComponents = {
     ),
   },
   block: {
-    normal: ({ children }: PortableTextComponentProps<PortableTextBlock>) => {
-      const content = children?.toString().split('\n').map((line, index) => (
-          <span key={index}>
-            {line}
-            <br />
-          </span>
-        ));
-      return <p className="leading-relaxed">{content}</p>;
+    normal: ({ children }) => {
+      
+      return <p className="mb-6 leading-relaxed">{children}</p>;
     },
+    h1: ({ children }) => (
+      <h1 className="text-4xl font-bold mb-4">{children}</h1>
+    ),
+    h2: ({ children }) => (
+      <h2 className="text-3xl font-semibold mb-4">{children}</h2>
+    ),
+    h3: ({ children }) => (
+      <h3 className="text-2xl font-medium mb-4">{children}</h3>
+    ),
+    h4: ({ children }) => (
+      <h3 className="text-xl font-medium my-4">{children}</h3>
+    ),
+    
+    blockquote: ({ children }) => (
+      <blockquote className="border-l-4 border-gray-300 pl-4 italic mb-6">
+        {children}
+      </blockquote>
+    ),
+  },
+  marks: {
+    strong: ({ children }) => (
+      <strong className="font-medium">{children}</strong>
+    ),
   },
 };
 
@@ -234,7 +252,7 @@ const ServicePage = () => {
           <div className="flex flex-col md:flex-row w-full h-full gap-5">
             {/* Left Section - Headline & Paragraph */}
             <div className="md:w-1/3 flex flex-col md:pt-4">
-              <h2 className="text-2xl font-semibold pb-4">• Why Choose Us</h2>
+              <h2 className="text-2xl font-medium pb-4">• Why Choose Us</h2>
               <p className="text-base text-[#807f7f]">
                 {serviceData.whyChooseUs}
               </p>
@@ -294,8 +312,8 @@ const ServicePage = () => {
                       <Image
                         src={work.icon} // Use the resolved icon URL
                         alt={work.title || "Workflow icon"}
-                        width={25}
-                        height={25}
+                        width={35}
+                        height={35}
                       />
                     )}
                   </div>
@@ -314,11 +332,11 @@ const ServicePage = () => {
         <div className="bg-gray-50 py-14">
           <div className="md:px-28 px-6 flex flex-col md:flex-row justify-between gap-5">
             <div className="md:w-1/3 border p-8 rounded-2xl bg-white hover:shadow-lg">
-              <span className="bg-gray-100 py-2 px-4 rounded-full flex items-center w-fit gap-3 font-medium mb-5">
+              <span className="bg-primary/5 px-4 py-2 rounded-full flex items-center w-fit gap-3 font-medium mb-5">
                 <GiRecycle color="black" size={20} />
                 {serviceData.strategies.title}
               </span>
-              <h1 className="text-3xl font-semibold pb-5">
+              <h1 className="text-3xl font-medium pb-5">
                 {serviceData.strategies.heading}
               </h1>
               <div className="prose max-w-none">
@@ -339,7 +357,7 @@ const ServicePage = () => {
               />
 
               {/* Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/20 to-transparent z-[5] rounded-2xl" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent z-[5] rounded-2xl" />
 
               {/* Content */}
               <div className="relative m-2 rounded-2xl z-10 text-white p-5">
@@ -353,27 +371,30 @@ const ServicePage = () => {
             </div>
 
             <div className="md:w-1/3 rounded-2xl border bg-white p-6">
-              <div className="grid grid-cols-3 gap-3 pb-2">
-                {serviceData.techStack.stacks.map((stack, i) => (
-                  <div
-                    key={i}
-                    className="bg-gray-50 flex flex-col items-center gap-2 py-6 rounded-lg hover:bg-gray-100"
-                  >
-                    {stack.image && (
-                      <Image
-                        src={stack.image}
-                        alt={stack.name}
-                        width={30}
-                        height={30}
-                      />
-                    )}
-                    <p className="text-sm">{stack.name}</p>
-                  </div>
-                ))}
-              </div>
+            <div className="grid grid-cols-3 gap-4">
+  {serviceData.techStack.stacks.map((stack, i) => (
+    <div
+      key={i}
+      className="group flex flex-col items-center gap-3 rounded-xl bg-gray-50 p-4 transition-all hover:bg-primary/5"
+    >
+      {stack.image && (
+        <div className="w-16 h-8 flex items-center justify-center">
+          <Image
+            src={stack.image}
+            alt={stack.name}
+            width={40}       
+            height={40}        
+            className="object-cover rounded-lg"
+          />
+        </div>
+      )}
+      <p className="text-sm text-center">{stack.name}</p>
+    </div>
+  ))}
+</div>
 
               <div>
-                <h1 className="text-2xl font-semibold py-4">
+                <h1 className="text-2xl font-medium py-4">
                   {serviceData.techStack.heading}
                 </h1>
                 <div className="prose max-w-none">
