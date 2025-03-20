@@ -34,15 +34,15 @@ const Collab = () => {
         </div>
 
         <Link
-          href="/contact"
-          aria-label="Get Started with our services"
-          className="px-1 bg-[#192448] py-2 rounded-full text-white flex items-center gap-1 hover:bg-[#202d57] transition-all duration-300 hover:scale-[1.02] z-10"
-        >
-          <p className="px-4 font-medium">Get Started Today</p>
-          <span className="rounded-full p-2 bg-white text-[#192448]">
-            <BsArrowRight size={20} />
-          </span>
-        </Link>
+                href="/contact"
+                aria-label="Get Started with our services"
+                className="px-2 bg-[#192448] py-2 rounded-full transition-all duration-300 flex items-center gap-2 group"
+              >
+                <p className="pl-4 font-medium text-white">Let&apos;s Get Started</p>
+                <span className="rounded-full p-2 bg-white group-hover:scale-[1.09] transition-all duration-300">
+                  <BsArrowRight size={20} />
+                </span>
+              </Link>
       </div>
     </section>
   );

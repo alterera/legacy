@@ -4,7 +4,6 @@ import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ChevronRight, Link as LinkIcon } from "lucide-react";
 import Statics from "@/components/Statics";
@@ -15,53 +14,62 @@ import {
   PortableText,
   PortableTextComponents,
   PortableTextBlock,
-  PortableTextComponentProps,
 } from "@portabletext/react";
 
 
 const components: PortableTextComponents = {
   list: {
-    bullet: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
-      <ul className="list-disc space-y-2">{children}</ul>
+    bullet: ({ children }) => (
+      <ul className="list-none space-y-2 pl-5">{children}</ul> // Remove default list styling
     ),
-    number: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
+    number: ({ children }) => (
       <ol className="list-decimal pl-5 space-y-2">{children}</ol>
     ),
   },
   listItem: {
-    bullet: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
+    bullet: ({ children }) => (
       <li className="flex items-start gap-2">
         <Image
           src={"/assets/tick.svg"}
           alt="tick-green"
           height={18}
           width={18}
-          className="pt-1"
+          className="pt-1 flex-shrink-0"
         />
         <span className="leading-relaxed">{children}</span>
       </li>
     ),
-    number: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
+    number: ({ children }) => (
       <li className="pl-2 leading-relaxed">{children}</li>
     ),
   },
   block: {
-    normal: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
-      <p className="mb-6 leading-relaxed">{children}</p>
-    ),
-    h1: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
+    normal: ({ children }) => {
+      
+      return <p className="mb-6 leading-relaxed">{children}</p>;
+    },
+    h1: ({ children }) => (
       <h1 className="text-4xl font-bold mb-4">{children}</h1>
     ),
-    h2: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
+    h2: ({ children }) => (
       <h2 className="text-3xl font-semibold mb-4">{children}</h2>
     ),
-    h3: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
+    h3: ({ children }) => (
       <h3 className="text-2xl font-medium mb-4">{children}</h3>
     ),
-    blockquote: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
+    h4: ({ children }) => (
+      <h3 className="text-xl font-medium my-4">{children}</h3>
+    ),
+    
+    blockquote: ({ children }) => (
       <blockquote className="border-l-4 border-gray-300 pl-4 italic mb-6">
         {children}
       </blockquote>
+    ),
+  },
+  marks: {
+    strong: ({ children }) => (
+      <strong className="font-medium">{children}</strong>
     ),
   },
 };
@@ -100,7 +108,7 @@ const PortfolioPage = () => {
   useEffect(() => {
     const fetchPortfolioData = async () => {
       try {
-        const query = `*[_type == "project" && slug.current == $portfolioSlug][0]{
+        const query = `*[_type == "portfolio" && slug.current == $portfolioSlug][0]{
           category,
           name,
           description,
@@ -222,7 +230,7 @@ const PortfolioPage = () => {
           </div>
 
           {/* Right Section - Sticky */}
-          <div className="md:w-1/3 flex flex-col gap-5 sticky top-5 self-start space-y-8">
+          <div className="md:w-1/3 flex flex-col sticky top-5 self-start space-y-8">
             <div className="bg-gray-50 p-5 rounded-2xl shadow-lg">
               <h1 className="text-2xl font-medium pb-3">Start Project</h1>
               <form action="">
@@ -244,7 +252,7 @@ const PortfolioPage = () => {
                     placeholder="Type your message here..."
                   />
                 </div>
-                <Button className="w-full mt-5">Let&apos;s Talk</Button>
+                <button className="w-full mt-5 bg-[#192448] text-white font-medium py-2 rounded-lg hover:bg-[#243469] transition-all duration-200">Let&apos;s Talk</button>
               </form>
             </div>
 
@@ -276,7 +284,7 @@ const PortfolioPage = () => {
                   <p className="text-sm">{portfolioData.clientPosition}</p>
                 </div>
               </div>
-              <p className="pt-4 text-gray-600">
+              <p className="pt-4 text-gray-600 text-sm">
                 &ldquo;{portfolioData.clientReview}&rdquo;
               </p>
             </div>

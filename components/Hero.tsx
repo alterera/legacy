@@ -32,10 +32,10 @@ const Hero = () => {
               <Link
                 href="/contact"
                 aria-label="Get Started with our services"
-                className="px-2 bg-white/20 py-2 rounded-full flex items-center gap-2 hover:bg-white/30 transition-all duration-300 hover:scale-[1.02]"
+                className="px-2 bg-white/20 py-2 rounded-full hover:bg-white/30 transition-all duration-300 flex items-center gap-2 group"
               >
-                <p className="pl-4">Let&apos;s Talk</p>
-                <span className="rounded-full p-2 bg-white text-[#192448]">
+                <p className="pl-4 font-medium">Let&apos;s Talk</p>
+                <span className="rounded-full p-2 bg-white text-[#192448] group-hover:scale-[1.09] transition-all duration-300">
                   <BsArrowRight size={20} />
                 </span>
               </Link>

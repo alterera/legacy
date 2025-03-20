@@ -17,18 +17,15 @@ const industries = [
   "B2C SaaS",
   "Education",
   "Healthcare",
-  
 ];
 
 interface Project {
-  id: string;
-  title: string;
   category: string;
   industry: string;
   image: string;
-  stack: string[];
-  url: string;
+  name: string;
   slug: string;
+  techs: { name: string }[];
 }
 
 const Page = () => {
@@ -40,14 +37,14 @@ const Page = () => {
   useEffect(() => {
     async function fetchProjects() {
       const query = `*[_type == "portfolio"]{
-        _id,
-        title,
         category,
         industry,
         "image": image.asset->url,
-        stack,
-        url,
-        "slug": slug.current
+        name,
+        "slug": slug.current,
+        techs[]{
+          name
+        }
       }`;
       const data = await sanityClient.fetch(query);
       setProjects(data);
@@ -57,7 +54,7 @@ const Page = () => {
 
   const filteredProjects = projects.filter(
     (project) =>
-      project.title.toLowerCase().includes(searchQuery.toLowerCase()) &&
+      project.name.toLowerCase().includes(searchQuery.toLowerCase()) &&
       (selectedCategory === "All Work" ||
         project.category === selectedCategory) &&
       (selectedIndustry === "All Industries" ||
@@ -155,7 +152,7 @@ const Page = () => {
                     <Image
                       src={project.image}
                       // src={'/assets/projects/indic.png'}
-                      alt={project.title}
+                      alt={project.name}
                       height={300}
                       width={600}
                       className="w-full h-80 object-cover transition-transform duration-300 group-hover:scale-105"
@@ -169,17 +166,17 @@ const Page = () => {
 
                   {/* Project Details (Show on Hover for larger screens) */}
                   <div className="absolute bottom-5 left-5 flex flex-col text-white opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
-                    <h2 className="text-2xl font-semibold mb-2">
-                      {project.title}
+                    <h2 className="text-2xl font-medium mb-2">
+                      {project.name}
                     </h2>
 
                     <div className="flex gap-5">
-                      {project.stack.map((stack, i) => (
+                      {project.techs.map((tech, i) => (
                         <p
                           className="text-sm font-medium bg-white/20 px-3 py-1 rounded-2xl flex-wrap"
                           key={i}
                         >
-                          {stack}
+                          {tech.name}
                         </p>
                       ))}
                     </div>

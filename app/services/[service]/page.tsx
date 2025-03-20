@@ -108,7 +108,6 @@ const components: PortableTextComponents = {
   },
   block: {
     normal: ({ children }: PortableTextComponentProps<PortableTextBlock>) => {
-      // Split content by line breaks and map over it
       const content = children?.toString().split('\n').map((line, index) => (
           <span key={index}>
             {line}

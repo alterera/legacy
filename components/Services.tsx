@@ -36,7 +36,7 @@ const Services = ({ className }: { className?: string }) => {
     <section
       className={`w-full px-6 md:px-28 py-10 bg-white ${className || ""}`}
     >
-      <h1 className="my-5">
+      <h1 className="my-5 md:pb-5">
         <GradientText
           colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
         >

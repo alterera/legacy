@@ -5,28 +5,27 @@ import { EmblaOptionsType } from "embla-carousel";
 import Review from "./embla/Review";
 import "./embla.css";
 import GradientText from "./ui/gradient-text";
-import Image from "next/image";
 
 const OPTIONS: EmblaOptionsType = { loop: true };
 
 const SLIDES = [
   {
-    name: "John Doe",
-    position: "CEO, TechCorp",
+    name: "Nipun Gupta",
+    position: "Director, St. Vivekanand School",
     image: "/assets/desktop.png",
     review:
       "The team delivered exceptional results. The app was built on time.",
   },
   {
-    name: "Sarah Lee",
-    position: "Product Manager, SaaSify",
+    name: "Karimul Islam",
+    position: "Founder, Al Haq Education",
     image: "/assets/desktop.png",
     review:
       "Amazing experience working with Alterera. They provided seamless server solutions.",
   },
   {
-    name: "Michael Smith",
-    position: "Founder, StartupX",
+    name: "Chandan Baruah",
+    position: "CEO & Founder, RentnGo",
     image: "/assets/desktop.png",
     review:
       "Highly professional and reliable. Their SaaS platform boosted our efficiency by 40%.",
@@ -59,13 +58,6 @@ const Testimonials = () => {
         {/* Right Section: Carousel */}
         <div className="w-full md:w-1/2">
           <div className="rounded-3xl overflow-hidden border relative">
-            <Image
-              src={"/assets/icons/quote.png"}
-              height={60}
-              width={60}
-              alt="quote-ic"
-              className="absolute top-36 md:top-40 left-2 md:left-5 opacity-10 h-[40px] w-[40px] md:h-16 md:w-16"
-            />
             <Review slides={SLIDES} options={OPTIONS} />
           </div>
         </div>
