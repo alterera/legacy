@@ -2,14 +2,23 @@ import Link from "next/link";
 import React from "react";
 import { BsArrowRight } from "react-icons/bs";
 import { FiCheck } from "react-icons/fi";
-import { HeroData } from "@/data/HeroData";
+// import { HeroData } from "@/data/HeroData";
 import Image from "next/image";
 import { NumberTicker } from "./magicui/number-ticker";
 // import Spline from "@splinetool/react-spline/next";
 
+const HeroData = {
+  services: [
+    "SaaS Development",
+    "App Development",
+    "Web Solutions",
+    "DevOps Services",
+  ],
+};
+
 const Hero = () => {
   return (
-    <section className="flex bg-[#192448] flex-col gap-8 md:justify-between px-6 md:px-28 py-10 md:py-28 pt-24 relative text-white">
+    <section className="flex bg-[#192448] flex-col gap-8 md:justify-between px-6 md:px-28 py-10 md:py-36 pt-36 relative text-white">
       {/* <div className="absolute inset-0 w-full h-full md:flex hidden">
         <Spline scene="https://prod.spline.design/gqYk0kZGpZRWTeS5/scene.splinecode" />
       </div> */}
@@ -17,9 +26,11 @@ const Hero = () => {
       <div className="flex flex-col justify-between h-full z-20 gap-20">
         {/* Header */}
         <header className="flex justify-between flex-col gap-5 md:flex-row w-full h-full">
-          <p className="text-sm md:text-base md:w-1/3 text-white/80 font-medium">{HeroData.tagline}</p>
-          <h1 className="md:text-end text-4xl md:text-7xl font-medium md:w-2/3">
-            {HeroData.title}
+          <p className="text-sm md:text-base md:w-1/3 text-white/80 font-medium">
+            A Software Enterprise
+          </p>
+          <h1 className="md:text-end text-5xl md:text-7xl font-medium md:w-2/3">
+            Transforming Digital Experiences.
           </h1>
         </header>
 
@@ -28,7 +39,11 @@ const Hero = () => {
           {/* Left Section - Text & Button */}
           <div className="flex flex-col md:max-w-2xl gap-12 md:gap-36 h-full">
             <div className="flex flex-col items-start gap-8">
-              <p className="text-white/80">{HeroData.description}</p>
+              <p className="text-white/80">
+                We transform your vision into impactful digital solutions —
+                efficiently and innovatively. Through cutting-edge, technology
+                we unlock growth and enhance value.
+              </p>
               <Link
                 href="/contact"
                 aria-label="Get Started with our services"
@@ -84,26 +99,26 @@ const Hero = () => {
                   height={45}
                   width={45}
                   alt="react"
-                  className="bg-[#1D1046] rounded-full p-2 border"
+                  className="bg-[#1D1046] rounded-full p-2 border animate-spin-slow"
                 />
                 <Image
                   src="/assets/tech/svelte.svg"
                   height={45}
                   width={45}
                   alt="svelte"
-                  className="bg-[#1D1046] rounded-full p-2 -ml-[9px] border border-white"
+                  className="bg-[#1D1046] rounded-full p-2 -ml-[9px] border border-white z-10"
                 />
                 <Image
                   src="/assets/tech/cloudflare.svg"
                   height={45}
                   width={45}
                   alt="cloudflare"
-                  className="bg-[#1D1046] rounded-full p-2 -ml-[9px] border border-white"
+                  className="bg-[#1D1046] rounded-full p-2 -ml-[9px] border border-white z-20"
                 />
               </div>
 
               <p className="text-xs md:text-sm text-[#4B5563]">
-                your partner in design excellence
+                your partner in digital solutions
               </p>
             </div>
 
@@ -113,7 +128,7 @@ const Hero = () => {
                 <span className="text-3xl">%</span>
               </div>
               <p className="text-xs text-[#4B5563]">
-                Customer Success Rate after we helped them with software
+                Customer Growth rate after we helped them with software
               </p>
             </div>
             <div className="p-6 rounded-3xl shadow-lg flex flex-col justify-between aspect-square w-full bg-[#00000066] hover:scale-[1.05] transition-all duration-300 cursor-pointer">
@@ -121,11 +136,11 @@ const Hero = () => {
                 all round support
               </div>
               <div>
-                <p className="text-2xl md:text-lg font-semibold mb-2">
+                <p className="text-2xl md:text-lg font-medium mb-2">
                   Quality Support
                 </p>
                 <span className="hidden md:flex text-xs">
-                  We support you throughout your digital transformation journey.
+                  We stand by you through every step of your digital journey.
                 </span>
               </div>
             </div>

@@ -37,30 +37,6 @@ export default {
   					transform: 'rotate(calc(var(--angle) * 1deg + 360deg)) translateY(calc(var(--radius) * 1px)) rotate(calc((var(--angle) * -1deg) - 360deg))'
   				}
   			},
-  			marquee: {
-  				from: {
-  					transform: 'translateX(0%)'
-  				},
-  				to: {
-  					transform: 'translateX(-50%)'
-  				}
-  			},
-  			'marquee-vertical': {
-  				from: {
-  					transform: 'translateY(0)'
-  				},
-  				to: {
-  					transform: 'translateY(calc(-100% - var(--gap)))'
-  				}
-  			},
-  			ripple: {
-  				'0%, 100%': {
-  					transform: 'translate(-50%, -50%) scale(1)'
-  				},
-  				'50%': {
-  					transform: 'translate(-50%, -50%) scale(0.9)'
-  				}
-  			},
   			grid: {
   				'0%': {
   					transform: 'translateY(-50%)'
@@ -69,28 +45,12 @@ export default {
   					transform: 'translateY(0)'
   				}
   			},
-  			rainbow: {
-  				'0%': {
-  					'background-position': '0%'
-  				},
-  				'100%': {
-  					'background-position': '200%'
-  				}
-  			}
   		},
   		animation: {
   			gradient: 'gradient 8s linear infinite',
-  			orbit: 'orbit calc(var(--duration)*1s) linear infinite',
-  			'marquee-vertical': 'marquee-vertical var(--duration) linear infinite',
-  			ripple: 'ripple var(--duration,2s) ease calc(var(--i, 0)*.2s) infinite',
   			grid: 'grid 15s linear infinite',
-  			marquee: 'marquee 15s linear infinite',
-  			rainbow: 'rainbow var(--speed, 2s) infinite linear'
-  		},
-  		borderRadius: {
-  			lg: 'var(--radius)',
-  			md: 'calc(var(--radius) - 2px)',
-  			sm: 'calc(var(--radius) - 4px)'
+			"spin-slow": "spin 10s linear infinite", // Slower continuous rotation
+
   		},
   		colors: {
   			background: 'hsl(var(--background))',
@@ -138,7 +98,8 @@ export default {
   			'color-3': 'hsl(var(--color-3))',
   			'color-4': 'hsl(var(--color-4))',
   			'color-5': 'hsl(var(--color-5))'
-  		}
+  		},
+		
   	}
   },
   plugins: [require("tailwindcss-animate")],

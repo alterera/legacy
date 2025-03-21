@@ -2,65 +2,63 @@
 
 import React from "react";
 import GradientText from "./ui/gradient-text";
-import Autoplay from "embla-carousel-autoplay";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-} from "@/components/ui/carousel";
+// import Autoplay from "embla-carousel-autoplay";
 import { BsArrowRight } from "react-icons/bs";
 import Link from "next/link";
+import AboutCarousel from "./embla/About";
+import { EmblaOptionsType } from "embla-carousel";
+import "./embla/about.css";
 
-const slides = [
+const OPTIONS: EmblaOptionsType = {};
+const SLIDES = [
   {
     image: "/assets/bg-3.png",
-    title: "Meet Our Team",
+    title: "The Minds Behind Alterera",
     description:
-      "Meet the passionate minds behind our success. At Alterera, our team is a blend of creativity, innovation, and technical expertise, committed to transforming your vision into reality.",
-    link: "/services",
+      "Get to know the passionate minds driving our success. At Alterera, we combine creativity, innovation, and technical expertise to transform your vision into reality.",
+    link: "/about",
   },
   {
     image: "/assets/desktop.png",
     title: "Happy Devs. Happy Clients",
     description:
-      "We believe that great work comes from happy minds. At Alterera, our developers thrive in an environment of creativity and collaboration, which translates into exceptional results for our clients.",
-    link: "/team",
+      "We believe that great work stems from inspired minds. At Alterera, our developers flourish in a creative and collaborative environment, delivering outstanding results for our clients.",
+    link: "/contact",
   },
   {
     image: "/assets/bg-3.png",
     title: "We Embrace Complexity",
     description:
-      "At Alterera, we thrive on tackling challenging projects that require innovative thinking and technical mastery. From intricate software solutions to unique business demands, we transform complexity into elegant, user-friendly results.",
+      "At Alterera, we excel at solving challenging problems with creativity and technical expertise. From complex software solutions to unique business needs, we turn complexity into seamless, user-friendly results.",
     link: "/success-stories",
   },
 ];
 
 const About = () => {
-  const plugin = React.useRef(
-    Autoplay({ delay: 2000, stopOnInteraction: true })
-  );
   return (
     <>
       <section className="w-full rounded-t-[2rem] px-6 md:px-28 pt-5 md:pt-10 bg-white pb-16">
         <div className="flex flex-col md:flex-row gap-10 w-full">
           <div className="flex flex-col justify-between items-start md:w-1/2">
             <div className="flex flex-col gap-5">
-              <span className="py-5 font-medium text-sm">&#x2022; About Us</span>
+              <span className="py-5 font-medium text-sm">
+                &#x2022; About Us
+              </span>
               <h1 className="text-3xl md:text-4xl font-medium">
-                Focused On Your Goals We Provide Innovative And Personalized
-                Solutions For Success.
+                Your Vision, Our Mission - Crafting Personalized Solutions for
+                Lasting Success.
               </h1>
 
-              <p className="text-[#6B6B6B]">
-                Discover the difference with our human-centered approach. Click
-                below to learn more about how we can support you on your
-                journey.
+              <p className="text-[#6B6B6B] md:w-[70%]">
+                Experience the difference with our human-centered approach,
+                designed to put your needs first. Click below to learn more
+                about how we can support you on your journey.
               </p>
               <Link
                 href="/about"
                 className="p-2 bg-[#16244B] mb-16 rounded-full flex items-center gap-2 hover:bg-[#1b2a52] text-white text-sm font-medium transition-all duration-300 w-fit group"
               >
-                <p className="px-2">View More</p>
+                <p className="px-2">Learn More</p>
                 <span className="rounded-full p-2 bg-white text-[#192448] group-hover:scale-[1.15] transition-all duration-300">
                   <BsArrowRight size={20} />
                 </span>
@@ -96,36 +94,12 @@ const About = () => {
 
           <div className="flex flex-col justify-between md:w-1/2">
             <p className="md:pt-20 text-[#6B6B6B]">
-              Our team of skilled professionals combines expertise with
-              compassion, ensuring the highest quality of products and services.
-              We strive to empower every individual who works with us,
-              transforming challenges into opportunities for growth and success.
+              Our dedicated team blends expertise with empathy, delivering
+              top-quality products and services. We are committed to empowering
+              everyone we collaborate with, turning obstacles into opportunities
+              for growth and lasting success.
             </p>
-
-            <div className="flex flex-col justify-between pt-8">
-              <Carousel plugins={[plugin.current]}>
-                <CarouselContent>
-                  {slides.map((slide) => (
-                    <CarouselItem key={slide.link}>
-                      <div
-                        className="relative rounded-3xl overflow-hidden bg-cover bg-center min-h-[600px] md:min-h-[800px] flex items-end"
-                        style={{ backgroundImage: `url(${slide.image})` }}
-                      >
-                        {/* Content inside the slide */}
-                        <div className=" bg-[#efefef] p-6 m-4 rounded-2xl z-10">
-                          <h1 className="text-black text-2xl md:text-4xl font-medium pb-5">
-                            {slide.title}
-                          </h1>
-                          <p className="pb-5 text-sm md:text-base">
-                            {slide.description}
-                          </p>
-                        </div>
-                      </div>
-                    </CarouselItem>
-                  ))}
-                </CarouselContent>
-              </Carousel>
-            </div>
+            <AboutCarousel slides={SLIDES} options={OPTIONS} />
           </div>
         </div>
       </section>

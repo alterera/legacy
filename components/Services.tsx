@@ -65,8 +65,7 @@ const Services = ({ className }: { className?: string }) => {
             </h1>
             <div className="w-full flex flex-col md:flex-row justify-between py-5 gap-5">
               <p className="text-sm">
-                We create secure and scalable SaaS solutions tailored to your
-                business needs, offering realtime results.
+              We design secure, scalable SaaS solutions customized to meet your business needs, delivering real-time results for lasting impact.
               </p>
               <Link href={"/services/saas-development"} className="flex items-center whitespace-nowrap gap-1 font-medium group hover:underline">
                 Learn More <ArrowUpRight size={18} className="group-hover:rotate-45 transition-all duration-150"/>
