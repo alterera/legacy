@@ -3,7 +3,6 @@
 import React from "react";
 import Link from "next/link";
 import { BsArrowRight } from "react-icons/bs";
-import GradientText from "./ui/gradient-text";
 
 const Collab = () => {
   return (
@@ -18,11 +17,7 @@ const Collab = () => {
         }}
       >
         {/* <p className="text-sm font-medium mb-2">Open for collaboration</p> */}
-        <GradientText
-          colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
-        >
-          • Open for collaboration
-        </GradientText>
+        <h1 className="py-5 font-medium text-sm">&#x2022; Open for Collaboration</h1>
         <div className="flex flex-col items-center">
           <h2 className="text-3xl md:text-6xl font-medium mb-4 px-2">
             Book Now to Boost Your <br /> Business!

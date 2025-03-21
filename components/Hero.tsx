@@ -80,7 +80,7 @@ const Hero = () => {
             <div className="p-6 rounded-3xl shadow-lg flex flex-col justify-between aspect-square w-full bg-white hover:scale-[1.05] transition-all duration-300 cursor-pointer">
               <div className="flex">
                 <Image
-                  src="/assets/react.svg"
+                  src="/assets/tech/react.svg"
                   height={45}
                   width={45}
                   alt="react"

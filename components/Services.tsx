@@ -5,7 +5,7 @@ import { GoArrowUpRight } from "react-icons/go";
 // import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
-import GradientText from "./ui/gradient-text";
+// import GradientText from "./ui/gradient-text";
 import { ArrowUpRight } from "lucide-react";
 
 const services = [
@@ -36,13 +36,7 @@ const Services = ({ className }: { className?: string }) => {
     <section
       className={`w-full px-6 md:px-28 py-10 bg-white ${className || ""}`}
     >
-      <h1 className="my-5 md:pb-5">
-        <GradientText
-          colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
-        >
-          &#x2022; OUR SERVICES
-        </GradientText>
-      </h1>
+      <h1 className="my-5 font-medium text-sm">&#x2022; Our Services</h1>
 
       <div className="flex flex-col md:flex-row gap-7">
         {/* Left Section with Background Video */}
@@ -66,7 +60,7 @@ const Services = ({ className }: { className?: string }) => {
               className="absolute top-5 right-5"
             />
             <h1 className="text-2xl md:text-5xl py-5 md:py-10 border-b-[0.01px] border-slate-50">
-              <span className="font-semibold text-5xl md:text-7xl">SaaS</span>
+              <span className="font-semibold text-5xl md:text-7xl">SaaS{" "}</span>
               Experts
             </h1>
             <div className="w-full flex flex-col md:flex-row justify-between py-5 gap-5">

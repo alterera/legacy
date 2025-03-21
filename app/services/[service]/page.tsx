@@ -93,7 +93,7 @@ const components: PortableTextComponents = {
     bullet: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
       <li className="flex items-start gap-2">
         <Image
-          src={'/assets/tick.svg'}
+          src={'/assets/icons/tick.svg'}
           alt="tick-green"
           height={18}
           width={18}

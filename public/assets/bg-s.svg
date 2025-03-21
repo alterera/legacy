@@ -1,9 +1,0 @@
-<svg class="absolute inset-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-        <defs>
-            <linearGradient id="grad-4" x1="0%" y1="0%" x2="100%" y2="100%" gradientTransform="rotate(312 0.5 0.5)">
-                <stop offset="0%" stop-color="#2B6CB0" stop-opacity="0.95"></stop>
-                <stop offset="100%" stop-color="#4299E1" stop-opacity="0.85"></stop>
-            </linearGradient>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#grad-4)"></rect>
-    </svg>

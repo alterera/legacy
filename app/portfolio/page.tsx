@@ -85,7 +85,9 @@ const Page = () => {
                 ))}
               </div>
             </div>
-            <h1 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl md:text-end">Our Works</h1>
+            <h1 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl md:text-end">
+              Our Works
+            </h1>
           </div>
         </div>
       </div>
@@ -162,7 +164,7 @@ const Page = () => {
                   </div>
 
                   {/* Overlay for Visibility */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/20 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent p-6 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300"></div>
 
                   {/* Project Details (Show on Hover for larger screens) */}
                   <div className="absolute bottom-5 left-5 flex flex-col text-white opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
@@ -170,10 +172,10 @@ const Page = () => {
                       {project.name}
                     </h2>
 
-                    <div className="flex gap-5">
+                    <div className="hidden md:flex flex-wrap gap-2">
                       {project.techs.map((tech, i) => (
                         <p
-                          className="text-sm font-medium bg-white/20 px-3 py-1 rounded-2xl flex-wrap"
+                          className="text-xs font-medium bg-white/20 px-3 py-1 rounded-2xl whitespace-nowrap"
                           key={i}
                         >
                           {tech.name}

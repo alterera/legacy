@@ -4,14 +4,14 @@ import { cn } from "@/lib/utils";
 
 export const InteractiveHoverButton = React.forwardRef<
   HTMLButtonElement,
-  React.ButtonHTMLAttributes<HTMLButtonElement> // ✅ Use this directly
+  React.ButtonHTMLAttributes<HTMLButtonElement>
 >(({ children, className, ...props }, ref) => {
   return (
     <button
       ref={ref}
       className={cn(
-        "group relative w-auto cursor-pointer overflow-hidden rounded-full border bg-background p-1 px-6 text-center text-black font-medium text-sm",
-        className
+        "group relative w-auto cursor-pointer overflow-hidden rounded-full border bg-background px-6 py-1 text-center font-medium text-sm text-[#192448]",
+        className,
       )}
       {...props}
     >

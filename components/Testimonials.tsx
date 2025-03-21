@@ -4,7 +4,7 @@ import React from "react";
 import { EmblaOptionsType } from "embla-carousel";
 import Review from "./embla/Review";
 import "./embla.css";
-import GradientText from "./ui/gradient-text";
+// import GradientText from "./ui/gradient-text";
 
 const OPTIONS: EmblaOptionsType = { loop: true };
 
@@ -38,13 +38,7 @@ const Testimonials = () => {
       <div className="flex flex-col md:flex-row items-center justify-between gap-5 px-6 md:px-28">
         {/* Left Section: Text */}
         <div className="w-full md:w-1/2">
-          <h1 className="my-2 pt-5">
-            <GradientText
-              colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
-            >
-              &#x2022; TESTIMONIAL
-            </GradientText>
-          </h1>
+        <h1 className="my-5 font-medium text-sm">&#x2022; Client Testimonial</h1>
           <h1 className="text-[56px] leading-[1.1] tracking-[-0.02em] sm:max-w-[50%]">
             What Our Clients Say About Us
           </h1>

@@ -45,20 +45,7 @@ const About = () => {
         <div className="flex flex-col md:flex-row gap-10 w-full">
           <div className="flex flex-col justify-between items-start md:w-1/2">
             <div className="flex flex-col gap-5">
-              <h1 className="my-2 pt-5">
-                <GradientText
-                  colors={[
-                    "#40ffaa",
-                    "#4079ff",
-                    "#40ffaa",
-                    "#4079ff",
-                    "#40ffaa",
-                  ]}
-                >
-                  &#x2022; ABOUT US
-                </GradientText>
-              </h1>
-
+              <span className="py-5 font-medium text-sm">&#x2022; About Us</span>
               <h1 className="text-3xl md:text-4xl font-medium">
                 Focused On Your Goals We Provide Innovative And Personalized
                 Solutions For Success.

@@ -15,7 +15,6 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-import { RainbowButton } from "./magicui/rainbow-button";
 import { AnimatedGradientText } from "./magicui/animated-gradient-text";
 // import { ChevronRight } from "lucide-react";
 
@@ -254,7 +253,7 @@ export function Nav() {
 
       <div className="flex items-center gap-4 text-black">
         <Link href="/get-quote">
-          <RainbowButton className="text-sm">Get Quote</RainbowButton>
+          <button className="text-sm bg-[#192448] px-3 py-2 text-white rounded-lg">Get Quote</button>
         </Link>
 
         {/* Mobile Menu Icon */}

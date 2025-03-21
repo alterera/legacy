@@ -1,39 +1,12 @@
 import React from "react";
-import FlowingMenu from "@/components/ui/flowing-menu";
-import GradientText from "./ui/gradient-text";
-
-const demoItems = [
-  {
-    link: "#",
-    text: "Technology",
-    image: "https://picsum.photos/600/400?random=1",
-  },
-  {
-    link: "#",
-    text: "Transportation",
-    image: "https://picsum.photos/600/400?random=4",
-  },
-  {
-    link: "#",
-    text: "Healthcare",
-    image: "https://picsum.photos/600/400?random=2",
-  },
-  {
-    link: "#",
-    text: "Education",
-    image: "https://picsum.photos/600/400?random=3",
-  },
-];
+// import FlowingMenu from "@/components/ui/flowing-menu";
+// import GradientText from "./ui/gradient-text";
 
 const Industries = () => {
   return (
     <section className="w-full bg-white px-6 py-10 md:py-14 md:px-28">
-      <h1 className="py-5">
-        <GradientText
-          colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
-        >
-          &#x2022; WHY CHOOSE US
-        </GradientText>
+      <h1 className="py-5 font-medium text-sm">
+          &#x2022; Why Choose Us
       </h1>
       <div className="flex flex-col md:flex-row w-full mb-10 md:mb-24 gap-5">
         <h1 className="text-3xl md:text-4xl md:w-[40%]">
@@ -46,13 +19,23 @@ const Industries = () => {
           competitive market.
         </p>
       </div>
-      <div className="flex gap-5">
+      <div className="flex gap-10">
         <div className="w-full md:w-1/2">
           <h1 className="text-2xl md:text-4xl font-semibold mb-5">
             Industries we serve
           </h1>
-          <div style={{ height: "400px", position: "relative" }}>
-            <FlowingMenu items={demoItems} />
+          <div className="text-4xl" 
+          // style={{ height: "400px", position: "relative" }}
+          >
+            <h1 className="text-3xl py-5 md:py-8 hover:-translate-x-2 transition-all duration-200 cursor-pointer">Technology</h1>
+            <hr />
+            <h1 className="text-3xl py-5 md:py-8 hover:-translate-x-2 transition-all duration-200 cursor-pointer">Education</h1>
+            <hr />
+            <h1 className="text-3xl py-5 md:py-8 hover:-translate-x-2 transition-all duration-200 cursor-pointer">Transportation</h1>
+            <hr />
+            <h1 className="text-3xl py-5 md:py-8 hover:-translate-x-2 transition-all duration-200 cursor-pointer">Healthcare</h1>
+            <hr />
+            <h1 className="text-3xl pt-5 md:pt-8 hover:-translate-x-2 transition-all duration-200 cursor-pointer">Finance</h1>
           </div>
         </div>
 

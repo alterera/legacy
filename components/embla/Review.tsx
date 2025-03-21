@@ -63,7 +63,7 @@ const Review: React.FC<PropType> = ({ slides, options }) => {
               />
               <div className="flex items-center gap-4 justify-between">
                 <div className="py-4">
-                  <h2 className="text-3xl md:text-4xl font-medium pb-2">{slide.name}</h2>
+                  <h2 className="text-xl md:text-4xl font-medium pb-1">{slide.name}</h2>
                   <p className="text-sm text-gray-500">{slide.position}</p>
                 </div>
                 <Image
