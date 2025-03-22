@@ -40,7 +40,7 @@ const OurSerivesSlider: React.FC<PropType> = (props) => {
         <div className="flex">
           {slides.map((slide, i) => (
             <div
-              className="embla__slide_2 grid grid-cols-1 overflow-hidden h-full md:min-h-[600px] lg:grid-cols-2 items-center mx-1 bg-slate-50 rounded-2xl"
+              className="embla__slide_2 grid grid-cols-1 overflow-hidden sm:min-h-[450px] md:min-h-[600px] lg:grid-cols-2 items-center mx-1 bg-slate-50 rounded-2xl"
               key={i}
             >
               {/* Left: Text Content */}
@@ -61,7 +61,6 @@ const OurSerivesSlider: React.FC<PropType> = (props) => {
                   alt="slide"
                   className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/20 to-transparent"></div>
               </div>
             </div>
           ))}
@@ -71,10 +70,12 @@ const OurSerivesSlider: React.FC<PropType> = (props) => {
             <PrevButton
               onClick={onPrevButtonClick}
               disabled={prevBtnDisabled}
+              className="w-10 h-10 flex items-center justify-center rounded-full border border-gray-400 hover:border-[#192448] transition-all"
             />
             <NextButton
               onClick={onNextButtonClick}
               disabled={nextBtnDisabled}
+              className="w-10 h-10 flex items-center justify-center rounded-full border border-gray-400 hover:border-[#192448] transition-all"
             />
           </div>
         </div>

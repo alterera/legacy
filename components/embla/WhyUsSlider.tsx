@@ -69,8 +69,8 @@ const WhyUs: React.FC<PropType> = ({ slides, options }) => {
 
       <div className="embla__controls md:ml-1 pt-4 md:pt-0">
         <div className="embla__buttons">
-          <PrevButton onClick={onPrevButtonClick} disabled={prevBtnDisabled} />
-          <NextButton onClick={onNextButtonClick} disabled={nextBtnDisabled} />
+          <PrevButton onClick={onPrevButtonClick} disabled={prevBtnDisabled} className="w-10 h-10 flex items-center justify-center rounded-full border border-[#192448] hover:border-[#192448] transition-all"/>
+          <NextButton onClick={onNextButtonClick} disabled={nextBtnDisabled} className="w-10 h-10 flex items-center justify-center rounded-full border border-[#192448] hover:border-[#192448] transition-all"/>
         </div>
 
         <div className="embla__dots">

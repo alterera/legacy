@@ -69,6 +69,7 @@ type ServiceData = {
   label: string;
   title: string;
   description: string;
+  services: Array<string>;
   whyChooseUs: string;
   carouselItems: CarouselItem[];
   coreServices: CoreService[];
@@ -148,6 +149,7 @@ const ServicePage = () => {
           label,
           title,
           whyChooseUs,
+          services,
           carouselItems[] {
         title,
         description,
@@ -221,13 +223,13 @@ const ServicePage = () => {
                   Features
                 </p>
                 <div className="grid grid-cols-2 gap-4 md:gap-x-20 text-sm md:text-base font-medium cursor-pointer">
-                  {serviceData.coreServices.map((coreService, index) => (
+                  {serviceData.services.map((service, index) => (
                     <p
                       key={index}
                       className="flex items-center gap-1 text-white/80 hover:text-white"
                     >
                       <FiCheck />
-                      {coreService.title}
+                      {service}
                     </p>
                   ))}
                 </div>
@@ -271,10 +273,12 @@ const ServicePage = () => {
             <span className="text-sm font-medium">• Solution Features</span>
             <h1 className="text-4xl font-medium py-5">Our Services</h1>
             <hr className="pb-10 w-52" />
+            <div className="relative">
             <OurSerivesSlider
               slides={serviceData.coreServices}
               options={OPTIONS}
             />
+            </div>
           </div>
 
           <div className="py-10">

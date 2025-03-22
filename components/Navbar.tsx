@@ -59,15 +59,15 @@ const mobileMenu = [
     description: "Result driven SaaS solutions."
   },
   {
-    title: "Web Development",
+    title: "Web Solutions",
     url: "/services/web-development",
     image: "/assets/desktop.png",
     description: "Dynamic content based websites."
   },
   {
-    title: "DevOps Solutions",
-    url: "/services/devops-solutions",
-    image: "/assets/data.png",
+    title: "DevOps Services",
+    url: "/services/devops-services",
+    image: "/assets/s-1.jpg",
     description: "Scalable secure cloud architecture."
   },
   {
