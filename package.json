@@ -22,6 +22,7 @@
     "@sanity/cli": "^3.79.0",
     "@sanity/client": "^6.28.3",
     "@splinetool/react-spline": "^4.0.0",
+    "@vercel/speed-insights": "^1.2.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "embla-carousel-autoplay": "^8.5.2",

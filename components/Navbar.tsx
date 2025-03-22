@@ -55,26 +55,26 @@ const mobileMenu = [
   {
     title: "SaaS Development",
     url: "/services/saas-development",
-    image: "/assets/saas.png",
+    image: "/assets/icons/saas.svg",
     description: "Result driven SaaS solutions."
   },
   {
-    title: "Web Solutions",
+    title: "Web Development",
     url: "/services/web-development",
-    image: "/assets/desktop.png",
+    image: "/assets/icons/web.jpg",
     description: "Dynamic content based websites."
-  },
-  {
-    title: "DevOps Services",
-    url: "/services/devops-services",
-    image: "/assets/s-1.jpg",
-    description: "Scalable secure cloud architecture."
   },
   {
     title: "App Development",
     url: "/services/app-development",
-    image: "/assets/app.png",
+    image: "/assets/icons/app.jpg",
     description: "Cross platform mobile solutions."
+  },
+  {
+    title: "DevOps Services",
+    url: "/services/devops-solutions",
+    image: "/assets/icons/devops.svg",
+    description: "Scalable secure cloud architecture."
   },
 ];
 
@@ -186,8 +186,8 @@ export function Nav() {
                   We build high-performance, cross-platform mobile apps.
                 </ListItem>
                 <ListItem
-                  href="/services/devops-services"
-                  title="DevOps Services"
+                  href="/services/devops-solutions"
+                  title="DevOps Solutions"
                 >
                   We help businesses deploy, manage, and optimise softwares.
                 </ListItem>
@@ -246,7 +246,7 @@ export function Nav() {
 
       <div className="flex items-center gap-4 text-black">
         <Link href="/get-quote">
-          <button className="text-sm bg-[#192448] px-3 py-2 text-white rounded-lg">Get Quote</button>
+          <button className="text-sm bg-[#192448] px-3 py-2 text-white rounded-lg font-medium">Get Quote</button>
         </Link>
 
         {/* Mobile Menu Icon */}
@@ -337,7 +337,7 @@ export function Nav() {
           )}
           <hr />
 
-          <Link href="/products" className="py-5 font-medium" onClick={toggleMobileMenu}>
+          <Link href="/" className="py-5 font-medium" onClick={toggleMobileMenu}>
             Products
           </Link>
           <hr />

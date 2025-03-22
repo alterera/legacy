@@ -12,21 +12,21 @@ const services = [
   {
     title: "Web Development",
     description: "We build responsive, fast, and scalable websites using modern technologies, ensuring a seamless user experience and robust performance.",
-    image: "/assets/s-1.jpg",
+    image: "/assets/icons/web.jpg",
     link: "/services/web-development",
   },
   {
     title: "DevOps Solutions",
     description:
     "We streamline your development lifecycle with automated CI/CD pipelines, infrastructure as code, and efficient cloud deployment strategies.",
-    image: "/assets/desktop.png",
+    image: "/assets/icons/devops.svg",
     link: "/services/devops-solutions",
   },
   {
     title: "App Development",
     description:
       "We design and develop high-performance mobile and web apps with intuitive UI/UX, ensuring cross-platform compatibility and reliability.",
-    image: "/assets/app.png",
+    image: "/assets/icons/app.jpg",
     link: "/services/app-development",
   },
 ];
@@ -83,7 +83,7 @@ const Services = ({ className }: { className?: string }) => {
                 <Image
                   src={service.image}
                   alt={service.title}
-                  className="md:w-44 w-full h-44 object-cover rounded-2xl"
+                  className="md:w-44 w-full h-44 object-cover rounded-2xl border"
                   width={176}
                   height={176}
                 />

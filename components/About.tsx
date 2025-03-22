@@ -12,24 +12,24 @@ import "./embla/about.css";
 const OPTIONS: EmblaOptionsType = { loop: true};
 const SLIDES = [
   {
-    image: "/assets/anime.svg",
-    title: "The Minds Behind Alterera",
+    image: "/assets/backgrounds/dna.gif",
+    title: "Mind Behind Alterera",
     description:
-      "Get to know the passionate minds driving our success. At Alterera, we combine creativity, innovation, and technical expertise to transform your vision into reality.",
+      "Get to know the passionate minds driving our success. We combine creativity and technical expertise to transform vision into reality.",
     link: "/about",
   },
   {
-    image: "/assets/desktop.png",
+    image: "/assets/backgrounds/ship.jpg",
     title: "Ship Fast, Smile Last",
     description:
       "At the heart of our philosophy is the belief that speed and satisfaction go hand in hand. With a relentless focus on efficiency, we prioritize delivering high-quality solutions at an accelerated pace.",
     link: "/contact",
   },
   {
-    image: "/assets/bg-3.png",
-    title: "Clarity Through Complexity",
+    image: "/assets/backgrounds/bg-flower.jpg",
+    title: "Embrace Complexity",
     description:
-      "At Alterera, we see complexity as an opportunity for innovation. With every challenge, we craft precise, streamlined solutions that turn the intricate into the intuitive, delivering results that are both powerful and clear.",
+      "At Alterera, we see complexity as an opportunity for innovation. With every challenge, we craft precise, streamlined solutions.",
     link: "/portfolio",
   },
 ];

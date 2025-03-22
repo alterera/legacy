@@ -111,7 +111,7 @@ const Footer = () => {
       <hr className="my-5 border-gray-700" />
       <div className="container mx-auto flex flex-col md:flex-row justify-between text-center text-sm text-gray-400 gap-2">
         <p>© {new Date().getFullYear()} - Alterera Networks Pvt. Ltd.</p>
-        <div className="flex gap-6 justify-center">
+        <div className="flex gap-6 justify-center text-xs">
           <Link href="/privacy-policy" className="hover:underline">
             Privacy Policy
           </Link>

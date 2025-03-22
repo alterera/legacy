@@ -4,6 +4,7 @@ import { Nav } from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import NextTopLoader from 'nextjs-toploader';
 import localFont from 'next/font/local';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 
 const myFont = localFont({
@@ -62,6 +63,7 @@ export default function RootLayout({
         <NextTopLoader />
         <Nav />
         {children}
+        <SpeedInsights />
         <Footer/>
       </body>
     </html>
