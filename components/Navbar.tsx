@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { IoClose, IoChevronDown } from "react-icons/io5";
 import Image from "next/image";
-// import { usePathname } from "next/navigation";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -16,7 +15,6 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { AnimatedGradientText } from "./magicui/animated-gradient-text";
-// import { ChevronRight } from "lucide-react";
 
 const components: { title: string; href: string; description: string }[] = [
   {
@@ -85,7 +83,6 @@ export function Nav() {
   const [isVisible, setIsVisible] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
-  // const pathname = usePathname();
 
   const toggleServicesDropdown = () => setIsServicesOpen(!isServicesOpen);
 
@@ -115,11 +112,8 @@ export function Nav() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [lastScrollY]);
 
-  // const isHomePage = pathname === "/";
-  const navBg =
-    lastScrollY === 0
-      ? "bg-transparent text-white"
-      : "bg-white text-black shadow-md";
+
+  const navBg = lastScrollY === 0 ? "bg-transparent text-white" : "bg-white text-black shadow-md";
 
   return (
     <nav
@@ -173,8 +167,7 @@ export function Nav() {
                     >
                       SaaS Development
                       <p className="text-sm font-light text-white leading-tight text-muted-foreground">
-                        We provide scalable, reliable, and user focused SaaS
-                        solutions.
+                      We deliver scalable, dependable, and result-driven SaaS solutions.
                       </p>
                     </Link>
                   </NavigationMenuLink>
@@ -370,7 +363,7 @@ const ListItem = React.forwardRef<
       <NavigationMenuLink asChild>
         <Link
           ref={ref}
-          href={props.href ?? "#"} // ✅ Ensures href is always valid
+          href={props.href ?? "#"}
           className={cn(
             "block select-none space-y-1 rounded-md p-3 text-black leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
             className

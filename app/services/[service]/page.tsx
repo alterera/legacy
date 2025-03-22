@@ -18,7 +18,6 @@ import {
   PortableTextComponents,
   PortableTextComponentProps,
 } from "@portabletext/react";
-import GradientText from "@/components/ui/gradient-text";
 import { Clock } from "lucide-react";
 
 type CarouselItem = {
@@ -70,7 +69,6 @@ type ServiceData = {
   label: string;
   title: string;
   description: string;
-  services: Array<string>;
   whyChooseUs: string;
   carouselItems: CarouselItem[];
   coreServices: CoreService[];
@@ -93,7 +91,7 @@ const components: PortableTextComponents = {
     bullet: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
       <li className="flex items-start gap-2">
         <Image
-          src={'/assets/icons/tick.svg'}
+          src={"/assets/icons/tick.svg"}
           alt="tick-green"
           height={18}
           width={18}
@@ -108,7 +106,6 @@ const components: PortableTextComponents = {
   },
   block: {
     normal: ({ children }) => {
-      
       return <p className="mb-6 leading-relaxed">{children}</p>;
     },
     h1: ({ children }) => (
@@ -123,7 +120,7 @@ const components: PortableTextComponents = {
     h4: ({ children }) => (
       <h3 className="text-xl font-medium my-4">{children}</h3>
     ),
-    
+
     blockquote: ({ children }) => (
       <blockquote className="border-l-4 border-gray-300 pl-4 italic mb-6">
         {children}
@@ -137,11 +134,7 @@ const components: PortableTextComponents = {
   },
 };
 
-
-
-
 const ServicePage = () => {
-  
   const params = useParams<{ service: string }>();
   const serviceName = params.service;
   const [serviceData, setServiceData] = useState<ServiceData | null>(null);
@@ -155,7 +148,6 @@ const ServicePage = () => {
           label,
           title,
           whyChooseUs,
-          services,
           carouselItems[] {
         title,
         description,
@@ -191,7 +183,6 @@ const ServicePage = () => {
           }
         }`;
         const data = await sanityClient.fetch(query, { serviceName });
-        console.log(data); // Debug the fetched data
         setServiceData(data);
       } catch (err) {
         setError("Failed to fetch service data");
@@ -217,7 +208,7 @@ const ServicePage = () => {
   }
 
   const OPTIONS: EmblaOptionsType = { loop: true };
-  console.log(serviceData.techStack.richTextContent)
+  console.log(serviceData.techStack.richTextContent);
   return (
     <>
       <section className="w-full">
@@ -227,16 +218,16 @@ const ServicePage = () => {
             <div className="flex justify-between flex-col md:flex-row gap-10">
               <div className="flex flex-col md:flex-row gap-5">
                 <p className="flex items-end md:justify-center text-gray-300 text-sm">
-                  Our Services
+                  Features
                 </p>
                 <div className="grid grid-cols-2 gap-4 md:gap-x-20 text-sm md:text-base font-medium cursor-pointer">
-                  {serviceData.services.map((service, index) => (
+                  {serviceData.coreServices.map((coreService, index) => (
                     <p
                       key={index}
                       className="flex items-center gap-1 text-white/80 hover:text-white"
                     >
                       <FiCheck />
-                      {service}
+                      {coreService.title}
                     </p>
                   ))}
                 </div>
@@ -277,17 +268,7 @@ const ServicePage = () => {
           </div>
 
           <div className="py-16">
-          <GradientText
-                  colors={[
-                    "#40ffaa",
-                    "#4079ff",
-                    "#40ffaa",
-                    "#4079ff",
-                    "#40ffaa",
-                  ]}
-                >
-                  • Our Solutions
-                </GradientText>
+            <span className="text-sm font-medium">• Solution Features</span>
             <h1 className="text-4xl font-medium py-5">Our Services</h1>
             <hr className="pb-10 w-52" />
             <OurSerivesSlider
@@ -298,7 +279,9 @@ const ServicePage = () => {
 
           <div className="py-10">
             <h1 className="text-4xl font-medium pb-2">How it Works</h1>
-            <p className="pb-10 text-gray-600">A streamlined process for SaaS success.</p>
+            <p className="pb-10 text-gray-600">
+              A streamlined process for SaaS success.
+            </p>
 
             <div className="flex flex-col md:flex-row justify-between gap-5">
               {serviceData.howItWorks.map((work, i) => (
@@ -318,10 +301,15 @@ const ServicePage = () => {
                     )}
                   </div>
 
-                  <h1 className="font-medium text-2xl"><span className="text-3xl font-bold text-primary/20">{i+1} </span>{work.title}</h1>
+                  <h1 className="font-medium text-2xl">
+                    <span className="text-3xl font-bold text-primary/20">
+                      {i + 1}{" "}
+                    </span>
+                    {work.title}
+                  </h1>
                   <p className="text-sm">{work.description}</p>
                   <p className="inline-flex items-center gap-2 rounded-full bg-primary/5 px-4 py-1 text-sm text-primary w-fit">
-                  <Clock size={14}/> {work.timeline}
+                    <Clock size={14} /> {work.timeline}
                   </p>
                 </div>
               ))}
@@ -371,27 +359,27 @@ const ServicePage = () => {
             </div>
 
             <div className="md:w-1/3 rounded-2xl border bg-white p-6">
-            <div className="grid grid-cols-3 gap-4">
-  {serviceData.techStack.stacks.map((stack, i) => (
-    <div
-      key={i}
-      className="group flex flex-col items-center gap-3 rounded-xl bg-gray-50 p-4 transition-all hover:bg-primary/5"
-    >
-      {stack.image && (
-        <div className="w-16 h-8 flex items-center justify-center">
-          <Image
-            src={stack.image}
-            alt={stack.name}
-            width={40}       
-            height={40}        
-            className="object-cover rounded-lg"
-          />
-        </div>
-      )}
-      <p className="text-sm text-center">{stack.name}</p>
-    </div>
-  ))}
-</div>
+              <div className="grid grid-cols-3 gap-4">
+                {serviceData.techStack.stacks.map((stack, i) => (
+                  <div
+                    key={i}
+                    className="group flex flex-col items-center gap-3 rounded-xl bg-gray-50 p-4 transition-all hover:bg-primary/5"
+                  >
+                    {stack.image && (
+                      <div className="w-16 h-8 flex items-center justify-center">
+                        <Image
+                          src={stack.image}
+                          alt={stack.name}
+                          width={40}
+                          height={40}
+                          className="object-cover rounded-lg"
+                        />
+                      </div>
+                    )}
+                    <p className="text-sm text-center">{stack.name}</p>
+                  </div>
+                ))}
+              </div>
 
               <div>
                 <h1 className="text-2xl font-medium py-4">

@@ -57,13 +57,13 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
           <PrevButton
             onClick={onPrevButtonClick}
             disabled={prevBtnDisabled}
-            className="w-10 h-10 flex items-center justify-center rounded-full border-2 border-gray-400 hover:border-blue-500 transition-all"
+            className="w-10 h-10 flex items-center justify-center rounded-full border border-gray-400 hover:border-[#192448] transition-all"
           />
 
           <NextButton
             onClick={onNextButtonClick}
             disabled={nextBtnDisabled}
-            className="w-10 h-10 flex items-center justify-center rounded-full border-2 border-gray-400 hover:border-blue-500 transition-all"
+            className="w-10 h-10 flex items-center justify-center rounded-full border border-gray-400 hover:border-[#192448] transition-all"
           />
         </div>
 
