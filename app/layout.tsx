@@ -49,8 +49,34 @@ export const metadata: Metadata = {
   description: "Alterera Networks is #1 Software Enterprise in North East.",
   icons: {
     icon: "/fav.png",
+  },
+  openGraph: {
+    title: "Alterera Networks | A Software Enterprise",
+    description: "Providing top-notch software solutions in the North East region.",
+    url: "https://alterera.com",
+    siteName: "Alterera Networks",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Alterera Networks"
+      }
+    ],
+    type: "website",
+    locale: "en_US"
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Alterera Networks | A Software Enterprise",
+    description: "Providing top-notch software solutions in the North East region.",
+    images: ["/og.png"]
+  },
+  alternates: {
+    canonical: "https://alterera.com"
   }
 };
+
 
 export default function RootLayout({
   children,
