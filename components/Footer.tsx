@@ -1,6 +1,12 @@
+"use client";
+
 import { Phone, Mail } from "lucide-react";
 import Link from "next/link";
 import { MdArrowOutward } from "react-icons/md";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import { ContactFormData } from "@/types/contact";
 
 const socialLinks = [
   {
@@ -26,6 +32,43 @@ const socialLinks = [
 ];
 
 const Footer = () => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const form = useForm({
+    defaultValues: {
+      name: "",
+      email: "",
+      message: "",
+    },
+  });
+
+  const onSubmit = async (data: ContactFormData) => {
+    try {
+      setIsSubmitting(true);
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...data,
+          formType: "Footer Contact Form",
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to send message");
+      }
+
+      toast.success("Message sent successfully!");
+      form.reset();
+    } catch (error: unknown) {
+      console.error("Error sending message:", error);
+      toast.error("Failed to send message. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <footer className="text-white px-6 md:px-28 py-5">
       <div className="grid md:grid-cols-2 gap-10 md:py-14 py-5">
@@ -81,25 +124,32 @@ const Footer = () => {
         {/* Right Section - Contact Form */}
         <div className="flex flex-col h-full">
           <h3 className="text-xl font-semibold mb-4">Contact Us</h3>
-          <form className="flex flex-col gap-4 flex-grow">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4 flex-grow">
             <input
               type="text"
               placeholder="Your Name"
               className="w-full bg-[#20305B] text-white px-4 py-3 rounded-md focus:ring-blue-400"
+              {...form.register("name", { required: true })}
             />
             <input
               type="email"
               placeholder="Email"
               className="w-full bg-[#20305B] text-white px-4 py-3 rounded-md focus:ring-blue-400"
+              {...form.register("email", { required: true })}
             />
             <textarea
               placeholder="Your Message"
               rows={4}
-              className="w-full bg-[#20305B] text-white px-4 py-3 rounded-md  flex-grow"
+              className="w-full bg-[#20305B] text-white px-4 py-3 rounded-md flex-grow"
+              {...form.register("message", { required: true })}
             ></textarea>
-            <div className="flex flex-col md:flex-row  md:items-center gap-4 md:gap-10">
-              <button className="hover:outline bg-[#415eaf] outline-[#63739d] duration-300 transition px-5 py-2 rounded-full text-white font-medium w-fit text-sm">
-                Send Message
+            <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-10">
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="hover:outline bg-[#415eaf] outline-[#63739d] duration-300 transition px-5 py-2 rounded-full text-white font-medium w-fit text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {isSubmitting ? "Sending..." : "Send Message"}
               </button>
               <p className="text-sm font-medium">Let&apos;s Connect and discuss your dream to make it a reality.</p>
             </div>

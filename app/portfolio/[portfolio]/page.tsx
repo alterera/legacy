@@ -10,11 +10,14 @@ import Statics from "@/components/Statics";
 import Collab from "@/components/Collab";
 import { useParams } from "next/navigation";
 import { sanityClient } from "@/lib/sanity"; // Ensure you have a configured Sanity client
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import {
   PortableText,
   PortableTextComponents,
   PortableTextBlock,
 } from "@portabletext/react";
+import { ContactFormData } from "@/types/contact";
 
 
 const components: PortableTextComponents = {
@@ -104,6 +107,45 @@ const PortfolioPage = () => {
   );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const form = useForm({
+    defaultValues: {
+      name: "",
+      email: "",
+      message: "",
+    },
+  });
+
+  const onSubmit = async (data: ContactFormData) => {
+    try {
+      setIsSubmitting(true);
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...data,
+          projectName: portfolioData?.name,
+          projectCategory: portfolioData?.category,
+          formType: "Portfolio Detail Form",
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to send message");
+      }
+
+      toast.success("Message sent successfully!");
+      form.reset();
+    } catch (error: unknown) {
+      console.error("Error sending message:", error);
+      toast.error("Failed to send message. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   useEffect(() => {
     const fetchPortfolioData = async () => {
@@ -233,26 +275,36 @@ const PortfolioPage = () => {
           <div className="md:w-1/3 flex flex-col sticky top-5 self-start space-y-8">
             <div className="bg-gray-50 p-5 rounded-2xl shadow-lg">
               <h1 className="text-2xl font-medium pb-3">Start Project</h1>
-              <form action="">
+              <form onSubmit={form.handleSubmit(onSubmit)}>
                 <div className="">
                   <Input
                     className="bg-white py-5"
                     placeholder="Your name"
-                  ></Input>
+                    {...form.register("name", { required: true })}
+                  />
                 </div>
                 <div className="pt-5">
                   <Input
                     className="bg-white py-5"
                     placeholder="Your email"
-                  ></Input>
+                    type="email"
+                    {...form.register("email", { required: true })}
+                  />
                 </div>
                 <div className="w-full pt-5">
                   <Textarea
                     className="bg-white pb-10"
                     placeholder="Type your message here..."
+                    {...form.register("message", { required: true })}
                   />
                 </div>
-                <button className="w-full mt-5 bg-[#192448] text-white font-medium py-2 rounded-lg hover:bg-[#243469] transition-all duration-200">Let&apos;s Talk</button>
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full mt-5 bg-[#192448] text-white font-medium py-2 rounded-lg hover:bg-[#243469] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {isSubmitting ? "Sending..." : "Let's Talk"}
+                </button>
               </form>
             </div>
 

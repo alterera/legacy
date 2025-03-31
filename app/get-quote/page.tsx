@@ -21,12 +21,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { IoIosSend } from "react-icons/io";
 import { IoMdWarning } from "react-icons/io";
 import { InteractiveHoverButton } from "@/components/magicui/interactive-hover-button";
+import { toast } from "sonner";
+import { QuoteFormData } from "@/types/contact";
 
 const services = [
   {
     name: "SaaS Development",
-    price: 80000,
-    image: "/assets/saas.png",
+    price: 50000,
+    image: "/assets/icons/saas.svg",
     features: [
       "Dynamic Process Automation",
       "Cloud Architecture and Management",
@@ -37,42 +39,42 @@ const services = [
     ],
   },
   {
+    name: "DevOps Services",
+    price: 8999,
+    image: "/assets/icons/devops.svg",
+    features: [
+      "Cloud Software Setup",
+      "Server Optimization & Scaling",
+      "CI/CD Pipeline Automation",
+      "Server Management",
+      "Security & Performance Tuning",
+      "Ongoing Maintenence & Support ",
+    ],
+  },
+  {
     name: "Web Development",
-    price: 20000,
-    image: "/assets/saas.png",
+    price: 12000,
+    image: "/assets/icons/web.jpg",
     features: [
-      "Responsive UI/UX Design",
-      "SEO Optimization",
-      "Serverless Deployments",
-      "E-Commerce Functionality",
-      "Content Management System (CMS)",
-      "High-Speed Performance Optimization",
+      "CMS Powered Websites",
+      "Dynamic Content Management",
+      "Scalable Web Solutions",
+      "SEO Optimized Websites",
+      "Easy Hosting & Deployement",
+      "Custom UI/UX Development",
     ],
   },
   {
-    name: "SEO Optimization",
+    name: "App Development",
     price: 40000,
-    image: "/assets/saas.png",
+    image: "/assets/icons/app.jpg",
     features: [
-      "Keyword Research & Analysis",
-      "On-Page SEO Optimization",
-      "Backlink Strategy & Building",
-      "Technical SEO Fixes",
-      "Google Analytics & Reporting",
-      "Local SEO & Business Listings",
-    ],
-  },
-  {
-    name: "SEM Optimization",
-    price: 50000,
-    image: "/assets/saas.png",
-    features: [
-      "Pay-Per-Click (PPC) Advertising",
-      "Google Ads Campaigns",
-      "Social Media Ad Targeting",
-      "Conversion Rate Optimization (CRO)",
-      "Retargeting & Remarketing Strategies",
-      "Data-Driven Performance Analytics",
+      "Cross Platform Development",
+      "Scalable Backend Solutions",
+      "Custom UI/UX Development",
+      "Google & App Store Release",
+      "Real Time Data Sync",
+      "Secure & Fast Perfomance",
     ],
   },
 ];
@@ -110,6 +112,7 @@ const Page = () => {
   const [timeline, setTimeline] = useState(2);
   const [budget, setBudget] = useState(100000);
   const [step, setStep] = useState(1);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleServiceSelect = (service: { name: string; price: number }) => {
     setSelectedServices((prev) =>
@@ -124,7 +127,14 @@ const Page = () => {
     );
   };
 
-  const handleNext = () => setStep((prev) => prev + 1);
+  const handleNext = () => {
+    if (step === 1 && selectedServices.length === 0) {
+      toast.error("Please select at least one service to continue");
+      return;
+    }
+    setStep((prev) => prev + 1);
+  };
+
   const handlePrev = () => setStep((prev) => prev - 1);
 
   const form = useForm({
@@ -135,6 +145,42 @@ const Page = () => {
       message: "",
     },
   });
+
+  const onSubmit = async (data: QuoteFormData) => {
+    try {
+      setIsSubmitting(true);
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...data,
+          selectedServices,
+          timeline: timelines[timeline].label,
+          estimatedBudget: budget,
+          formType: "Quote Form",
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to send quote request");
+      }
+
+      toast.success("Quote request sent successfully!");
+      form.reset();
+      setSelectedServices([]);
+      setBasePrice(0);
+      setTimeline(2);
+      setBudget(100000);
+      setStep(1);
+    } catch (error: unknown) {
+      console.error("Error sending quote request:", error);
+      toast.error("Failed to send quote request. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <section className="w-full">
@@ -257,7 +303,7 @@ const Page = () => {
                           height={50}
                           width={60}
                           alt={service.name}
-                          className="aspect-square p-2 bg-slate-200"
+                          className="aspect-square bg-slate-200"
                         />
                         <div className="">
                           <h1 className="text-xl font-medium pb-1">
@@ -476,18 +522,16 @@ const Page = () => {
 
           {step === 4 && (
             <div className="py-10">
-              <h2 className="text-3xl font-semibold py-2 text-center">
-                Final Details
+              <h2 className="text-3xl py-2 font-semibold text-center">
+                Get Your Quote
               </h2>
-              <p className="text-center">Let us know how to reach you</p>
-
+              <p className="text-center">
+                Fill in your details to receive a detailed quote
+              </p>
               <div className="flex py-10 flex-col md:flex-row">
                 <div className="flex flex-col md:w-1/2">
                   <Form {...form}>
-                    <form
-                      // onSubmit={form.handleSubmit(onSubmit)}
-                      className="space-y-4 md:w-[70%]"
-                    >
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 md:w-[70%]">
                       {/* Name Field */}
                       <FormField
                         control={form.control}
@@ -592,9 +636,13 @@ const Page = () => {
 
               <div className="flex justify-between">
                 <Button onClick={handlePrev}>Back</Button>
-                {/* Submit Button */}
-                <Button type="submit" className="flex items-center">
-                  Submit <IoIosSend />
+                <Button 
+                  type="submit" 
+                  className="flex items-center"
+                  onClick={form.handleSubmit(onSubmit)}
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? "Sending..." : "Submit"} <IoIosSend />
                 </Button>
               </div>
             </div>

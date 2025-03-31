@@ -12,23 +12,23 @@ const SLIDES = [
   {
     name: "Nipun Gupta",
     position: "Director, St. Vivekanand School",
-    image: "/assets/desktop.png",
+    image: "/assets/testimonials/nipun.webp",
     review:
-      "The team delivered exceptional results. The app was built on time.",
+      "Working with Alterera is smooth and productive. They did really well with our last two projects, which is why we are giving them our next project too.",
   },
   {
     name: "Karimul Islam",
     position: "Founder, Al Haq Education",
-    image: "/assets/desktop.png",
+    image: "/assets/testimonials/karimul.png",
     review:
-      "Amazing experience working with Alterera. They provided seamless server solutions.",
+      "Collaborating with Alterera, we are also getting new, innovative ideas that we could implement from our side to improve our business.",
   },
   {
     name: "Chandan Baruah",
     position: "CEO & Founder, RentnGo",
-    image: "/assets/desktop.png",
+    image: "/assets/testimonials/chandan.png",
     review:
-      "Highly professional and reliable. Their SaaS platform boosted our efficiency by 40%.",
+      "It's been 2 years with Alterera, and they consistently give us better results. Their innovation in design, content, and lead generation sets them apart.",
   },
 ];
 

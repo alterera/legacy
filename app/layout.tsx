@@ -7,6 +7,7 @@ import NextTopLoader from 'nextjs-toploader';
 import localFont from 'next/font/local';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Analytics } from '@vercel/analytics/next';
+import { Toaster } from "sonner";
 
 const myFont = localFont({
   src: [
@@ -76,6 +77,7 @@ export default function RootLayout({
         <SpeedInsights />
         <Analytics />
         <Footer />
+        <Toaster position="bottom-right" richColors />
       </body>
     </html>
   );

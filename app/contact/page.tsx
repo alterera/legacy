@@ -1,10 +1,15 @@
+"use client";
+
 import { InteractiveHoverButton } from "@/components/magicui/interactive-hover-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Mail, MoveRight, Phone } from "lucide-react";
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
 import { Textarea } from "@/components/ui/textarea";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import { ContactFormData } from "@/types/contact";
 
 const contactTabs = [
   {
@@ -30,7 +35,45 @@ const contactTabs = [
   },
 ];
 
-const page = () => {
+const Page = () => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const form = useForm({
+    defaultValues: {
+      name: "",
+      email: "",
+      subject: "",
+      message: "",
+    },
+  });
+
+  const onSubmit = async (data: ContactFormData) => {
+    try {
+      setIsSubmitting(true);
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...data,
+          formType: "Contact Form",
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to send message");
+      }
+
+      toast.success("Message sent successfully!");
+      form.reset();
+    } catch (error: unknown) {
+      console.error("Error sending message:", error);
+      toast.error("Failed to send message. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <section className="w-full">
       <div className="md:px-28 px-6 pt-24 pb-10 text-white">
@@ -96,21 +139,24 @@ const page = () => {
             </div>
 
             <div className="pt-10">
-              <form action="">
+              <form onSubmit={form.handleSubmit(onSubmit)}>
                 <div className="flex flex-col md:flex-row justify-between gap-5 md:gap-10">
                   <div className="md:w-1/2">
                     <Label>Name</Label>
                     <Input
                       className="bg-white py-5"
                       placeholder="Your name"
-                    ></Input>
+                      {...form.register("name", { required: true })}
+                    />
                   </div>
                   <div className="md:w-1/2">
                     <Label>Email</Label>
                     <Input
                       className="bg-white py-5"
                       placeholder="Your email"
-                    ></Input>
+                      type="email"
+                      {...form.register("email", { required: true })}
+                    />
                   </div>
                 </div>
                 <div className="w-full pt-5">
@@ -118,22 +164,28 @@ const page = () => {
                   <Input
                     className="bg-white py-5"
                     placeholder="Subject"
-                  ></Input>
+                    {...form.register("subject")}
+                  />
                 </div>
                 <div className="w-full pt-5">
                   <Label>Message</Label>
                   <Textarea
                     className="bg-white pb-10"
                     placeholder="Type your message here..."
+                    {...form.register("message", { required: true })}
                   />
                   <p className="text-sm text-muted-foreground pt-2">
                     Your message will be copied to the team.
                   </p>
                 </div>
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full mt-5 bg-[#192448] py-3 text-white rounded-xl hover:bg-[#233161] disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {isSubmitting ? "Sending..." : "Send Message"}
+                </button>
               </form>
-              <button className="w-full mt-5 bg-[#192448] py-3 text-white rounded-xl hover:bg-[#233161]">
-                Send Message
-              </button>
             </div>
           </div>
 
@@ -167,4 +219,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;

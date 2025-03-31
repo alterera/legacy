@@ -237,7 +237,7 @@ export function Nav() {
                   lastScrollY === 0 ? "text-white" : "text-black"
                 )}
               >
-                Contact Us
+                Contact
               </NavigationMenuLink>
             </Link>
           </NavigationMenuItem>
@@ -346,7 +346,7 @@ export function Nav() {
           </Link>
           <hr />
           <Link href="/contact" className="py-5 font-medium" onClick={toggleMobileMenu}>
-            Contact Us
+            Contact
           </Link>
         </div>
       </div>
