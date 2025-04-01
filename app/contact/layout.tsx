@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Contact Us | Alterera Networks",
     description: "Get in touch with Alterera Networks. We're here to help with your software development needs. Contact us for web development, app development, and IT services in North East India.",
-    url: "https://alterera.com/contact",
+    url: "https://alterera.net/contact",
     siteName: "Alterera Networks",
     type: "website",
     locale: "en_US"
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     description: "Get in touch with Alterera Networks. We're here to help with your software development needs.",
   },
   alternates: {
-    canonical: "https://alterera.com/contact"
+    canonical: "https://alterera.net/contact"
   }
 };
 

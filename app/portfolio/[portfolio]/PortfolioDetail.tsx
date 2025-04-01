@@ -197,12 +197,12 @@ const PortfolioDetail: React.FC<PortfolioDetailProps> = ({ slug }) => {
           <p className="flex-shrink-0 text-base font-medium text-white/80">
             {portfolioData.category}
           </p>
-          <div className="flex justify-between flex-col md:flex-row gap-28">
+          <div className="flex justify-between flex-col md:flex-row gap-16 md:gap-28">
             <div className="flex flex-col justify-center gap-5 md:w-3/5">
               <h1 className="font-custom text-5xl font-medium text-white md:text-6xl lg:text-7xl">
                 {portfolioData.name}
               </h1>
-              <p className="mt-6 text-sm md:text-base lg:text-lg text-white/80">
+              <p className="mt-6 text-base lg:text-lg text-white/80">
                 {portfolioData.description}
               </p>
             </div>
