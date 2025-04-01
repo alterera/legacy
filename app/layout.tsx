@@ -23,34 +23,37 @@ const myFont = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://alterera.com'),
+  metadataBase: new URL('https://alterera.com'), // ✅ Ensures absolute paths
   title: "Alterera Networks | A Software Enterprise",
   description: "Alterera Networks is #1 Software Enterprise in North East.",
-  icons: { icon: "https://alterera.com/fav.png" },
+  icons: { icon: "/fav.png" }, // ✅ No need for full URL if in /public
   openGraph: {
     title: "Alterera Networks | A Software Enterprise",
     description: "Providing top-notch software solutions in the North East region.",
     url: "https://alterera.com",
     siteName: "Alterera Networks",
-    images: [{ 
-      url: "https://alterera.com/og.png", 
-      width: 1200, 
-      height: 630, 
-      alt: "Alterera Networks" 
-    }],
+    images: [
+      {
+        url: "/og.png",  // ✅ Uses `metadataBase` to resolve full URL
+        width: 1200,
+        height: 630,
+        alt: "Alterera Networks Open Graph Image",
+      }
+    ],
     type: "website",
-    locale: "en_US"
+    locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     title: "Alterera Networks | A Software Enterprise",
     description: "Providing top-notch software solutions in the North East region.",
-    images: ["https://alterera.com/og.png"]
+    images: ["/og.png"], // ✅ Uses `metadataBase` to resolve full URL
   },
   alternates: {
-    canonical: "https://alterera.com"
+    canonical: "https://alterera.com",
   }
 };
+
 
 export default function RootLayout({
   children,
