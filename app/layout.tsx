@@ -23,14 +23,14 @@ const myFont = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://alterera.com'), // ✅ Ensures absolute paths
+  metadataBase: new URL('https://alterera.net'), // ✅ Ensures absolute paths
   title: "Alterera Networks | A Software Enterprise",
   description: "Alterera Networks is #1 Software Enterprise in North East.",
   icons: { icon: "/fav.png" }, // ✅ No need for full URL if in /public
   openGraph: {
     title: "Alterera Networks | A Software Enterprise",
     description: "Providing top-notch software solutions in the North East region.",
-    url: "https://alterera.com",
+    url: "https://alterera.net",
     siteName: "Alterera Networks",
     images: [
       {
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     images: ["/og.png"], // ✅ Uses `metadataBase` to resolve full URL
   },
   alternates: {
-    canonical: "https://alterera.com",
+    canonical: "https://alterera.net",
   }
 };
 
