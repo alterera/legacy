@@ -8,7 +8,6 @@ import Link from "next/link";
 import { ChevronRight, Link as LinkIcon } from "lucide-react";
 import Statics from "@/components/Statics";
 import Collab from "@/components/Collab";
-import { useParams } from "next/navigation";
 import { sanityClient } from "@/lib/sanity"; // Ensure you have a configured Sanity client
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -99,12 +98,12 @@ type techProps = {
   image: string;
 };
 
-const PortfolioPage = () => {
-  const params = useParams<{ portfolio: string }>();
-  const portfolioSlug = params.portfolio;
-  const [portfolioData, setPortfolioData] = useState<PortfolioData | null>(
-    null
-  );
+interface PortfolioDetailPageProps {
+  slug: string;
+}
+
+const PortfolioPage: React.FC<PortfolioDetailPageProps> = ({ slug }) => {
+  const [portfolioData, setPortfolioData] = useState<PortfolioData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -150,7 +149,7 @@ const PortfolioPage = () => {
   useEffect(() => {
     const fetchPortfolioData = async () => {
       try {
-        const query = `*[_type == "portfolio" && slug.current == $portfolioSlug][0]{
+        const query = `*[_type == "portfolio" && slug.current == $slug][0]{
           category,
           name,
           description,
@@ -168,7 +167,7 @@ const PortfolioPage = () => {
           clientPosition,
           clientReview
         }`;
-        const data = await sanityClient.fetch(query, { portfolioSlug });
+        const data = await sanityClient.fetch(query, { slug });
         setPortfolioData(data);
       } catch (err) {
         setError("Failed to fetch portfolio data");
@@ -178,8 +177,10 @@ const PortfolioPage = () => {
       }
     };
 
-    fetchPortfolioData();
-  }, [portfolioSlug]);
+    if (slug) {
+      fetchPortfolioData();
+    }
+  }, [slug]);
 
   if (loading) {
     return <p className="text-center py-10">Loading...</p>;

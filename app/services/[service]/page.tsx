@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
 import { FiCheck } from "react-icons/fi";
 import { GiRecycle } from "react-icons/gi";
 import WhyUs from "@/components/embla/WhyUsSlider";
@@ -135,9 +134,11 @@ const components: PortableTextComponents = {
   },
 };
 
-const ServicePage = () => {
-  const params = useParams<{ service: string }>();
-  const serviceName = params.service;
+interface ServicePageProps {
+  service: string;
+}
+
+const ServicePage: React.FC<ServicePageProps> = ({ service }) => {
   const [serviceData, setServiceData] = useState<ServiceData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -145,17 +146,17 @@ const ServicePage = () => {
   useEffect(() => {
     const fetchServiceData = async () => {
       try {
-        const query = `*[_type == "service" && slug.current == $serviceName][0]{
+        const query = `*[_type == "service" && slug.current == $service][0]{
           label,
           title,
           whyChooseUs,
           services,
           carouselItems[] {
-        title,
-        description,
-        "icon": icon.asset->url,        
-        bgColor
-      },
+            title,
+            description,
+            "icon": icon.asset->url,        
+            bgColor
+          },
           coreServices[]{
             title,
             description,
@@ -164,16 +165,16 @@ const ServicePage = () => {
             "image": image.asset->url
           },
           howItWorks[] {
-    "icon": icon.asset->url,
-    title,
-    description,
-    timeline
-  },
+            "icon": icon.asset->url,
+            title,
+            description,
+            timeline
+          },
           strategies {
-    title,
-    heading,
-    richTextContent
-  },
+            title,
+            heading,
+            richTextContent
+          },
           visual,
           techStack {
             heading,
@@ -184,7 +185,7 @@ const ServicePage = () => {
             }
           }
         }`;
-        const data = await sanityClient.fetch(query, { serviceName });
+        const data = await sanityClient.fetch(query, { service });
         setServiceData(data);
       } catch (err) {
         setError("Failed to fetch service data");
@@ -194,8 +195,10 @@ const ServicePage = () => {
       }
     };
 
-    fetchServiceData();
-  }, [serviceName]);
+    if (service) {
+      fetchServiceData();
+    }
+  }, [service]);
 
   if (loading) {
     return <p className="text-center py-10">Loading...</p>;

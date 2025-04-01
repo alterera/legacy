@@ -8,6 +8,7 @@ import React, { useEffect, useState } from "react";
 import { FiCheck } from "react-icons/fi";
 import { sanityClient } from "@/lib/sanity";
 
+
 const categories = ["All Work", "Web Development", "SaaS Development"];
 const industries = [
   "All Industries",
@@ -27,7 +28,6 @@ interface Project {
   slug: string;
   techs: { name: string }[];
 }
-
 const Page = () => {
   const [projects, setProjects] = useState<Project[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
@@ -196,3 +196,4 @@ const Page = () => {
 };
 
 export default Page;
+
