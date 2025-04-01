@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ service: 
     }`;
 
     const serviceData = await sanityClient.fetch(query, { service });
-    console.log("Service Data:", serviceData); // Debug log
+    // console.log("Service Data:", serviceData); // Debug log
 
     if (!serviceData) {
       return {
