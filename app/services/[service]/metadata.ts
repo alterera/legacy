@@ -5,54 +5,60 @@ export async function generateMetadata({ params }: { params: Promise<{ service: 
   const resolvedParams = await params;
   const service = resolvedParams.service;
 
-  const query = `*[_type == "service" && slug.current == $service][0]{
-    name,
-    description,
-    category,
-    industry,
-    "image": image.asset->url,
-    client
-  }`;
+  try {
+    const query = `*[_type == "service" && slug.current == $service][0]{
+      title,
+      label,
+      whyChooseUs,
+    }`;
 
-  const serviceData = await sanityClient.fetch(query, { service });
+    const serviceData = await sanityClient.fetch(query, { service });
+    console.log("Service Data:", serviceData); // Debug log
 
-  if (!serviceData) {
+    if (!serviceData) {
+      return {
+        title: "Service Not Found",
+        description: "The requested service could not be found.",
+      };
+    }
+
+    const description = serviceData.description || serviceData.whyChooseUs || "Explore our professional services and solutions.";
+
     return {
-      title: "Service Not Found",
-      description: "The requested service could not be found.",
+      metadataBase: new URL("https://alterera.net"),
+      title: `${serviceData.title} | ${serviceData.label} | Alterera Networks`,
+      description,
+      openGraph: {
+        title: `${serviceData.title} | ${serviceData.label} | Alterera Networks`,
+        description,
+        url: `https://alterera.net/services/${service}`,
+        siteName: "Alterera Networks",
+        images: [
+          {
+            url: serviceData.image || "/og.png",
+            width: 1200,
+            height: 630,
+            alt: serviceData.title,
+          },
+        ],
+        locale: "en_US",
+        type: "website",
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: `${serviceData.title} | ${serviceData.label} | Alterera Networks`,
+        description,
+        images: [serviceData.image || "/og.png"],
+      },
+      alternates: {
+        canonical: `https://alterera.net/services/${service}`,
+      },
+    };
+  } catch (error) {
+    console.error("Error generating metadata:", error);
+    return {
+      title: "Service | Alterera Networks",
+      description: "Explore our professional services and solutions.",
     };
   }
-
-  const description = serviceData.description || `Explore our ${serviceData.category} services for ${serviceData.industry}. We deliver high-quality solutions tailored to your needs.`;
-
-  return {
-    metadataBase: new URL("https://alterera.com"),
-    title: `${serviceData.name} | ${serviceData.category} Services | Alterera Networks`,
-    description,
-    openGraph: {
-      title: `${serviceData.name} | ${serviceData.category} Services | Alterera Networks`,
-      description,
-      url: `https://alterera.com/services/${service}`,
-      siteName: "Alterera Networks",
-      images: [
-        {
-          url: serviceData.image || "/assets/images/og-image.jpg",
-          width: 1200,
-          height: 630,
-          alt: serviceData.name,
-        },
-      ],
-      locale: "en_US",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${serviceData.name} | ${serviceData.category} Services | Alterera Networks`,
-      description,
-      images: [serviceData.image || "/assets/images/og-image.jpg"],
-    },
-    alternates: {
-      canonical: `https://alterera.com/services/${service}`,
-    },
-  };
 } 
