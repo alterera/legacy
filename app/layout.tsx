@@ -23,6 +23,7 @@ const myFont = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://alterera.com'),
   title: "Alterera Networks | A Software Enterprise",
   description: "Alterera Networks is #1 Software Enterprise in North East.",
   icons: { icon: "/fav.png" },
