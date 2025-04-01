@@ -42,21 +42,21 @@ const Timeline: React.FC = () => {
         {timelineData.map((checkpoint, index) => (
           <div key={index} className="relative">
             {/* Checkpoint Circle */}
-            <div className="absolute -left-3 md:left-1/2 -translate-x-1/2">
-              <div className="flex h-8 w-8 md:h-12 md:w-12 items-center justify-center rounded-full border-4 border-white bg-primary shadow-lg">
+            <div className="absolute -left-[15px] md:left-1/2 -translate-x-1/2">
+              <div className="flex h-8 w-8 md:h-10 md:w-10 items-center justify-center rounded-full border-4 border-white bg-primary shadow-lg">
                 <div className="h-3 w-3 rounded-full bg-white" />
               </div>
             </div>
 
             {/* Content */}
             <div
-              className={`w-full md:w-[45%] pl-12 md:pl-0 ${
+              className={`w-full md:w-[45%] pl-5 md:pl-0 ${
                 index % 2 === 0 
                   ? "md:mr-auto md:ml-0" 
                   : "md:ml-auto md:mr-0"
               }`}
             >
-              <div className="rounded-lg bg-white p-6 shadow-lg">
+              <div className="rounded-lg bg-gray-50 p-6">
                 <div className="mb-2 text-sm font-medium text-primary">
                   {checkpoint.year}
                 </div>

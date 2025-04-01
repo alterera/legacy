@@ -37,9 +37,9 @@ const Page = () => {
           <div className="flex flex-col md:flex-row gap-16 md:gap-48">
             <div className="md:w-2/3">
               <h1 className="text-5xl md:text-7xl font-normal mb-4">
-                We Create Software <br /> That just Works!
+                We Turn Caffiene <br /> into Codes!
               </h1>
-              <p className="w-[80%] md:w-[90%] mt-2 text-base md:text-lg text-white/80 lg:text-xl">
+              <p className="w-full md:w-[90%] mt-2 text-base md:text-lg text-white/80 lg:text-xl">
                 A team of passionate developers and dedicated professionals
                 committed to helping you deliver exceptional value to your
                 customers.
@@ -63,14 +63,14 @@ const Page = () => {
             <div className="flex-1 space-y-2 md:space-y-6 ">
               <h1 className="text-3xl font-medium lg:text-4xl">Who are we?</h1>
               <p className="text-gray-600">
-                A software development company established in 2020. We
+                A software development company established in 2024. We
                 specialise in crafting custom websites, web applications, and
                 SaaS solutions for businesses of all sizes. Our mission is to
                 deliver value, build trust, and empower our clients through
                 innovative, user-friendly software that drives success.
               </p>
               <p className="text-gray-600">
-                At Stacknyu, we understand that every business is unique.
+                At Alterera, we understand that every business is unique.
                 That&apos;s why we take the time to deeply understand your goals
                 and requirements before starting any project. Our dedicated team
                 collaborates closely with you to create tailored solutions that
@@ -92,7 +92,7 @@ const Page = () => {
                 To Build or Not to Build
               </h1>
               <p className="text-gray-600">
-                At Stacknyu, we started with a simple belief: technology should
+                At Alterera, we started with a simple belief: technology should
                 make life better, not more complicated. Since 2020, we&apos;ve
                 been helping businesses turn their ideas into tools that solve
                 real problems and create real value.
