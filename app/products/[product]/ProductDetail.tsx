@@ -84,6 +84,7 @@ type ProductData = {
   image: string;
   overview: PortableTextBlock[];
   liveUrl: string;
+  videoUrl: string;
   details: productProps[];
 };
 
@@ -126,7 +127,7 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
           ...data,
           projectName: productData?.name,
           projectCategory: productData?.category,
-          formType: "Product Detail Form",
+          formType: "Customize Request",
         }),
       });
 
@@ -161,6 +162,7 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
           "image": image.asset->url,
           overview,
           liveUrl,
+          videoUrl,
           details[] {
             name,
             info
@@ -258,9 +260,19 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
             </div>
 
             <div className=" flex justify-center gap-10 mt-5">
-                <Link href={'/'} className="p-2 bg-blue-500 text-white rounded-sm">Live Preview</Link>
-                {/* <Link href={'/'} className="p-2 bg-gray-400 text-white rounded-sm">Screenshots</Link> */}
-                <Link href={productData.payLink} className="p-2 bg-green-500 text-white rounded-sm">₹{productData.price} Buy Now</Link>
+              <Link
+                href={productData.liveUrl}
+                className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg shadow-lg flex items-center gap-2"
+              >
+                Live Preview
+              </Link>
+              <Link
+                href={productData.payLink}
+                className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg shadow-lg flex items-center gap-2"
+              >
+                <span className="text-lg">Buy Now</span>
+              </Link>
+              <button className=""></button>
             </div>
 
             <div className="pt-10">
@@ -273,8 +285,10 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
 
           {/* Right Section - Sticky */}
           <div className="md:w-1/3 flex flex-col sticky top-5 self-start space-y-8">
-          <div className="bg-gray-50 p-5 rounded-2xl shadow-lg">
-            <h2 className="text-2xl font-medium pb-3">Request Customization</h2>
+            <div className="bg-gray-50 p-5 rounded-2xl shadow-lg">
+              <h2 className="text-2xl font-medium pb-3">
+                Request Customization
+              </h2>
               <form onSubmit={form.handleSubmit(onSubmit)}>
                 <div className="">
                   <Input
@@ -308,9 +322,9 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
               </form>
             </div>
 
-          <div className="bg-gray-50 p-5 rounded-2xl shadow-lg">
+            <div className="bg-gray-50 p-5 rounded-2xl shadow-lg">
               <Link
-                href={productData.liveUrl}
+                href={productData.videoUrl}
                 className="bg-white flex py-3 px-4 justify-between font-medium rounded-md hover:shadow-md"
               >
                 <p className="flex items-center gap-2">
@@ -319,14 +333,12 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
                 <ChevronRight />
               </Link>
             </div>
-            
 
-
-            <div className="bg-gray-50 p-5 rounded-2xl shadow-lg">
-              <h1 className="text-2xl font-medium pb-3">Project Details</h1>
+            <div className="bg-gray-50 p-5 rounded-2xl shadow-lg w-full">
+              <h1 className="text-2xl font-medium pb-3">Product Info</h1>
               <div className="border px-5 py-2 space-y-5">
                 {productData.details.map((detail, i) => (
-                  <div className="flex justify-between" key={i}>
+                  <div className="flex justify-between text-sm gap-10" key={i}>
                     <h4>{detail.name}</h4>
                     <p>{detail.info}</p>
                   </div>
@@ -342,4 +354,4 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
   );
 };
 
-export default ProductDetail; 
+export default ProductDetail;
