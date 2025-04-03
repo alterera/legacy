@@ -18,10 +18,10 @@ import { AnimatedGradientText } from "./magicui/animated-gradient-text";
 
 const components: { title: string; href: string; description: string }[] = [
   {
-    title: "Locus Pro",
-    href: "#",
+    title: "RentX - Rental Solution",
+    href: "/products/rentx-complete-rental-solution",
     description:
-      "Real estate directory to list, connect, close sales or rentals easily.",
+      "Complete car rental business solution for rental agencies.",
   },
   {
     title: "Sociopro",
@@ -45,9 +45,9 @@ const components: { title: string; href: string; description: string }[] = [
     description: "Most advance and super fast system to manage your customers.",
   },
   {
-    title: "Fastmart",
-    href: "#",
-    description: "Multi-vendor online business solution.",
+    title: "View All ↗",
+    href: "/products",
+    description: "Visit marketplace and explore our all industry products.",
   },
 ];
 
@@ -337,7 +337,7 @@ export function Nav() {
           )}
           <hr />
 
-          <Link href="/" className="py-5 font-medium" onClick={toggleMobileMenu}>
+          <Link href="/products" className="py-5 font-medium" onClick={toggleMobileMenu}>
             Products
           </Link>
           <hr />
