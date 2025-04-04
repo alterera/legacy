@@ -262,7 +262,7 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
             <div className=" flex justify-center gap-10 mt-5">
               <Link
                 href={productData.liveUrl}
-                className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg shadow-lg flex items-center gap-2"
+                className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-medium text-sm md:text-base md:font-semibold py-1 md:py-3 px-2 md:px-6 rounded-lg shadow-lg flex items-center gap-2"
               >
                 Live Preview
               </Link>

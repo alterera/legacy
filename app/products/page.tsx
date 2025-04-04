@@ -99,7 +99,7 @@ const Page = () => {
             <h2 className="text-lg font-semibold mb-4">Search</h2>
             <input
               type="text"
-              placeholder="Search products..."
+              placeholder="Search product..."
               className="w-full p-2 border rounded-md"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
