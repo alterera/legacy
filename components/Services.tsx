@@ -98,8 +98,8 @@ const Services = ({ className }: { className?: string }) => {
                       {service.description}
                     </p>
                   </div>
-                  <div className="p-2 md:p-3 rounded-full border border-blue-900 text-blue-900 group-hover:bg-[#192448] group-hover:text-white transition">
-                    <GoArrowUpRight size={24} className="group-hover:rotate-45 transition-all duration-200"/>
+                  <div className="p-2 md:p-3 rounded-full border border-blue-900 text-blue-900 group-hover:bg-[#192448] group-hover:text-white transition-all duration-300">
+                    <GoArrowUpRight size={24} className="group-hover:rotate-45 transition-all duration-100"/>
                   </div>
                 </div>
               </div>
