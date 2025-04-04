@@ -227,7 +227,7 @@ const PortfolioDetail: React.FC<PortfolioDetailProps> = ({ slug }) => {
                 <div className="flex flex-wrap gap-2">
                   {portfolioData.techs?.map((tech, i) => (
                     <div
-                      className="flex gap-2 rounded-full bg-white/10 px-4 py-1 text-sm text-white"
+                      className="flex gap-2 rounded-full bg-white/10 px-4 py-1 text-white"
                       key={i}
                     >
                       <Image
@@ -236,7 +236,7 @@ const PortfolioDetail: React.FC<PortfolioDetailProps> = ({ slug }) => {
                         width={18}
                         alt={tech.name}
                       />
-                      <p className="text-sm">{tech.name}</p>
+                      <p className="text-xs md:text-sm">{tech.name}</p>
                     </div>
                   ))}
                 </div>

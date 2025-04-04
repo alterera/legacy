@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ product: 
     }`;
 
     const productData = await sanityClient.fetch(query, { product });
-    console.log("Product Data:", productData); // Debug log
+    // console.log("Product Data:", productData); // Debug log
 
     if (!productData) {
       return {

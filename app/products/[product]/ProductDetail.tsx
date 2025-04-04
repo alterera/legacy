@@ -212,21 +212,21 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
               </p>
             </div>
 
-            <div className="md:w-2/5 flex flex-col gap-5">
-              <div>
+            {/* <div > */}
+              {/* <div>
                 <p className="text-lg font-medium text-white/60">Industry</p>
                 <p className="text-xl font-medium py-2">
                   {productData.industry}
                 </p>
-              </div>
-              <div>
+              </div> */}
+              <div className="md:w-2/5 flex flex-col justify-end">
                 <p className="text-lg font-medium text-white/60 pb-2">
                   Technologies
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {productData.techs?.map((tech, i) => (
                     <div
-                      className="flex gap-2 rounded-full bg-white/10 px-4 py-1 text-sm text-white"
+                      className="flex gap-2 rounded-full bg-white/10 px-4 py-1 text-white"
                       key={i}
                     >
                       <Image
@@ -235,12 +235,12 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
                         width={18}
                         alt={tech.name}
                       />
-                      <p className="text-sm">{tech.name}</p>
+                      <p className="text-xs md:text-sm">{tech.name}</p>
                     </div>
                   ))}
                 </div>
               </div>
-            </div>
+            {/* </div> */}
           </div>
         </div>
       </div>
@@ -259,23 +259,23 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
               />
             </div>
 
-            <div className=" flex justify-center gap-10 mt-5">
+            {/* Desktop Buttons */}
+            <div className="hidden md:flex justify-center gap-10 mt-5">
               <Link
                 href={productData.liveUrl}
-                className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-medium text-sm md:text-base md:font-semibold py-1 md:py-3 px-2 md:px-6 rounded-lg shadow-lg flex items-center gap-2"
+                className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-medium text-sm md:text-base md:font-semibold py-2 md:py-3 px-4 md:px-6 rounded-lg shadow-lg flex items-center gap-2"
               >
                 Live Preview
               </Link>
               <Link
                 href={productData.payLink}
-                className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg shadow-lg flex items-center gap-2"
+                className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-medium text-sm md:text-base md:font-semibold py-2 md:py-3 px-4 md:px-6 rounded-lg shadow-lg flex items-center gap-2"
               >
-                <span className="text-lg">Buy Now</span>
+                Buy Now
               </Link>
-              <button className=""></button>
             </div>
 
-            <div className="pt-10">
+            <div className="pt-5">
               <PortableText
                 value={productData.overview}
                 components={components}
@@ -348,6 +348,25 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
           </div>
         </div>
       </div>
+
+      {/* Mobile Sticky Buttons */}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-sm border-t border-gray-200 z-50">
+        <div className="flex justify-between items-center px-4 py-3">
+          <Link
+            href={productData.liveUrl}
+            className="flex-1 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-medium text-sm py-3 px-4 rounded-lg shadow-lg flex items-center justify-center gap-2 mr-2"
+          >
+            Live Preview
+          </Link>
+          <Link
+            href={productData.payLink}
+            className="flex-1 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-medium text-sm py-3 px-4 rounded-lg shadow-lg flex items-center justify-center gap-2 ml-2"
+          >
+            Buy Now
+          </Link>
+        </div>
+      </div>
+
       <Statics />
       <Collab />
     </section>
