@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 
-const ACCESS_TOKEN = 'EAAThFphJwlwBO55IGAmz2pria4KiDZBvnCSEDFwC1FkOZCkyRB39ZAai392N9VOSijzHv8ZAPUnLo9iy3AyFOj7QzZBQMBUTzPlYrbGZAqEZB6z0wRWswBXdRiPfs7sgZCa0Qi5HZBt6TGIVbu83qoUWe4rVMwmduduwhDipV0sa4AiLEin5OZAnznJZAOPGZChvEy1zbgZDZD' // Replace with your access token
-const PIXEL_ID = '8804926739607133' // Replace with your Pixel ID
+const ACCESS_TOKEN = process.env.META_ACCESS_TOKEN || ''
+const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || ''
 
 export async function POST(request: Request) {
   try {

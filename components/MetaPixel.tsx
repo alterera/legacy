@@ -30,7 +30,7 @@ declare global {
   }
 }
 
-const META_PIXEL_ID = '8804926739607133'
+const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || ''
 
 export default function MetaPixel() {
   useEffect(() => {
