@@ -8,6 +8,7 @@ import localFont from "next/font/local";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import { Toaster } from "sonner";
+import MetaPixel from '@/components/MetaPixel'
 
 const myFont = localFont({
   src: [
@@ -91,6 +92,7 @@ export default function RootLayout({
       <body className={`${myFont.className}`}>
         <NextTopLoader />
         <Nav />
+        <MetaPixel />
         {children}
         <SpeedInsights />
         <Analytics />

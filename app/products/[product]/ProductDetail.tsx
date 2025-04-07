@@ -80,21 +80,21 @@ type ProductData = {
   description: string;
   payLink: string;
   industry: string;
-  techs: techProps[];
+  techs: {
+    name: string;
+    image: string;
+  }[];
   image: string;
   overview: PortableTextBlock[];
   liveUrl: string;
   videoUrl: string;
-  details: productProps[];
-};
-
-type techProps = {
-  name: string;
-  image: string;
-};
-type productProps = {
-  name: string;
-  info: string;
+  details: {
+    name: string;
+    info: string;
+  }[];
+  slug: {
+    current: string;
+  };
 };
 
 interface ProductDetailProps {
@@ -145,6 +145,49 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
     }
   };
 
+  const handlePurchase = async () => {
+    if (!productData) {
+      console.error('Product data is not available')
+      return
+    }
+
+    try {
+      // Track purchase event in browser
+      window.fbq('track', 'Purchase', {
+        value: productData.price,
+        currency: 'INR',
+        content_name: productData.name,
+        content_ids: [productData.slug.current],
+        content_type: 'product',
+      })
+
+      // Track purchase event via Conversion API
+      await fetch('/api/conversion', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          eventName: 'Purchase',
+          eventData: {
+            value: productData.price,
+            currency: 'INR', // Changed to INR to match browser tracking
+            content_name: productData.name,
+            content_ids: [productData.slug.current],
+            content_type: 'product',
+          },
+        }),
+      })
+
+      // Redirect to Razorpay payment page
+      window.location.href = productData.payLink
+    } catch (error) {
+      console.error('Purchase tracking error:', error)
+      // Still redirect to payment link even if tracking fails
+      window.location.href = productData.payLink
+    }
+  }
+
   useEffect(() => {
     const fetchPortfolioData = async () => {
       try {
@@ -167,6 +210,7 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
             name,
             info
           },
+          slug
         }`;
         const data = await sanityClient.fetch(query, { slug });
         setProductData(data);
@@ -267,12 +311,12 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
               >
                 Live Preview
               </Link>
-              <Link
-                href={productData.payLink}
+              <button
+                onClick={handlePurchase}
                 className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-medium text-sm md:text-base md:font-semibold py-2 md:py-3 px-4 md:px-6 rounded-lg shadow-lg flex items-center gap-2"
               >
                 Buy Now
-              </Link>
+              </button>
             </div>
 
             <div className="pt-5">
@@ -358,12 +402,12 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
           >
             Live Preview
           </Link>
-          <Link
-            href={productData.payLink}
+          <button
+            onClick={handlePurchase}
             className="flex-1 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-medium text-sm py-3 px-4 rounded-lg shadow-lg flex items-center justify-center gap-2 ml-2"
           >
             Buy Now
-          </Link>
+          </button>
         </div>
       </div>
 
