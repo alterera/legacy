@@ -328,7 +328,7 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
           </div>
 
           {/* Right Section - Sticky */}
-          <div className="md:w-1/3 flex flex-col sticky top-5 self-start space-y-8">
+          <div className="w-full md:w-1/3 flex flex-col sticky top-5 self-start space-y-8">
             <div className="bg-gray-50 p-5 rounded-2xl shadow-lg">
               <h2 className="text-2xl font-medium pb-3">
                 Request Customization

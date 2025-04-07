@@ -6,7 +6,10 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "cdn.sanity.io", // ✅ Sanity image domain
+        hostname: "cdn.sanity.io",
+      },
+      {
+        hostname: "www.facebook.com",
       },
     ],
   },
