@@ -17,6 +17,7 @@ import {
   PortableTextBlock,
 } from "@portabletext/react";
 import { ContactFormData } from "@/types/contact";
+// import { useRouter } from 'next/navigation'
 
 const components: PortableTextComponents = {
   list: {
@@ -157,8 +158,8 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
         value: productData.price,
         currency: 'INR',
         content_name: productData.name,
-        content_ids: [productData.slug.current],
         content_type: 'product',
+        content_ids: [productData.slug.current]
       })
 
       // Track purchase event via Conversion API
@@ -171,13 +172,20 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
           eventName: 'Purchase',
           eventData: {
             value: productData.price,
-            currency: 'INR', // Changed to INR to match browser tracking
+            currency: 'INR',
             content_name: productData.name,
-            content_ids: [productData.slug.current],
             content_type: 'product',
+            content_ids: [productData.slug.current]
           },
         }),
       })
+
+      // Store purchase data in localStorage for thank you page
+      localStorage.setItem('purchaseData', JSON.stringify({
+        productName: productData.name,
+        price: productData.price,
+        date: new Date().toISOString(),
+      }))
 
       // Redirect to Razorpay payment page
       window.location.href = productData.payLink

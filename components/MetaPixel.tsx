@@ -7,22 +7,21 @@ import Image from 'next/image'
 interface PurchaseEventData {
   value: number
   currency: string
-  content_name: string
-  content_ids: string[]
-  content_type: string
+  content_name?: string
+  content_type?: string
+  content_ids?: string[]
 }
 
 interface PageViewEventData {
   [key: string]: never // Empty object for PageView event
 }
 
-type EventData = PurchaseEventData | PageViewEventData
+// type EventData = PurchaseEventData | PageViewEventData
 
 interface Fbq {
   (command: 'init', pixelId: string): void
-  (command: 'track', eventName: 'Purchase', eventData: PurchaseEventData): void
   (command: 'track', eventName: 'PageView', eventData?: PageViewEventData): void
-  (command: 'track', eventName: string, eventData?: EventData): void
+  (command: 'track', eventName: 'Purchase', eventData: PurchaseEventData): void
 }
 
 declare global {
