@@ -1,3 +1,4 @@
+'use client'
 import Head from "next/head";
 import About from "@/components/About";
 import Collab from "@/components/Collab";
@@ -6,6 +7,7 @@ import Industries from "@/components/Industries";
 import Services from "@/components/Services";
 import Statics from "@/components/Statics";
 import Testimonials from "@/components/Testimonials";
+// import { FloatingWhatsApp } from 'react-floating-whatsapp'
 
 export default function Home() {
   return (
@@ -42,6 +44,7 @@ export default function Home() {
       <Industries />
       <Testimonials />
       <Collab />
+      {/* <FloatingWhatsApp phoneNumber="919906514212" accountName="Alterera"/> */}
     </>
   );
 }
