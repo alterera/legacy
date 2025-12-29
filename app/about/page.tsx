@@ -79,7 +79,7 @@ const Page = () => {
               </p>
             </div>
             <Image
-              src={"/og.png"}
+              src={"/assets/about/we.webp"}
               height={1200}
               width={630}
               alt="ss"
@@ -115,7 +115,7 @@ const Page = () => {
               </p>
             </div>
             <Image
-              src={"/og.png"}
+              src={"/assets/about/data-centre-girl.webp"}
               height={1200}
               width={630}
               alt="ss"

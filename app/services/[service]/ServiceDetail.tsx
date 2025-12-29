@@ -11,6 +11,7 @@ import Image from "next/image";
 import Statics from "@/components/Statics";
 import Collab from "@/components/Collab";
 import { sanityClient } from "@/lib/sanity";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   PortableText,
   PortableTextBlock,
@@ -200,7 +201,93 @@ const ServiceDetail: React.FC<ServiceDetailProps> = ({ service }) => {
   }, [service]);
 
   if (loading) {
-    return <p className="text-center py-10">Loading...</p>;
+    return (
+      <section className="w-full">
+        {/* Blue Top Section Skeleton */}
+        <div className="md:px-28 px-6 pt-36 pb-16 text-white">
+          <div className="flex flex-col justify-between gap-10 md:gap-48">
+            <Skeleton className="h-5 w-32 bg-white/20" />
+            <div className="flex justify-between flex-col md:flex-row gap-10">
+              <div className="flex flex-col md:flex-row gap-5">
+                <Skeleton className="h-5 w-20 bg-white/20" />
+                <div className="grid grid-cols-2 gap-4 md:gap-x-20">
+                  <Skeleton className="h-5 w-24 bg-white/20" />
+                  <Skeleton className="h-5 w-28 bg-white/20" />
+                  <Skeleton className="h-5 w-20 bg-white/20" />
+                  <Skeleton className="h-5 w-26 bg-white/20" />
+                </div>
+              </div>
+              <Skeleton className="h-20 md:h-24 w-full md:w-[60%] bg-white/20" />
+            </div>
+          </div>
+        </div>
+
+        {/* White Bottom Section Skeleton */}
+        <div className="bg-white rounded-t-[2rem] px-6 md:px-28 pt-10 md:pt-16">
+          <div className="flex flex-col md:flex-row w-full h-full gap-5 mb-10">
+            <div className="md:w-1/3 flex flex-col md:pt-4">
+              <Skeleton className="h-7 w-40 mb-4" />
+              <Skeleton className="h-4 w-full mb-2" />
+              <Skeleton className="h-4 w-full mb-2" />
+              <Skeleton className="h-4 w-5/6" />
+            </div>
+            <div className="md:w-2/3">
+              <Skeleton className="h-64 w-full rounded-2xl" />
+            </div>
+          </div>
+
+          <Skeleton className="h-36 w-full rounded-2xl mb-10" />
+
+          <div className="py-16">
+            <Skeleton className="h-5 w-32 mb-5" />
+            <Skeleton className="h-10 w-48 mb-10" />
+            <Skeleton className="h-64 w-full rounded-2xl" />
+          </div>
+
+          <div className="py-10">
+            <Skeleton className="h-10 w-48 mb-2" />
+            <Skeleton className="h-5 w-64 mb-10" />
+            <div className="flex flex-col md:flex-row justify-between gap-5">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="w-full p-5 border rounded-xl">
+                  <Skeleton className="h-12 w-12 rounded-full mb-3" />
+                  <Skeleton className="h-7 w-32 mb-2" />
+                  <Skeleton className="h-4 w-full mb-2" />
+                  <Skeleton className="h-4 w-5/6 mb-3" />
+                  <Skeleton className="h-6 w-24 rounded-full" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-gray-50 py-14">
+          <div className="md:px-28 px-6 flex flex-col md:flex-row justify-between gap-5">
+            <div className="md:w-1/3 border p-8 rounded-2xl bg-white">
+              <Skeleton className="h-8 w-32 mb-5" />
+              <Skeleton className="h-8 w-48 mb-5" />
+              <Skeleton className="h-4 w-full mb-2" />
+              <Skeleton className="h-4 w-full mb-2" />
+              <Skeleton className="h-4 w-5/6" />
+            </div>
+            <div className="md:w-1/3 relative">
+              <Skeleton className="h-96 w-full rounded-2xl" />
+            </div>
+            <div className="md:w-1/3 rounded-2xl border bg-white p-6">
+              <div className="grid grid-cols-3 gap-4 mb-6">
+                {[1, 2, 3, 4, 5, 6].map((i) => (
+                  <Skeleton key={i} className="h-20 w-full rounded-xl" />
+                ))}
+              </div>
+              <Skeleton className="h-7 w-40 mb-4" />
+              <Skeleton className="h-4 w-full mb-2" />
+              <Skeleton className="h-4 w-full mb-2" />
+              <Skeleton className="h-4 w-5/6" />
+            </div>
+          </div>
+        </div>
+      </section>
+    );
   }
 
   if (error) {

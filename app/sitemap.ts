@@ -23,16 +23,25 @@ async function getPortfolios() {
   return await sanityClient.fetch(query)
 }
 
+async function getBlogs() {
+  const query = `*[_type == "blog"]{
+    "slug": slug.current,
+    publishedAt
+  }`
+  return await sanityClient.fetch(query)
+}
+
 export default async function sitemap(): Promise<{
   url: string
   lastModified: Date
   changeFrequency: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never'
   priority: number
 }[]> {
-  const [products, services, portfolios] = await Promise.all([
+  const [products, services, portfolios, blogs] = await Promise.all([
     getProducts(),
     getServices(),
     getPortfolios(),
+    getBlogs(),
   ])
 
   const routes = [
@@ -41,6 +50,7 @@ export default async function sitemap(): Promise<{
     '/services',
     '/portfolio',
     '/products',
+    '/blogs',
     '/contact',
     '/terms-of-use',
     '/privacy-policy',
@@ -73,5 +83,12 @@ export default async function sitemap(): Promise<{
     priority: 0.7,
   }))
 
-  return [...routes, ...productRoutes, ...serviceRoutes, ...portfolioRoutes]
+  const blogRoutes = blogs.map((blog: { slug: string; publishedAt?: string }) => ({
+    url: `${baseUrl}/blogs/${blog.slug}`,
+    lastModified: blog.publishedAt ? new Date(blog.publishedAt) : new Date(),
+    changeFrequency: 'weekly' as const,
+    priority: 0.7,
+  }))
+
+  return [...routes, ...productRoutes, ...serviceRoutes, ...portfolioRoutes, ...blogRoutes]
 } 

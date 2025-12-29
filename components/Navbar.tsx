@@ -137,16 +137,17 @@ export function Nav() {
       <NavigationMenu className="hidden md:flex">
         <NavigationMenuList>
           <NavigationMenuItem>
-            <Link href="/" legacyBehavior passHref>
-              <NavigationMenuLink
+            <NavigationMenuLink asChild>
+              <Link
+                href="/"
                 className={cn(
                   navigationMenuTriggerStyle(),
                   lastScrollY === 0 ? "text-white" : "text-black"
                 )}
               >
                 Home
-              </NavigationMenuLink>
-            </Link>
+              </Link>
+            </NavigationMenuLink>
           </NavigationMenuItem>
           <NavigationMenuItem>
             <NavigationMenuTrigger
@@ -218,28 +219,43 @@ export function Nav() {
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <Link href="/portfolio" legacyBehavior passHref>
-              <NavigationMenuLink
+            <NavigationMenuLink asChild>
+              <Link
+                href="/portfolio"
                 className={cn(
                   navigationMenuTriggerStyle(),
                   lastScrollY === 0 ? "text-white" : "text-black"
                 )}
               >
                 Portfolio
-              </NavigationMenuLink>
-            </Link>
+              </Link>
+            </NavigationMenuLink>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <Link href="/contact" legacyBehavior passHref>
-              <NavigationMenuLink
+            <NavigationMenuLink asChild>
+              <Link
+                href="/blogs"
+                className={cn(
+                  navigationMenuTriggerStyle(),
+                  lastScrollY === 0 ? "text-white" : "text-black"
+                )}
+              >
+                Blogs
+              </Link>
+            </NavigationMenuLink>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuLink asChild>
+              <Link
+                href="/contact"
                 className={cn(
                   navigationMenuTriggerStyle(),
                   lastScrollY === 0 ? "text-white" : "text-black"
                 )}
               >
                 Contact
-              </NavigationMenuLink>
-            </Link>
+              </Link>
+            </NavigationMenuLink>
           </NavigationMenuItem>
         </NavigationMenuList>
       </NavigationMenu>
@@ -343,6 +359,10 @@ export function Nav() {
           <hr />
           <Link href="/portfolio " className="py-5 font-medium" onClick={toggleMobileMenu}>
             Portfolio
+          </Link>
+          <hr />
+          <Link href="/blogs " className="py-5 font-medium" onClick={toggleMobileMenu}>
+            Blogs
           </Link>
           <hr />
           <Link href="/contact" className="py-5 font-medium" onClick={toggleMobileMenu}>
