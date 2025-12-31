@@ -194,8 +194,8 @@ const Page = () => {
             <div className="bg-gray-100 p-8 rounded-xl h-[250px] flex flex-col justify-between">
               <div>
                 <h1 className="text-xl font-semibold mb-2">Visit Our Office</h1>
-                <p>2nd Floor, Kalpana Market, GNB Rd</p>
-                <p>Guwahati, Assam - 781003 IN</p>
+                <p>2nd Floor, Orion Towers, GS Rd</p>
+                <p>Guwahati, Assam - 781005 IN</p>
               </div>
               <div>
                 <h1 className="text-lg font-medium">Contact Information</h1>

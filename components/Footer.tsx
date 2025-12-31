@@ -98,8 +98,8 @@ const Footer = () => {
           <div>
             <h3 className="font-semibold mb-2">Address</h3>
             <div className="text-sm md:text-base flex flex-col gap-2">
-              <p>1st Floor, Kalpana Market, GNB Rd</p>
-              <p>Guwahati, Assam - 781003 <span className="italic">IN</span></p>
+              <p>2nd Floor, Orion Towers, GS Rd</p>
+              <p>Guwahati, Assam - 781005 <span className="italic">IN</span></p>
               {/* <p>CIN: U62012AS2024PTC026178</p> */}
             </div>
             <div className="text-sm md:text-base flex flex-col gap-2">
