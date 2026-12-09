@@ -46,7 +46,7 @@ jobs:
           script_stop: true
           script: |
             set -euo pipefail
-            cd /var/www/alterera-api
+            cd /var/www/alterera/api
             git fetch origin main
             git reset --hard origin/main
             bash deploy/scripts/deploy.sh
