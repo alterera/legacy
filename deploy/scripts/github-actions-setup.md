@@ -34,8 +34,8 @@ apt-get install -y nodejs
 ### 2. Clone the repository
 
 ```bash
-mkdir -p /var/www/api.alterera.net
-cd /var/www/api.alterera.net
+mkdir -p /var/www/alterera/api
+cd /var/www/alterera/api
 git clone git@github.com:alterera/alterera-api.git .
 ```
 
@@ -43,7 +43,7 @@ For HTTPS clone, use a GitHub Personal Access Token as the password (not your Gi
 
 ### 3. Configure production environment
 
-Create `/var/www/api.alterera.net/.env` (or `/etc/alterera/api.env` and point PM2 to it):
+Create `/var/www/alterera/api/.env` (or `/etc/alterera/api.env` and point PM2 to it):
 
 ```bash
 cp .env.example .env
@@ -80,7 +80,7 @@ GRANT ALL PRIVILEGES ON DATABASE alterera_api TO alterera_api_user;
 ### 5. First manual deploy
 
 ```bash
-cd /var/www/api.alterera.net
+cd /var/www/alterera/api
 npm ci
 npx prisma migrate deploy
 npm run prisma:seed    # first time only
@@ -165,7 +165,7 @@ ssh -T git@github.com
 If the repo was cloned via HTTPS, switch to SSH:
 
 ```bash
-cd /var/www/api.alterera.net
+cd /var/www/alterera/api
 git remote set-url origin git@github.com:alterera/alterera-api.git
 git pull
 ```
