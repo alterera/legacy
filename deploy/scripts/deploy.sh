@@ -1,9 +1,26 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-export NVM_DIR="/root/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
-export PATH="/root/.nvm/versions/node/v22.23.3/bin:/usr/local/bin:/usr/bin:$PATH"
+# Non-interactive SSH sessions don't source ~/.bashrc, so load Node explicitly.
+export PATH="/usr/local/bin:/usr/bin:$PATH"
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+if [ -s "$NVM_DIR/nvm.sh" ]; then
+  set +u
+  . "$NVM_DIR/nvm.sh"
+  nvm use 22 >/dev/null 2>&1 || nvm use default >/dev/null 2>&1 || true
+  set -u
+fi
+
+if ! command -v npm >/dev/null 2>&1; then
+  echo "ERROR: npm not found for user $(whoami). Install Node 22 (nvm or NodeSource) for this user." >&2
+  exit 1
+fi
+if ! command -v pm2 >/dev/null 2>&1; then
+  echo "ERROR: pm2 not found. Run: npm install -g pm2" >&2
+  exit 1
+fi
+echo "Using node $(node -v) from $(command -v node)"
+
 APP_DIR="${APP_DIR:-/var/www/alterera/api}"
 PM2_CONFIG="${PM2_CONFIG:-deploy/pm2/ecosystem.config.cjs}"
 PM2_APP_NAME="${PM2_APP_NAME:-alterera-api}"
