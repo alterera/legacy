@@ -27,6 +27,8 @@ export const envValidationSchema = Joi.object({
   WHATSAPP_PHONE_NUMBER_ID: Joi.string().required(),
   WHATSAPP_BUSINESS_ACCOUNT_ID: Joi.string().required(),
   WHATSAPP_WEBHOOK_VERIFY_TOKEN: Joi.string().required(),
+  // Per-attempt limit for calls to Meta's Graph API (ms).
+  META_TIMEOUT_MS: Joi.number().integer().min(500).default(4000),
   META_GRAPH_API_VERSION: Joi.string()
     .pattern(/^v\d+\.\d+$/)
     .required(),
