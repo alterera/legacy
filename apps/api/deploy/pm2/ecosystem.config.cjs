@@ -3,7 +3,7 @@ module.exports = {
     {
       name: 'alterera-api',
       script: 'dist/main.js',
-      cwd: '/var/www/alterera/api',
+      cwd: '/var/www/alterera/monorepo/apps/api',
       instances: 1,
       exec_mode: 'fork',
       autorestart: true,
@@ -12,7 +12,7 @@ module.exports = {
       env: {
         NODE_ENV: 'production',
       },
-      env_file: '/var/www/alterera/api/.env',
+      env_file: '/var/www/alterera/monorepo/apps/api/.env',
     },
   ],
 };

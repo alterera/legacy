@@ -13,11 +13,11 @@ Modular NestJS backend for [api.alterera.net](https://api.alterera.net).
 
 ```bash
 cp .env.example .env
-npm install
+pnpm install   # from the monorepo root
 docker compose -f docker/docker-compose.yml up -d
-npm run prisma:migrate
-npm run prisma:seed
-npm run start:dev
+pnpm prisma:migrate
+pnpm prisma:seed
+pnpm dev
 ```
 
 ## API

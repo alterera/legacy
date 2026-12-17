@@ -1,11 +1,11 @@
 # GitHub Actions → VPS deployment setup
 
-Automated deploys run on every push to `main` via [`.github/workflows/deploy.yml`](../../.github/workflows/deploy.yml).
+The API lives in the Alterera monorepo at `apps/api`. Automated deploys run on pushes to `main` that touch `apps/api/**`, via [`.github/workflows/api.yml`](../../../../.github/workflows/api.yml) at the repo root. The deploy job only runs when the repository variable `API_DEPLOY_ENABLED` is `true`.
 
 Flow:
 
 ```
-git push main → GitHub Actions (test) → SSH to VPS → git pull → deploy.sh → PM2 reload
+git push main → GitHub Actions (test) → SSH to VPS → git pull → apps/api/deploy/scripts/deploy.sh → PM2 reload
 ```
 
 ---
@@ -34,18 +34,19 @@ apt-get install -y nodejs
 ### 2. Clone the repository
 
 ```bash
-mkdir -p /var/www/alterera/api
-cd /var/www/alterera/api
-git clone git@github.com:alterera/alterera-api.git .
+mkdir -p /var/www/alterera
+git clone git@github.com:alterera/legacy.git /var/www/alterera/monorepo
+corepack enable pnpm   # pnpm comes with Node 22
 ```
 
 For HTTPS clone, use a GitHub Personal Access Token as the password (not your GitHub account password).
 
 ### 3. Configure production environment
 
-Create `/var/www/alterera/api/.env` (or `/etc/alterera/api.env` and point PM2 to it):
+Create `/var/www/alterera/monorepo/apps/api/.env` (or `/etc/alterera/api.env` and point PM2 to it):
 
 ```bash
+cd /var/www/alterera/monorepo/apps/api
 cp .env.example .env
 nano .env
 ```
@@ -80,11 +81,12 @@ GRANT ALL PRIVILEGES ON DATABASE alterera_api TO alterera_api_user;
 ### 5. First manual deploy
 
 ```bash
-cd /var/www/alterera/api
-npm ci
-npx prisma migrate deploy
-npm run prisma:seed    # first time only
-npm run build
+cd /var/www/alterera/monorepo
+pnpm install --frozen-lockfile --filter "@alterera/api..."
+cd apps/api
+pnpm exec prisma migrate deploy
+pnpm run prisma:seed   # first time only
+pnpm run build
 pm2 start deploy/pm2/ecosystem.config.cjs
 pm2 save
 pm2 startup            # run the command it prints
@@ -137,7 +139,7 @@ ssh-keygen -t ed25519 -C "vps-git-alterera-api" -f ~/.ssh/github_alterera_api -N
 cat ~/.ssh/github_alterera_api.pub
 ```
 
-In GitHub: **alterera/alterera-api → Settings → Deploy keys → Add deploy key**
+In GitHub: **alterera/legacy → Settings → Deploy keys → Add deploy key**
 
 - Title: `VPS Production`
 - Key: paste the public key
@@ -165,8 +167,8 @@ ssh -T git@github.com
 If the repo was cloned via HTTPS, switch to SSH:
 
 ```bash
-cd /var/www/alterera/api
-git remote set-url origin git@github.com:alterera/alterera-api.git
+cd /var/www/alterera/monorepo
+git remote set-url origin git@github.com:alterera/legacy.git
 git pull
 ```
 
@@ -174,9 +176,9 @@ git pull
 
 ## Part 4 — GitHub repository secrets
 
-In GitHub: **https://github.com/alterera/alterera-api → Settings → Secrets and variables → Actions**
+In GitHub: **https://github.com/alterera/legacy → Settings → Secrets and variables → Actions**
 
-Add these **Repository secrets**:
+Add these **Repository secrets**, then the **Repository variable** `API_DEPLOY_ENABLED` = `true` once the VPS uses the monorepo:
 
 | Secret name   | Value                                      |
 |---------------|--------------------------------------------|
@@ -215,14 +217,14 @@ The workflow references `environment: production`.
 git push origin main
 ```
 
-Or manually: **Actions → Deploy to VPS → Run workflow**
+Or manually: **Actions → API · test and deploy → Run workflow**
 
 Watch the workflow in the **Actions** tab. On success, the VPS runs:
 
 1. `git fetch` / `git reset --hard origin/main`
-2. `npm ci`
-3. `npx prisma migrate deploy`
-4. `npm run build`
+2. `pnpm install --frozen-lockfile --filter "@alterera/api..."` (from the repo root)
+3. `pnpm exec prisma migrate deploy`
+4. `pnpm run build`
 5. `pm2 reload` (or `pm2 start` on first deploy)
 
 ---
@@ -243,7 +245,7 @@ See [register-meta-webhook.md](./register-meta-webhook.md).
 
 | Problem | Fix |
 |---------|-----|
-| `npm ci` lockfile error | Run `npm install` locally, commit `package-lock.json`, push |
+| `pnpm install --frozen-lockfile` error | Run `pnpm install` at the repo root, commit `pnpm-lock.yaml`, push |
 | App won't start | Check `.env` — JWT secrets need 32+ chars, webhook token required |
 | `git pull` fails on VPS | Set up deploy key (Part 3) |
 | SSH action fails | Verify `VPS_SSH_KEY`, firewall allows port 22 from GitHub |

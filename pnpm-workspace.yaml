@@ -1,0 +1,15 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Packages allowed to run install scripts (native builds, Prisma engines).
+onlyBuiltDependencies:
+  - "@prisma/engines"
+  - bcrypt
+  - esbuild
+  - msgpackr-extract
+  - prisma
+
+# Usage-tracking postinstall; not needed.
+ignoredBuiltDependencies:
+  - "@scarf/scarf"

@@ -6,8 +6,8 @@ Company website for Alterera Networks. Next.js 16 (App Router), React 19 and Tai
 
 ```bash
 cp .env.example .env.local   # fill in the values
-npm install
-npm run dev                  # http://localhost:3000
+pnpm install
+pnpm dev                  # http://localhost:3000
 ```
 
 ## Design system
@@ -57,8 +57,8 @@ alterera (bucket)
    - In Vercel, under Project, Settings, Environment Variables, add only `NEXT_PUBLIC_MEDIA_BASE_URL`. The R2 keys are needed only for uploading and must not be added to the deployment.
 5. **Upload:**
    ```bash
-   npm run media:upload -- --dry-run   # preview the keys
-   npm run media:upload                # upload public/assets to assets/...
+   pnpm media:upload -- --dry-run   # preview the keys
+   pnpm media:upload                # upload public/assets to assets/...
    ```
    Files that are already in the bucket with the same size are skipped. Use `--force` to upload them again. Files are cached for a year, so **give a changed file a new name** rather than overwriting the old one.
 6. Redeploy. After you confirm the media loads from R2, you can delete the large files from `public/assets/videos` and `public/assets/backgrounds/dna.gif` so they aren't deployed.

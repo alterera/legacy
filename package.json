@@ -1,0 +1,20 @@
+{
+  "name": "alterera",
+  "private": true,
+  "packageManager": "pnpm@10.28.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "dev:web": "turbo run dev --filter=@alterera/web",
+    "dev:api": "turbo run dev --filter=@alterera/api"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0"
+  }
+}
