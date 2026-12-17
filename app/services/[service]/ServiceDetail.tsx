@@ -1,499 +1,264 @@
-"use client";
-
-import React, { useEffect, useState } from "react";
-import { FiCheck } from "react-icons/fi";
-import { GiRecycle } from "react-icons/gi";
-import WhyUs from "@/components/embla/WhyUsSlider";
-import { EmblaOptionsType } from "embla-carousel";
-import "../../embla.css";
-import OurSerivesSlider from "@/components/embla/OurServicesSlider";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, Check, Clock } from "lucide-react";
+import type { PortableTextBlock } from "@portabletext/react";
 import Statics from "@/components/Statics";
 import Collab from "@/components/Collab";
-import { sanityClient } from "@/lib/sanity";
-import { Skeleton } from "@/components/ui/skeleton";
-import {
-  PortableText,
-  PortableTextBlock,
-  PortableTextComponents,
-  PortableTextComponentProps,
-} from "@portabletext/react";
-import { Clock } from "lucide-react";
+import { LazyVideo } from "@/components/LazyVideo";
+import { PageHero, HeroPanel } from "@/components/site/PageHero";
+import { SectionHeader, Eyebrow } from "@/components/site/SectionHeader";
+import { CtaLink } from "@/components/site/CtaLink";
+import { Icon3D } from "@/components/site/Icon3D";
+import { RichText } from "@/components/site/RichText";
+import { media } from "@/lib/media";
+import { services as serviceLinks } from "@/lib/site";
 
-type CarouselItem = {
-  title: string;
-  description: string;
-  icon: string;
-  bgColor: string;
-};
+type CarouselItem = { title: string; description: string; icon?: string; bgColor?: string };
+type CoreService = { title: string; description: string; btnTitle?: string; btnUrl?: string; image?: string };
+type WorkFlow = { icon?: string; title: string; description: string; timeline?: string };
 
-type CoreService = {
-  title: string;
-  description: string;
-  btnTitle: string;
-  btnUrl: string;
-  image: string;
-};
-
-type WorkFlow = {
-  icon: string;
-  title: string;
-  description: string;
-  timeline: string;
-};
-
-type Strategy = {
-  icon: string;
-  title: string;
-  heading: string;
-  richTextContent: PortableTextBlock[];
-};
-
-type VisualData = {
-  title: string;
-  description: string;
-};
-
-type TechStack = {
-  image: string;
-  name: string;
-};
-
-type StackData = {
-  heading: string;
-  richTextContent: PortableTextBlock[];
-  stacks: TechStack[];
-};
-
-type ServiceData = {
+export type ServiceData = {
   label: string;
   title: string;
-  description: string;
-  services: Array<string>;
-  whyChooseUs: string;
-  carouselItems: CarouselItem[];
-  coreServices: CoreService[];
-  howItWorks: WorkFlow[];
-  strategies: Strategy;
-  visual: VisualData;
-  techStack: StackData;
-};
-
-const components: PortableTextComponents = {
-  list: {
-    bullet: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
-      <ul className="list-disc space-y-2">{children}</ul>
-    ),
-    number: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
-      <ol className="list-decimal pl-5 space-y-2">{children}</ol>
-    ),
-  },
-  listItem: {
-    bullet: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
-      <li className="flex items-start gap-2">
-        <Image
-          src={"/assets/icons/tick.svg"}
-          alt="tick-green"
-          height={18}
-          width={18}
-          className="pt-1"
-        />
-        <span className="leading-relaxed">{children}</span>
-      </li>
-    ),
-    number: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
-      <li className="pl-2 leading-relaxed">{children}</li>
-    ),
-  },
-  block: {
-    normal: ({ children }) => {
-      return <p className="mb-6 leading-relaxed">{children}</p>;
-    },
-    h1: ({ children }) => (
-      <h1 className="text-4xl font-bold mb-4">{children}</h1>
-    ),
-    h2: ({ children }) => (
-      <h2 className="text-3xl font-semibold mb-4">{children}</h2>
-    ),
-    h3: ({ children }) => (
-      <h3 className="text-2xl font-medium mb-4">{children}</h3>
-    ),
-    h4: ({ children }) => (
-      <h3 className="text-xl font-medium my-4">{children}</h3>
-    ),
-    blockquote: ({ children }) => (
-      <blockquote className="border-l-4 border-gray-300 pl-4 italic mb-6">
-        {children}
-      </blockquote>
-    ),
-  },
-  marks: {
-    strong: ({ children }) => (
-      <strong className="font-medium">{children}</strong>
-    ),
-  },
+  description?: string;
+  services?: string[];
+  whyChooseUs?: string;
+  carouselItems?: CarouselItem[];
+  coreServices?: CoreService[];
+  howItWorks?: WorkFlow[];
+  strategies?: { title?: string; heading?: string; richTextContent?: PortableTextBlock[] };
+  visual?: { title?: string; description?: string };
+  techStack?: {
+    heading?: string;
+    richTextContent?: PortableTextBlock[];
+    stacks?: { image?: string; name: string }[];
+  };
 };
 
 interface ServiceDetailProps {
-  service: string;
+  slug: string;
+  serviceData: ServiceData;
 }
 
-const ServiceDetail: React.FC<ServiceDetailProps> = ({ service }) => {
-  const [serviceData, setServiceData] = useState<ServiceData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const fetchServiceData = async () => {
-      try {
-        const query = `*[_type == "service" && slug.current == $service][0]{
-          label,
-          title,
-          whyChooseUs,
-          services,
-          carouselItems[] {
-            title,
-            description,
-            "icon": icon.asset->url,        
-            bgColor
-          },
-          coreServices[]{
-            title,
-            description,
-            btnTitle,
-            btnUrl,
-            "image": image.asset->url
-          },
-          howItWorks[] {
-            "icon": icon.asset->url,
-            title,
-            description,
-            timeline
-          },
-          strategies {
-            title,
-            heading,
-            richTextContent
-          },
-          visual,
-          techStack {
-            heading,
-            richTextContent,
-            stacks[] {
-              "image": image.asset->url,
-              name
-            }
-          }
-        }`;
-        const data = await sanityClient.fetch(query, { service });
-        setServiceData(data);
-      } catch (err) {
-        setError("Failed to fetch service data");
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    if (service) {
-      fetchServiceData();
-    }
-  }, [service]);
-
-  if (loading) {
-    return (
-      <section className="w-full">
-        {/* Blue Top Section Skeleton */}
-        <div className="md:px-28 px-6 pt-36 pb-16 text-white">
-          <div className="flex flex-col justify-between gap-10 md:gap-48">
-            <Skeleton className="h-5 w-32 bg-white/20" />
-            <div className="flex justify-between flex-col md:flex-row gap-10">
-              <div className="flex flex-col md:flex-row gap-5">
-                <Skeleton className="h-5 w-20 bg-white/20" />
-                <div className="grid grid-cols-2 gap-4 md:gap-x-20">
-                  <Skeleton className="h-5 w-24 bg-white/20" />
-                  <Skeleton className="h-5 w-28 bg-white/20" />
-                  <Skeleton className="h-5 w-20 bg-white/20" />
-                  <Skeleton className="h-5 w-26 bg-white/20" />
-                </div>
-              </div>
-              <Skeleton className="h-20 md:h-24 w-full md:w-[60%] bg-white/20" />
-            </div>
-          </div>
-        </div>
-
-        {/* White Bottom Section Skeleton */}
-        <div className="bg-white rounded-t-[2rem] px-6 md:px-28 pt-10 md:pt-16">
-          <div className="flex flex-col md:flex-row w-full h-full gap-5 mb-10">
-            <div className="md:w-1/3 flex flex-col md:pt-4">
-              <Skeleton className="h-7 w-40 mb-4" />
-              <Skeleton className="h-4 w-full mb-2" />
-              <Skeleton className="h-4 w-full mb-2" />
-              <Skeleton className="h-4 w-5/6" />
-            </div>
-            <div className="md:w-2/3">
-              <Skeleton className="h-64 w-full rounded-2xl" />
-            </div>
-          </div>
-
-          <Skeleton className="h-36 w-full rounded-2xl mb-10" />
-
-          <div className="py-16">
-            <Skeleton className="h-5 w-32 mb-5" />
-            <Skeleton className="h-10 w-48 mb-10" />
-            <Skeleton className="h-64 w-full rounded-2xl" />
-          </div>
-
-          <div className="py-10">
-            <Skeleton className="h-10 w-48 mb-2" />
-            <Skeleton className="h-5 w-64 mb-10" />
-            <div className="flex flex-col md:flex-row justify-between gap-5">
-              {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="w-full p-5 border rounded-xl">
-                  <Skeleton className="h-12 w-12 rounded-full mb-3" />
-                  <Skeleton className="h-7 w-32 mb-2" />
-                  <Skeleton className="h-4 w-full mb-2" />
-                  <Skeleton className="h-4 w-5/6 mb-3" />
-                  <Skeleton className="h-6 w-24 rounded-full" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-gray-50 py-14">
-          <div className="md:px-28 px-6 flex flex-col md:flex-row justify-between gap-5">
-            <div className="md:w-1/3 border p-8 rounded-2xl bg-white">
-              <Skeleton className="h-8 w-32 mb-5" />
-              <Skeleton className="h-8 w-48 mb-5" />
-              <Skeleton className="h-4 w-full mb-2" />
-              <Skeleton className="h-4 w-full mb-2" />
-              <Skeleton className="h-4 w-5/6" />
-            </div>
-            <div className="md:w-1/3 relative">
-              <Skeleton className="h-96 w-full rounded-2xl" />
-            </div>
-            <div className="md:w-1/3 rounded-2xl border bg-white p-6">
-              <div className="grid grid-cols-3 gap-4 mb-6">
-                {[1, 2, 3, 4, 5, 6].map((i) => (
-                  <Skeleton key={i} className="h-20 w-full rounded-xl" />
-                ))}
-              </div>
-              <Skeleton className="h-7 w-40 mb-4" />
-              <Skeleton className="h-4 w-full mb-2" />
-              <Skeleton className="h-4 w-full mb-2" />
-              <Skeleton className="h-4 w-5/6" />
-            </div>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
-  if (error) {
-    return <p className="text-center py-10">{error}</p>;
-  }
-
-  if (!serviceData) {
-    return <p className="text-center py-10">Service not found.</p>;
-  }
-
-  const OPTIONS: EmblaOptionsType = { loop: true };
+export default function ServiceDetail({ slug, serviceData: s }: ServiceDetailProps) {
+  const link = serviceLinks.find((l) => l.href === `/services/${slug}`);
+  const features = s.services ?? [];
 
   return (
-    <>
-      <section className="w-full">
-        <div className="md:px-28 px-6 pt-36 pb-16 text-white">
-          <div className="flex flex-col justify-between gap-10 md:gap-48">
-            <p className="text-white/80 font-medium">{serviceData.label}</p>
-            <div className="flex justify-between flex-col md:flex-row gap-10">
-              <div className="flex flex-col md:flex-row gap-5">
-                <p className="flex items-end md:justify-center text-gray-300 text-sm">
-                  Features
+    <main id="main">
+      <PageHero
+        eyebrow={s.label || "Services"}
+        title={s.title}
+        description={s.description}
+        back={{ href: "/#services", label: "All services" }}
+        actions={
+          <>
+            <CtaLink href="/get-quote">Get a free estimate</CtaLink>
+            <CtaLink href="/case-studies" variant="ghost-dark" arrow={false}>
+              See case studies
+            </CtaLink>
+          </>
+        }
+        aside={
+          features.length > 0 && (
+            <HeroPanel>
+              <div className="flex items-center gap-4">
+                {link && <Icon3D name={link.icon} tone="dark" size="lg" interactive={false} priority />}
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-soft">
+                  What&apos;s included
                 </p>
-                <div className="grid grid-cols-2 gap-4 md:gap-x-20 text-sm md:text-base font-medium cursor-pointer">
-                  {serviceData.services.map((service, index) => (
-                    <p
-                      key={index}
-                      className="flex items-center gap-1 text-white/80 hover:text-white"
-                    >
-                      <FiCheck />
-                      {service}
-                    </p>
-                  ))}
-                </div>
               </div>
-              <h1 className="md:text-end text-5xl font-normal text-white md:w-[60%] md:text-6xl lg:text-right lg:text-7xl xl:text-8xl">
-                {serviceData.title}
-              </h1>
-            </div>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                {features.map((f) => (
+                  <li key={f} className="flex items-start gap-2.5 text-sm text-slate-200">
+                    <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand-soft" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            </HeroPanel>
+          )
+        }
+      />
+
+      {/* Why choose us */}
+      {(s.whyChooseUs || s.carouselItems?.length) && (
+        <section className="bg-white py-16 md:py-24">
+          <div className="container-page">
+            <SectionHeader
+              eyebrow="Why Alterera"
+              title="Why teams choose us."
+              description={s.whyChooseUs}
+              align="split"
+            />
+            {!!s.carouselItems?.length && (
+              <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {s.carouselItems.map((item) => (
+                  <li
+                    key={item.title}
+                    className="flex flex-col gap-5 rounded-3xl border border-slate-200 bg-white p-6"
+                  >
+                    {item.icon && (
+                      <span className="grid size-12 place-items-center rounded-[14px] bg-gradient-to-b from-white to-slate-100 shadow-[inset_0_1px_0_white,0_8px_20px_-12px_rgb(11_17_41/0.35)] ring-1 ring-slate-200/80">
+                        <Image src={item.icon} alt="" width={26} height={26} className="size-6 object-contain" />
+                      </span>
+                    )}
+                    <div>
+                      <h3 className="font-display text-lg font-semibold text-navy-900">{item.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
-        </div>
+        </section>
+      )}
 
-        <div className="bg-white rounded-t-[2rem] px-6 md:px-28 pt-10 md:pt-16">
-          <div className="flex flex-col md:flex-row w-full h-full gap-5">
-            {/* Left Section - Headline & Paragraph */}
-            <div className="md:w-1/3 flex flex-col md:pt-4">
-              <h2 className="text-2xl font-medium pb-4">• Why Choose Us</h2>
-              <p className="text-base text-[#807f7f]">
-                {serviceData.whyChooseUs}
-              </p>
-            </div>
-
-            {/* Right Section - Slider */}
-            <div className="md:w-2/3">
-              <WhyUs slides={serviceData.carouselItems} options={OPTIONS} />
-            </div>
-          </div>
-
-          <div className="h-36 mt-10">
-            <video
-              className="w-full h-full object-cover rounded-2xl"
-              autoPlay
-              loop
-              muted
-              playsInline
-            >
-              <source src="/assets/videos/industry.mp4" type="video/mp4" />
-            </video>
-          </div>
-
-          <div className="py-16">
-            <span className="text-sm font-medium">• Solution Features</span>
-            <h1 className="text-4xl font-medium py-5">Our Services</h1>
-            <hr className="pb-10 w-52" />
-            <div className="relative">
-              <OurSerivesSlider
-                slides={serviceData.coreServices}
-                options={OPTIONS}
-              />
-            </div>
-          </div>
-
-          <div className="py-10">
-            <h1 className="text-4xl font-medium pb-2">How it Works</h1>
-            <p className="pb-10 text-gray-600">
-              A streamlined process for SaaS success.
-            </p>
-
-            <div className="flex flex-col md:flex-row justify-between gap-5">
-              {serviceData.howItWorks.map((work, i) => (
-                <div
-                  key={i}
-                  className="hover:shadow-md w-full p-5 border rounded-xl flex flex-col gap-3"
+      {/* What we deliver */}
+      {!!s.coreServices?.length && (
+        <section className="bg-slate-50 py-16 md:py-24">
+          <div className="container-page">
+            <SectionHeader eyebrow="Solution features" title="What we deliver." />
+            <div className="mt-12 flex flex-col gap-6">
+              {s.coreServices.map((c, i) => (
+                <article
+                  key={c.title}
+                  className="grid overflow-hidden rounded-3xl border border-slate-200 bg-white md:grid-cols-2"
                 >
-                  {/* Dynamic Icon with Background */}
-                  <div className="bg-gray-100 p-4 rounded-full w-fit">
-                    {work.icon && (
-                      <Image
-                        src={work.icon}
-                        alt={work.title || "Workflow icon"}
-                        width={35}
-                        height={35}
-                      />
+                  <div className="flex flex-col justify-center gap-4 p-7 md:p-12">
+                    <span className="font-display text-sm font-semibold text-brand-ink">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="font-display text-2xl font-semibold text-navy-900 md:text-3xl">
+                      {c.title}
+                    </h3>
+                    <p className="leading-relaxed text-slate-600">{c.description}</p>
+                    {c.btnUrl && (
+                      <Link
+                        href={c.btnUrl}
+                        className="group mt-2 inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-navy-800 px-5 text-sm font-semibold text-white transition-colors hover:bg-navy-700"
+                      >
+                        {c.btnTitle || "Learn more"}
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          className="size-4 transition-transform motion-safe:group-hover:rotate-45"
+                        />
+                      </Link>
                     )}
                   </div>
-
-                  <h1 className="font-medium text-2xl">
-                    <span className="text-3xl font-bold text-primary/20">
-                      {i + 1}{" "}
-                    </span>
-                    {work.title}
-                  </h1>
-                  <p className="text-sm">{work.description}</p>
-                  <p className="inline-flex items-center gap-2 rounded-full bg-primary/5 px-4 py-1 text-sm text-primary w-fit">
-                    <Clock size={14} /> {work.timeline}
-                  </p>
-                </div>
+                  {c.image && (
+                    <div className={`relative min-h-64 bg-slate-100 ${i % 2 ? "md:order-first" : ""}`}>
+                      <Image
+                        src={c.image}
+                        alt=""
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  )}
+                </article>
               ))}
             </div>
           </div>
-        </div>
+        </section>
+      )}
 
-        <div className="bg-gray-50 py-14">
-          <div className="md:px-28 px-6 flex flex-col md:flex-row justify-between gap-5">
-            <div className="md:w-1/3 border p-8 rounded-2xl bg-white hover:shadow-lg">
-              <span className="bg-primary/5 px-4 py-2 rounded-full flex items-center w-fit gap-3 font-medium mb-5">
-                <GiRecycle color="black" size={20} />
-                {serviceData.strategies.title}
-              </span>
-              <h1 className="text-3xl font-medium pb-5">
-                {serviceData.strategies.heading}
-              </h1>
-              <div className="prose max-w-none">
-                <PortableText
-                  value={serviceData.strategies.richTextContent}
-                  components={components}
+      {/* How it works */}
+      {!!s.howItWorks?.length && (
+        <section className="bg-white py-16 md:py-24">
+          <div className="container-page">
+            <SectionHeader
+              eyebrow="How it works"
+              title="A clear path from first call to launch."
+              align="split"
+              description="You see progress at every step, with a working version to review long before launch."
+            />
+            <ol className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+              {s.howItWorks.map((w, i) => (
+                <li key={w.title} className="relative flex flex-col gap-4 rounded-3xl border border-slate-200 p-6">
+                  <div className="flex items-center justify-between">
+                    <span className="font-display text-4xl font-semibold text-slate-200">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    {w.icon && (
+                      <Image src={w.icon} alt="" width={32} height={32} className="size-8 object-contain" />
+                    )}
+                  </div>
+                  <h3 className="font-display text-xl font-semibold text-navy-900">{w.title}</h3>
+                  <p className="flex-1 text-sm leading-relaxed text-slate-600">{w.description}</p>
+                  {w.timeline && (
+                    <p className="inline-flex w-fit items-center gap-2 rounded-full bg-brand/15 px-3 py-1 text-xs font-semibold text-brand-ink">
+                      <Clock aria-hidden="true" className="size-3.5" />
+                      {w.timeline}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+
+      {/* Approach, visual and stack */}
+      <section className="bg-slate-50 py-16 md:py-24">
+        <div className="container-page grid gap-5 lg:grid-cols-3">
+          {s.strategies && (
+            <div className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-7">
+              {s.strategies.title && <Eyebrow>{s.strategies.title}</Eyebrow>}
+              {s.strategies.heading && (
+                <h2 className="font-display text-2xl font-semibold text-navy-900">{s.strategies.heading}</h2>
+              )}
+              <RichText value={s.strategies.richTextContent} className="text-[15px] md:text-[15px]" />
+            </div>
+          )}
+
+          {s.visual && (
+            <div className="relative isolate flex min-h-[360px] flex-col justify-end overflow-hidden rounded-3xl bg-navy-900 p-7 text-white">
+              <div aria-hidden="true" className="absolute inset-0 -z-20">
+                <LazyVideo
+                  src={media.industries.src}
+                  poster={media.industries.poster}
+                  className="absolute inset-0 h-full w-full object-cover"
+                  mobileFallback
                 />
               </div>
+              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950 via-navy-950/70 to-navy-950/10" />
+              {s.visual.title && (
+                <h2 className="border-b border-white/15 pb-4 font-display text-2xl font-semibold md:text-3xl">
+                  {s.visual.title}
+                </h2>
+              )}
+              {s.visual.description && <p className="pt-4 text-sm leading-relaxed text-slate-200">{s.visual.description}</p>}
             </div>
-            <div className="md:w-1/3 relative flex items-center flex-col justify-end overflow-hidden">
-              {/* Background Video */}
-              <video
-                src="/assets/videos/industry.mp4"
-                autoPlay
-                loop
-                muted
-                className="absolute inset-0 w-full h-full object-cover z-0 rounded-2xl"
-              />
+          )}
 
-              {/* Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent z-[5] rounded-2xl" />
-
-              {/* Content */}
-              <div className="relative m-2 rounded-2xl z-10 text-white p-5">
-                <h1 className="text-2xl md:text-3xl py-5 font-medium border-b-[0.01px] border-slate-50">
-                  {serviceData.visual.title}
-                </h1>
-                <div className="w-full flex flex-col md:flex-row justify-between py-5 gap-5">
-                  <p className="text-sm">{serviceData.visual.description}</p>
-                </div>
-              </div>
+          {s.techStack && (
+            <div className="flex flex-col gap-6 rounded-3xl border border-slate-200 bg-white p-7">
+              {!!s.techStack.stacks?.length && (
+                <ul className="grid grid-cols-3 gap-3">
+                  {s.techStack.stacks.map((t) => (
+                    <li key={t.name} className="flex flex-col items-center gap-2 rounded-2xl bg-slate-50 p-3 text-center">
+                      {t.image && (
+                        <Image src={t.image} alt="" width={36} height={36} className="size-8 object-contain" />
+                      )}
+                      <span className="text-xs font-medium text-slate-700">{t.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {s.techStack.heading && (
+                <h2 className="font-display text-2xl font-semibold text-navy-900">{s.techStack.heading}</h2>
+              )}
+              <RichText value={s.techStack.richTextContent} className="text-[15px] md:text-[15px]" />
             </div>
-
-            <div className="md:w-1/3 rounded-2xl border bg-white p-6">
-              <div className="grid grid-cols-3 gap-4">
-                {serviceData.techStack.stacks.map((stack, i) => (
-                  <div
-                    key={i}
-                    className="group flex flex-col items-center gap-3 rounded-xl bg-gray-50 p-4 transition-all hover:bg-primary/5"
-                  >
-                    {stack.image && (
-                      <div className="w-16 h-8 flex items-center justify-center">
-                        <Image
-                          src={stack.image}
-                          alt={stack.name}
-                          width={40}
-                          height={40}
-                          className="object-cover rounded-lg"
-                        />
-                      </div>
-                    )}
-                    <p className="text-sm text-center">{stack.name}</p>
-                  </div>
-                ))}
-              </div>
-
-              <div>
-                <h1 className="text-2xl font-medium py-4">
-                  {serviceData.techStack.heading}
-                </h1>
-                <div className="prose max-w-none">
-                  <PortableText
-                    value={serviceData.techStack.richTextContent}
-                    components={components}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
+          )}
         </div>
-
-        <Statics />
-        <Collab />
       </section>
-    </>
-  );
-};
 
-export default ServiceDetail; 
+      <Statics />
+      <Collab />
+    </main>
+  );
+}

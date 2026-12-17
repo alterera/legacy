@@ -1,177 +1,178 @@
 "use client";
 
-import { Phone, Mail } from "lucide-react";
-import Link from "next/link";
-import { MdArrowOutward } from "react-icons/md";
 import { useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
+import { ArrowUpRight, Loader2, Mail, MapPin, Phone } from "lucide-react";
+import { contactFormSchema } from "@/lib/validations";
 import { ContactFormData } from "@/types/contact";
+import { SHOP_URL, contact, navLinks, services, socialLinks } from "@/lib/site";
 
-const socialLinks = [
-  {
-    name: "Instagram",
-    url: "https://instagram.com/alterera_net",
-  },
-  {
-    name: "Facebook",
-    url: "https://facebook.com/alterera.net",
-  },
-  {
-    name: "LinkedIn",
-    url: "https://linkedin.com/company/Alterera",
-  },
-  {
-    name: "Github",
-    url: "https://github.com/alterera",
-  },
-  {
-    name: "WhatsApp",
-    url: "https://wa.me/+919906514212",
-  },
-];
+const fieldClass =
+  "w-full rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white placeholder:text-slate-500 transition-colors focus:border-brand focus:bg-white/[0.08] focus:outline-none focus-visible:outline-none aria-[invalid=true]:border-red-400";
 
 const Footer = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const form = useForm({
-    defaultValues: {
-      name: "",
-      email: "",
-      message: "",
-    },
+  const form = useForm<ContactFormData>({
+    resolver: zodResolver(contactFormSchema),
+    defaultValues: { name: "", email: "", message: "" },
   });
+  const { errors } = form.formState;
 
   const onSubmit = async (data: ContactFormData) => {
     try {
       setIsSubmitting(true);
       const response = await fetch("/api/contact", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          ...data,
-          formType: "Footer Contact Form",
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, formType: "Footer Contact Form" }),
       });
-
-      if (!response.ok) {
-        throw new Error("Failed to send message");
-      }
-
-      toast.success("Message sent successfully!");
+      if (!response.ok) throw new Error("Failed to send message");
+      toast.success("Thanks! We'll get back to you within 24 hours.");
       form.reset();
     } catch (error: unknown) {
       console.error("Error sending message:", error);
-      toast.error("Failed to send message. Please try again.");
+      toast.error("Couldn't send your message. Please try again or email us.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <footer className="text-white px-6 md:px-28 py-5">
-      <div className="grid md:grid-cols-2 gap-10 md:py-14 py-5">
-        {/* Left Section */}
-        <div>
-          <h2 className="text-3xl md:text-5xl font-medium mb-14">
-            Let&apos;s Start a Meaningful Conversation and Create Something
-            Great Together.
-          </h2>
-          {/* Social Media Links */}
-          <div className="mb-14">
-            <h3 className="font-semibold mb-2">Social Media</h3>
-            <div className="flex flex-wrap gap-4 text-sm md:text-base md:w-[50%]">
-              {socialLinks.map((social, i) => (
-                <Link
-                  href={social.url}
-                  className="hover:underline flex items-center gap-2"
-                  key={i}
-                >
-                  {social.name} <MdArrowOutward />
-                </Link>
-              ))}
-            </div>
+    <footer className="bg-navy-950 text-slate-300">
+      <div className="container-page grid gap-14 py-16 md:py-24 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
+        {/* Left: brand, links, contact */}
+        <div className="flex flex-col gap-12">
+          <div className="flex flex-col gap-5">
+            <Image src="/logo-green.svg" width={3231} height={466} alt="Alterera" className="h-6 w-auto self-start" />
+            <p className="max-w-md font-display text-2xl font-medium leading-snug text-white md:text-3xl">
+              Let&apos;s start a conversation and create something great together.
+            </p>
           </div>
 
-          {/* Address */}
-          <div>
-            <h3 className="font-semibold mb-2">Address</h3>
-            <div className="text-sm md:text-base flex flex-col gap-2">
-              <p>2nd Floor, Orion Towers, GS Rd</p>
-              <p>Guwahati, Assam - 781005 <span className="italic">IN</span></p>
-              {/* <p>CIN: U62012AS2024PTC026178</p> */}
-            </div>
-            <div className="text-sm md:text-base flex flex-col gap-2">
-              <Link
-                href="tel:+919906514212"
-                className="mt-5 flex gap-1 items-center"
-              >
-                <Phone size={16} />
-                +91 990 651 4212
-              </Link>
-              <p>
-                <a
-                  href="mailto:hello@alterera.net"
-                  className="hover:underline flex items-center gap-2"
-                >
-                  <Mail size={16} /> hello@alterera.net
-                </a>
-              </p>
-            </div>
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+            <nav aria-label="Services">
+              <h2 className="text-sm font-semibold text-white">Services</h2>
+              <ul className="mt-4 flex flex-col gap-3 text-sm">
+                {services.map((s) => (
+                  <li key={s.href}>
+                    <Link href={s.href} className="hover:text-white">{s.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <nav aria-label="Company">
+              <h2 className="text-sm font-semibold text-white">Company</h2>
+              <ul className="mt-4 flex flex-col gap-3 text-sm">
+                                {navLinks.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="hover:text-white">{l.title}</Link>
+                  </li>
+                ))}
+                <li><a href={SHOP_URL} className="inline-flex items-center gap-1 hover:text-white">Shop <ArrowUpRight className="size-3.5" aria-hidden="true" /></a></li>
+                <li><Link href="/get-quote" className="hover:text-white">Get a quote</Link></li>
+              </ul>
+            </nav>
+            <nav aria-label="Social media">
+              <h2 className="text-sm font-semibold text-white">Follow</h2>
+              <ul className="mt-4 flex flex-col gap-3 text-sm">
+                {socialLinks.map((s) => (
+                  <li key={s.name}>
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-white">
+                      {s.name}
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                      <span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
+
+          <address className="flex flex-col gap-3 text-sm not-italic">
+            <span className="flex items-start gap-3">
+              <MapPin className="mt-0.5 size-4 shrink-0 text-brand-soft" aria-hidden="true" />
+              <span>{contact.addressLines.join(", ")}</span>
+            </span>
+            <a href={contact.phoneHref} className="flex items-center gap-3 hover:text-white">
+              <Phone className="size-4 text-brand-soft" aria-hidden="true" />
+              {contact.phone}
+            </a>
+            <a href={`mailto:${contact.email}`} className="flex items-center gap-3 hover:text-white">
+              <Mail className="size-4 text-brand-soft" aria-hidden="true" />
+              {contact.email}
+            </a>
+          </address>
         </div>
 
-        {/* Right Section - Contact Form */}
-        <div className="flex flex-col h-full">
-          <h3 className="text-xl font-semibold mb-4">Contact Us</h3>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4 flex-grow">
-            <input
-              type="text"
-              placeholder="Your Name"
-              className="w-full bg-[#20305B] text-white px-4 py-3 rounded-md focus:ring-blue-400"
-              {...form.register("name", { required: true })}
-            />
-            <input
-              type="email"
-              placeholder="Email"
-              className="w-full bg-[#20305B] text-white px-4 py-3 rounded-md focus:ring-blue-400"
-              {...form.register("email", { required: true })}
-            />
-            <textarea
-              placeholder="Your Message"
-              rows={4}
-              className="w-full bg-[#20305B] text-white px-4 py-3 rounded-md flex-grow"
-              {...form.register("message", { required: true })}
-            ></textarea>
-            <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-10">
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="hover:outline bg-[#415eaf] outline-[#63739d] duration-300 transition px-5 py-2 rounded-full text-white font-medium w-fit text-sm disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isSubmitting ? "Sending..." : "Send Message"}
-              </button>
-              <p className="text-sm font-medium">Let&apos;s Connect and discuss your dream to make it a reality.</p>
+        {/* Right: quick contact form */}
+        <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 md:p-8">
+          <h2 className="font-display text-xl font-semibold text-white">Send us a message</h2>
+          <p className="mt-1 text-sm text-slate-400">We reply within 24 hours.</p>
+
+          <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="mt-6 flex flex-col gap-4">
+            <div>
+              <label htmlFor="footer-name" className="mb-1.5 block text-sm font-medium text-slate-200">Name</label>
+              <input
+                id="footer-name"
+                type="text"
+                autoComplete="name"
+                className={fieldClass}
+                aria-invalid={!!errors.name}
+                aria-describedby={errors.name ? "footer-name-error" : undefined}
+                {...form.register("name")}
+              />
+              {errors.name && <p id="footer-name-error" className="mt-1.5 text-sm text-red-300">{errors.name.message}</p>}
             </div>
+            <div>
+              <label htmlFor="footer-email" className="mb-1.5 block text-sm font-medium text-slate-200">Email</label>
+              <input
+                id="footer-email"
+                type="email"
+                autoComplete="email"
+                inputMode="email"
+                className={fieldClass}
+                aria-invalid={!!errors.email}
+                aria-describedby={errors.email ? "footer-email-error" : undefined}
+                {...form.register("email")}
+              />
+              {errors.email && <p id="footer-email-error" className="mt-1.5 text-sm text-red-300">{errors.email.message}</p>}
+            </div>
+            <div>
+              <label htmlFor="footer-message" className="mb-1.5 block text-sm font-medium text-slate-200">How can we help?</label>
+              <textarea
+                id="footer-message"
+                rows={4}
+                className={fieldClass}
+                aria-invalid={!!errors.message}
+                aria-describedby={errors.message ? "footer-message-error" : undefined}
+                {...form.register("message")}
+              />
+              {errors.message && <p id="footer-message-error" className="mt-1.5 text-sm text-red-300">{errors.message.message}</p>}
+            </div>
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="mt-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 text-sm font-semibold text-navy-950 transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {isSubmitting && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
+              {isSubmitting ? "Sending…" : "Send message"}
+            </button>
           </form>
         </div>
       </div>
 
-      {/* Bottom Section */}
-      <hr className="my-5 border-gray-700" />
-      <div className="container mx-auto flex flex-col md:flex-row justify-between text-center text-sm text-gray-400 gap-2">
-        <p>© {new Date().getFullYear()} - Alterera Networks Pvt. Ltd.</p>
-        <div className="flex gap-6 justify-center text-xs">
-          <Link href="/privacy-policy" className="hover:underline">
-            Privacy Policy
-          </Link>
-          <Link href="/terms-of-use" className="hover:underline">
-            Terms of Use
-          </Link>
-          <Link href="/refund-policy" className="hover:underline">
-            Refund Policy
-          </Link>
+      <div className="border-t border-white/10">
+        <div className="container-page flex flex-col gap-3 py-6 text-sm text-slate-400 md:flex-row md:items-center md:justify-between">
+          <p>© {new Date().getFullYear()} Alterera Networks Pvt. Ltd.</p>
+          <ul className="flex flex-wrap gap-6">
+            <li><Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link></li>
+            <li><Link href="/terms-of-use" className="hover:text-white">Terms of Use</Link></li>
+            <li><Link href="/refund-policy" className="hover:text-white">Refund Policy</Link></li>
+          </ul>
         </div>
       </div>
     </footer>

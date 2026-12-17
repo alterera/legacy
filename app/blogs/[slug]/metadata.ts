@@ -1,21 +1,15 @@
 import { Metadata } from "next";
-import { sanityClient } from "@/lib/sanity";
+import { getBlogMetadata } from "@/lib/queries";
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const resolvedParams = await params;
-  const slug = resolvedParams.slug;
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
 
   try {
-    const query = `*[_type == "blog" && slug.current == $slug][0]{
-      title,
-      excerpt,
-      "featuredImage": featuredImage.asset->url,
-      author,
-      publishedAt,
-      category,
-      tags
-    }`;
-    const blog = await sanityClient.fetch(query, { slug });
+    const blog = await getBlogMetadata(slug);
 
     if (!blog) {
       return {
@@ -25,7 +19,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     }
 
     const title = `${blog.title} | Alterera Networks`;
-    const description = blog.excerpt || `Read ${blog.title} on Alterera Networks. ${blog.category ? `Category: ${blog.category}` : ""}`;
+    const description =
+      blog.excerpt ||
+      `Read ${blog.title} on Alterera Networks. ${blog.category ? `Category: ${blog.category}` : ""}`;
     const image = blog.featuredImage || "https://alterera.net/og.png";
     const url = `https://alterera.net/blogs/${slug}`;
 
@@ -37,14 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         description,
         url,
         siteName: "Alterera Networks",
-        images: [
-          {
-            url: image,
-            width: 1200,
-            height: 630,
-            alt: blog.title,
-          },
-        ],
+        images: [{ url: image, width: 1200, height: 630, alt: blog.title }],
         type: "article",
         publishedTime: blog.publishedAt,
         authors: [blog.author],
@@ -56,9 +45,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         description,
         images: [image],
       },
-      alternates: {
-        canonical: url,
-      },
+      alternates: { canonical: url },
       keywords: blog.tags?.join(", ") || blog.category || "",
     };
   } catch (error) {
@@ -69,4 +56,3 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     };
   }
 }
-

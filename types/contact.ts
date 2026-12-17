@@ -7,6 +7,7 @@ export interface ContactFormData {
 }
 
 export interface QuoteFormData extends ContactFormData {
+  phone: string;
   selectedServices?: string[];
   timeline?: string;
   estimatedBudget?: number;

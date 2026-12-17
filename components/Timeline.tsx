@@ -1,74 +1,51 @@
-"use client";
-
-import React from "react";
-
-interface TimelineCheckpoint {
+interface Milestone {
   year: string;
   title: string;
   description: string;
 }
 
-const timelineData: TimelineCheckpoint[] = [
+const milestones: Milestone[] = [
   {
     year: "2020",
-    title: "Our Beginning",
+    title: "Our beginning",
     description: "Founded with a vision to transform digital solutions in North East India.",
   },
   {
     year: "2021",
-    title: "Growth & Expansion",
+    title: "Growth & expansion",
     description: "Expanded our services and team to serve more clients across the region.",
   },
   {
     year: "2022",
-    title: "Innovation Hub",
+    title: "Innovation hub",
     description: "Launched our innovation hub to develop cutting-edge solutions.",
   },
   {
     year: "2023",
-    title: "Market Leadership",
-    description: "Established ourselves as the leading software enterprise in North East India.",
+    title: "Market leadership",
+    description: "Established ourselves as a leading software enterprise in North East India.",
   },
 ];
 
-const Timeline: React.FC = () => {
+/** Horizontal milestone rail on desktop, vertical on mobile. For navy sections. */
+export default function Timeline() {
   return (
-    <div className="relative mx-auto max-w-6xl px-4 py-16">
-      {/* Vertical Line */}
-      <div className="absolute left-0 md:left-1/2 h-full w-0.5 md:-translate-x-1/2 bg-gradient-to-b from-primary via-primary/50 to-primary/20" />
-
-      {/* Timeline Items */}
-      <div className="space-y-16">
-        {timelineData.map((checkpoint, index) => (
-          <div key={index} className="relative">
-            {/* Checkpoint Circle */}
-            <div className="absolute -left-[15px] md:left-1/2 -translate-x-1/2">
-              <div className="flex h-8 w-8 md:h-10 md:w-10 items-center justify-center rounded-full border-4 border-white bg-primary shadow-lg">
-                <div className="h-3 w-3 rounded-full bg-white" />
-              </div>
-            </div>
-
-            {/* Content */}
-            <div
-              className={`w-full md:w-[45%] pl-5 md:pl-0 ${
-                index % 2 === 0 
-                  ? "md:mr-auto md:ml-0" 
-                  : "md:ml-auto md:mr-0"
-              }`}
-            >
-              <div className="rounded-lg bg-gray-50 p-6">
-                <div className="mb-2 text-sm font-medium text-primary">
-                  {checkpoint.year}
-                </div>
-                <h3 className="mb-2 text-xl font-semibold">{checkpoint.title}</h3>
-                <p className="text-gray-600">{checkpoint.description}</p>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
+    <ol className="relative mt-12 grid gap-8 md:grid-cols-4 md:gap-6">
+      <span
+        aria-hidden="true"
+        className="absolute bottom-0 left-[7px] top-0 w-px bg-gradient-to-b from-brand via-white/20 to-transparent md:bottom-auto md:left-0 md:right-0 md:top-[7px] md:h-px md:w-auto md:bg-gradient-to-r"
+      />
+      {milestones.map((m) => (
+        <li key={m.year} className="relative pl-8 md:pl-0 md:pt-10">
+          <span
+            aria-hidden="true"
+            className="absolute left-0 top-1 size-[15px] rounded-full border-[3px] border-navy-900 bg-brand shadow-[0_0_0_4px_rgb(68_217_117/0.2)] md:top-0"
+          />
+          <p className="font-display text-3xl font-semibold text-brand-soft">{m.year}</p>
+          <h3 className="mt-2 font-display text-lg font-semibold text-white">{m.title}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-slate-300">{m.description}</p>
+        </li>
+      ))}
+    </ol>
   );
-};
-
-export default Timeline; 
+}

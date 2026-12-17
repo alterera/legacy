@@ -47,11 +47,12 @@ export default async function sitemap(): Promise<{
   const routes = [
     '',
     '/about',
-    '/services',
-    '/portfolio',
+    '/case-studies',
+    '/services/ai-solutions',
     '/products',
     '/blogs',
     '/contact',
+    '/get-quote',
     '/terms-of-use',
     '/privacy-policy',
     '/refund-policy',
@@ -77,7 +78,7 @@ export default async function sitemap(): Promise<{
   }))
 
   const portfolioRoutes = portfolios.map((portfolio: { slug: { current: string } }) => ({
-    url: `${baseUrl}/portfolio/${portfolio.slug.current}`,
+    url: `${baseUrl}/case-studies/${portfolio.slug.current}`,
     lastModified: new Date(),
     changeFrequency: 'weekly' as const,
     priority: 0.7,

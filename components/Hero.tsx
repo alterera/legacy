@@ -1,149 +1,116 @@
 import Link from "next/link";
-import React from "react";
-import { BsArrowRight } from "react-icons/bs";
-import { FiCheck } from "react-icons/fi";
-// import { HeroData } from "@/data/HeroData";
-import Image from "next/image";
+import { Clock3, Rocket, Sparkles } from "lucide-react";
+import { CtaLink } from "./site/CtaLink";
 import { NumberTicker } from "./magicui/number-ticker";
-// import Spline from "@splinetool/react-spline/next";
+import { services, yearsInBusiness } from "@/lib/site";
 
-const HeroData = {
-  services: [
-    "SaaS Development",
-    "App Development",
-    "Web Solutions",
-    "DevOps Services",
-  ],
-};
+const stack = ["Next.js", "React", "Node.js", "Flutter", "PostgreSQL", "AWS", "Cloudflare", "Docker"];
 
 const Hero = () => {
+  const years = yearsInBusiness();
+
   return (
-    <section className="flex bg-[#192448] flex-col gap-8 md:justify-between px-6 md:px-28 py-10 md:py-36 pt-36 relative text-white">
-      {/* <div className="absolute inset-0 w-full h-full md:flex hidden">
-        <Spline scene="https://prod.spline.design/gqYk0kZGpZRWTeS5/scene.splinecode" />
-      </div> */}
-      {/* bg-blue-500 h-screen   justify-center text-white */}
-      <div className="flex flex-col justify-between h-full z-20 gap-20">
-        {/* Header */}
-        <header className="flex justify-between flex-col gap-5 md:flex-row w-full h-full">
-          <p className="text-sm md:text-base md:w-1/3 text-white/80 font-medium">
-            A Software Enterprise
+    <section className="relative isolate overflow-hidden bg-navy-800 text-white">
+      {/* Backdrop: grid + soft brand glow */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
+      <div aria-hidden="true" className="absolute -top-40 left-1/2 -z-10 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-brand/30 blur-[120px]" />
+
+      <div className="container-page grid gap-10 pb-12 pt-28 md:pb-14 md:pt-32 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-14">
+        {/* Copy */}
+        <div className="flex flex-col items-start gap-6 motion-safe:animate-fade-up">
+          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200 backdrop-blur">
+            <Sparkles className="size-3.5 text-brand-soft" aria-hidden="true" />
+            Software enterprise · Guwahati, India
           </p>
-          <h1 className="md:text-end text-5xl md:text-7xl font-medium md:w-2/3">
-            Transforming Digital Experiences.
+
+          <h1 className="font-display text-[2.4rem] font-semibold leading-[1.05] sm:text-5xl lg:text-[3.6rem]">
+            Software that moves your business{" "}
+            <span className="bg-gradient-to-r from-emerald-200 via-[#44d975] to-teal-300 bg-clip-text text-transparent">
+              forward.
+            </span>
           </h1>
-        </header>
 
-        {/* Content */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between  h-full">
-          {/* Left Section - Text & Button */}
-          <div className="flex flex-col md:max-w-2xl gap-12 md:gap-36 h-full">
-            <div className="flex flex-col items-start gap-8">
-              <p className="text-white/80">
-                We transform your vision into impactful digital solutions —
-                efficiently and innovatively. Through cutting-edge, technology
-                we unlock growth and enhance value.
-              </p>
-              <Link
-                href="/contact"
-                aria-label="Get Started with our services"
-                className="px-2 bg-white/20 py-2 rounded-full hover:bg-white/30 transition-all duration-300 flex items-center gap-2 group"
-              >
-                <p className="pl-4 font-medium">Let&apos;s Talk</p>
-                <span className="rounded-full p-2 bg-white text-[#192448] group-hover:scale-[1.09] transition-all duration-300">
-                  <BsArrowRight size={20} />
-                </span>
-              </Link>
-            </div>
+          <p className="max-w-xl text-base leading-relaxed text-slate-300 md:text-lg">
+            We design, build and run SaaS platforms, web and mobile apps for
+            growing businesses, from first prototype to production at scale.
+          </p>
 
-            {/* Services */}
-            <div className="flex flex-col md:flex-row gap-4 h-full pb-10 md:pb-0">
-              {/* Left Section (Our Services) */}
-              <div className="pr-10 flex flex-col justify-end">
-                <p className="text-sm md:text-base mt-auto text-gray-400">
-                  Our Services
-                </p>
-              </div>
-
-              {/* Right Section (Services List) */}
-              <div className="grid grid-cols-2 gap-8">
-                {HeroData.services.map((service, index) => (
-                  <p
-                    key={index}
-                    className="flex items-center gap-1 text-sm md:text-base text-gray-300 font-medium cursor-pointer hover:text-gray-100"
-                  >
-                    <FiCheck />
-                    {service}
-                  </p>
-                ))}
-              </div>
-            </div>
-            {/* </Slide> */}
+          <div className="flex flex-wrap gap-3">
+            <CtaLink href="/get-quote">Start a project</CtaLink>
+            <CtaLink href="/case-studies" variant="ghost-dark" arrow={false}>
+              See our work
+            </CtaLink>
           </div>
 
-          {/* Right Section - Cards */}
-          <div className="grid grid-cols-2 gap-4 w-full md:max-w-md">
-            <div className="p-6 rounded-3xl shadow-lg flex flex-col justify-between aspect-square w-full bg-[#1E2B51] hover:scale-[1.05] transition-all duration-300 cursor-pointer">
-              <div className="text-4xl md:text-5xl font-medium">
-                <NumberTicker value={2} className="text-white" />
-                <span>+</span>
-                <p>Years</p>
-              </div>
-              <p className="text-base md:text-xl">Of Experience</p>
-            </div>
+          <ul className="mt-1 flex w-full max-w-xl flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300">
+            {services.map((s) => (
+              <li key={s.href}>
+                <Link href={s.href} className="inline-flex items-center gap-2 hover:text-white">
+                  <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-soft" />
+                  {s.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-            <div className="p-6 rounded-3xl shadow-lg flex flex-col justify-between aspect-square w-full bg-white hover:scale-[1.05] transition-all duration-300 cursor-pointer">
-              <div className="flex">
-                <Image
-                  src="/assets/tech/react.svg"
-                  height={45}
-                  width={45}
-                  alt="react"
-                  className="bg-[#1D1046] rounded-full p-2 border animate-spin-slow"
-                />
-                <Image
-                  src="/assets/tech/svelte.svg"
-                  height={45}
-                  width={45}
-                  alt="svelte"
-                  className="bg-[#1D1046] rounded-full p-2 -ml-[9px] border border-white z-10"
-                />
-                <Image
-                  src="/assets/tech/cloudflare.svg"
-                  height={45}
-                  width={45}
-                  alt="cloudflare"
-                  className="bg-[#1D1046] rounded-full p-2 -ml-[9px] border border-white z-20"
-                />
-              </div>
+        {/* Bento of proof points */}
+        <div className="grid grid-cols-2 gap-3 motion-safe:animate-fade-up motion-safe:[animation-delay:120ms] sm:gap-4">
+          <div className="col-span-2 rounded-3xl border border-white/10 bg-white/[0.06] p-5 backdrop-blur-md">
+            <p className="text-sm text-slate-300">Projects delivered</p>
+            <p className="mt-1 font-display text-4xl font-semibold md:text-5xl">
+              <NumberTicker value={50} className="text-white" />+
+            </p>
+            <p className="mt-2 text-sm text-slate-400">
+              SaaS platforms, enterprise software and websites
+            </p>
+          </div>
 
-              <p className="text-xs md:text-sm text-[#4B5563]">
-                your partner in digital solutions
-              </p>
-            </div>
+          <div className="rounded-3xl bg-white p-5 text-navy-900">
+            <p className="font-display text-3xl font-semibold md:text-4xl">
+              <NumberTicker value={years} />+
+            </p>
+            <p className="mt-2 text-sm text-slate-600">Years building for clients</p>
+          </div>
 
-            <div className="p-6 rounded-3xl shadow-lg flex flex-col justify-between aspect-square w-full bg-white hover:scale-[1.05] transition-all duration-300 cursor-pointer">
-              <div className="text-5xl font-medium md:text-6xl text-black">
-                <NumberTicker value={96} />
-                <span className="text-3xl">%</span>
-              </div>
-              <p className="text-xs text-[#4B5563]">
-                Customer Growth rate after we helped them with software
-              </p>
+          <div className="flex flex-col justify-between gap-4 rounded-3xl bg-brand p-5 text-navy-950">
+            <Clock3 className="size-6" aria-hidden="true" />
+            <div>
+              <p className="font-semibold">12-hour support</p>
+              <p className="mt-1 text-sm text-navy-800">Response time for clients</p>
             </div>
-            <div className="p-6 rounded-3xl shadow-lg flex flex-col justify-between aspect-square w-full bg-[#00000066] hover:scale-[1.05] transition-all duration-300 cursor-pointer">
-              <div className="text-xs text-center bg-blue-950 px-1  md:px-4 rounded-full">
-                all round support
-              </div>
-              <div>
-                <p className="text-2xl md:text-lg font-medium mb-2">
-                  Quality Support
-                </p>
-                <span className="hidden md:flex text-xs">
-                  We stand by you through every step of your digital journey.
-                </span>
-              </div>
-            </div>
+          </div>
+
+          <div className="col-span-2 flex items-center gap-4 rounded-3xl border border-white/10 bg-white/[0.06] p-5 backdrop-blur-md">
+            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/10">
+              <Rocket className="size-5 text-brand-soft" aria-hidden="true" />
+            </span>
+            <p className="text-sm text-slate-300">
+              <span className="font-semibold text-white">Ship fast, smile last.</span>{" "}
+              Short release cycles, so you always see real progress.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Tech stack strip */}
+      <div className="border-t border-white/10">
+        <div className="container-page flex flex-col gap-3 py-4 md:flex-row md:items-center md:gap-10">
+          <p className="shrink-0 text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
+            Our stack
+          </p>
+          <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+            <ul className="flex w-max gap-10 motion-safe:animate-marquee" aria-label="Technologies we use">
+              {[...stack, ...stack].map((t, i) => (
+                <li
+                  key={i}
+                  aria-hidden={i >= stack.length ? "true" : undefined}
+                  className="whitespace-nowrap font-display text-lg font-medium text-slate-300"
+                >
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

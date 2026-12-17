@@ -1,40 +1,42 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
+  title: "Our Products | Alterera Networks",
+  description:
+    "Explore our marketplace of SaaS and EdTech products at Alterera Networks.",
+  openGraph: {
     title: "Our Products | Alterera Networks",
-    description: "Explore our portfolio of successful products at Alterera Networks. From web development to app solutions, discover how we've helped clients achieve their goals.",
-    openGraph: {
-      title: "Our Products | Alterera Networks",
-      description: "Explore our portfolio of successful projects at Alterera Networks. From web development to app solutions, discover how we've helped clients achieve their goals.",
-      url: "https://alterera.net/portfolio",
-      siteName: "Alterera Networks",
-      type: "website",
-      locale: "en_US",
-      images: [
-        {
-          url: "https://alterera.net/assets/og.png",
-          width: 1200,
-          height: 630,
-          alt: "Alterera Networks Marketplace"
-        }
-      ]
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Our Products | Alterera Networks",
-      description: "Explore our portfolio of successful products at Alterera Networks. From web development to app solutions, discover how we've helped clients achieve their goals.",
-      images: ["https://alterera.net/assets/og.png"]
-    },
-    alternates: {
-      canonical: "https://alterera.com/portfolio"
-    }
-  };
-  
+    description:
+      "Explore our marketplace of SaaS and EdTech products at Alterera Networks.",
+    url: "https://alterera.net/products",
+    siteName: "Alterera Networks",
+    type: "website",
+    locale: "en_US",
+    images: [
+      {
+        url: "https://alterera.net/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Alterera Networks Marketplace",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Our Products | Alterera Networks",
+    description:
+      "Explore our marketplace of SaaS and EdTech products at Alterera Networks.",
+    images: ["https://alterera.net/og.png"],
+  },
+  alternates: {
+    canonical: "https://alterera.net/products",
+  },
+};
 
-export default function GetQuoteLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <div>
-      {children} 
-    </div>
-  );
+export default function ProductsLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return children;
 }

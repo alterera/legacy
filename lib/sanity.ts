@@ -1,8 +1,8 @@
 import { createClient } from "@sanity/client";
 
 export const sanityClient = createClient({
-  projectId: "gpkf7t8t", // Replace with your actual project ID
-  dataset: "production",
-  useCdn: false,
+  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ?? "gpkf7t8t",
+  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET ?? "production",
+  useCdn: true,
   apiVersion: "2024-03-15",
 });

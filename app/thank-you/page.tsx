@@ -1,111 +1,73 @@
-'use client'
+"use client";
 
-import Image from 'next/image'
-import Link from 'next/link'
-import { useEffect } from 'react'
+import { useEffect } from "react";
+import { Check } from "lucide-react";
+import { CtaLink } from "@/components/site/CtaLink";
+import { Icon3D, type Icon3DName } from "@/components/site/Icon3D";
+
+const nextSteps: { icon: Icon3DName; title: string; text: string }[] = [
+  { icon: "envelope", title: "We get in touch", text: "Our team will contact you within 24 hours to schedule the installation." },
+  { icon: "graduation-cap", title: "Training", text: "We'll walk your team through the product so everyone can use it with confidence." },
+  { icon: "gear", title: "Ongoing support", text: "You'll receive ongoing support and updates after go-live." },
+];
 
 export default function ThankYouPage() {
+  // Report the purchase to Meta Pixel once, using data stored before checkout.
   useEffect(() => {
-    // Get product data from localStorage
-    const purchaseData = localStorage.getItem('purchaseData')
-    if (purchaseData && typeof window.fbq !== 'undefined') {
-      const { productName, price } = JSON.parse(purchaseData)
-      
-      // Track purchase event
-      window.fbq('track', 'Purchase', {
+    const purchaseData = localStorage.getItem("purchaseData");
+    if (purchaseData && typeof window.fbq !== "undefined") {
+      const { productName, price } = JSON.parse(purchaseData);
+      window.fbq("track", "Purchase", {
         value: price,
-        currency: 'INR',
+        currency: "INR",
         content_name: productName,
-        content_type: 'product'
-      })
-
-      // Clear the stored data
-      localStorage.removeItem('purchaseData')
+        content_type: "product",
+      });
+      localStorage.removeItem("purchaseData");
     }
-  }, [])
+  }, []);
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
-      <div className="max-w-4xl mx-auto px-4 py-16 md:py-24">
-        <div className="text-center">
-          <div className="flex justify-center mb-8">
-            <Image
-              src="/assets/icons/check-mark.png"
-              alt="Success"
-              width={80}
-              height={80}
-              className="text-green-500"
-            />
-          </div>
-          
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Thank You for Your Purchase!
+    <main id="main">
+      <section className="relative isolate overflow-hidden bg-navy-800 text-white">
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
+        <div aria-hidden="true" className="absolute -top-40 left-1/2 -z-10 h-[420px] w-[800px] -translate-x-1/2 rounded-full bg-brand/25 blur-[120px]" />
+        <div className="container-page flex flex-col items-center pb-16 pt-32 text-center md:pb-20 md:pt-40">
+          <span className="grid size-20 place-items-center rounded-full bg-brand text-navy-950 shadow-[0_0_0_10px_rgb(68_217_117/0.15),0_20px_40px_-12px_rgb(68_217_117/0.6)]">
+            <Check aria-hidden="true" className="size-10" strokeWidth={3} />
+          </span>
+          <h1 className="mt-8 max-w-2xl text-balance font-display text-4xl font-semibold leading-[1.05] md:text-6xl">
+            Thank you for your purchase!
           </h1>
-          
-          <p className="text-lg text-gray-600 mb-8">
-            Your order has been placed successfully. Our team will get in touch with you shortly for the installation and training process.
+          <p className="mt-5 max-w-xl text-base text-slate-300 md:text-lg">
+            Your order has been placed. Our team will get in touch shortly to set up installation and training.
           </p>
+        </div>
+      </section>
 
-          <div className="bg-white rounded-xl shadow-sm p-6 md:p-8 mb-8">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">
-              Next Steps
-            </h2>
-            <ul className="space-y-4 text-left">
-              <li className="flex items-start gap-3">
-                <Image
-                  src="/assets/icons/tick.svg"
-                  alt="Check"
-                  width={20}
-                  height={20}
-                  className="mt-1 flex-shrink-0"
-                />
-                <span className="text-gray-600">
-                  Our team will contact you within 24 hours to schedule the installation
-                </span>
+      <section className="bg-white py-14 md:py-20">
+        <div className="container-page">
+          <h2 className="text-center font-display text-2xl font-semibold text-navy-900 md:text-3xl">What happens next</h2>
+          <ol className="mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-3">
+            {nextSteps.map((s, i) => (
+              <li key={s.title} className="flex flex-col gap-4 rounded-3xl border border-slate-200 p-6">
+                <div className="flex items-center justify-between">
+                  <Icon3D name={s.icon} size="md" interactive={false} />
+                  <span className="font-display text-3xl font-semibold text-slate-200">0{i + 1}</span>
+                </div>
+                <h3 className="font-display text-lg font-semibold text-navy-900">{s.title}</h3>
+                <p className="text-sm leading-relaxed text-slate-600">{s.text}</p>
               </li>
-              <li className="flex items-start gap-3">
-                <Image
-                  src="/assets/icons/tick.svg"
-                  alt="Check"
-                  width={20}
-                  height={20}
-                  className="mt-1 flex-shrink-0"
-                />
-                <span className="text-gray-600">
-                  We&apos;ll provide you with comprehensive training on how to use the product
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <Image
-                  src="/assets/icons/tick.svg"
-                  alt="Check"
-                  width={20}
-                  height={20}
-                  className="mt-1 flex-shrink-0"
-                />
-                <span className="text-gray-600">
-                  You&apos;ll receive ongoing support and updates
-                </span>
-              </li>
-            </ul>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/products"
-              className="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700"
-            >
-              Browse More Products
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center px-6 py-3 border border-gray-300 text-base font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
-            >
-              Contact Support
-            </Link>
+            ))}
+          </ol>
+          <div className="mt-12 flex flex-wrap justify-center gap-3">
+            <CtaLink href="/contact" variant="navy">Contact support</CtaLink>
+            <CtaLink href="/case-studies" variant="ghost-light" arrow={false}>
+              Read our case studies
+            </CtaLink>
           </div>
         </div>
-      </div>
+      </section>
     </main>
-  )
-} 
+  );
+}

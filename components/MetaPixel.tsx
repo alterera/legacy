@@ -1,44 +1,12 @@
-'use client'
+"use client";
 
-import { useEffect } from 'react'
-import Script from 'next/script'
-import Image from 'next/image'
+import Script from "next/script";
+import Image from "next/image";
 
-interface PurchaseEventData {
-  value: number
-  currency: string
-  content_name?: string
-  content_type?: string
-  content_ids?: string[]
-}
-
-interface PageViewEventData {
-  [key: string]: never // Empty object for PageView event
-}
-
-// type EventData = PurchaseEventData | PageViewEventData
-
-interface Fbq {
-  (command: 'init', pixelId: string): void
-  (command: 'track', eventName: 'PageView', eventData?: PageViewEventData): void
-  (command: 'track', eventName: 'Purchase', eventData: PurchaseEventData): void
-}
-
-declare global {
-  interface Window {
-    fbq: Fbq
-  }
-}
-
-const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || ''
+const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "";
 
 export default function MetaPixel() {
-  useEffect(() => {
-    // Initialize the pixel
-    window.fbq('init', META_PIXEL_ID)
-    // Track page view
-    window.fbq('track', 'PageView')
-  }, [])
+  if (!META_PIXEL_ID) return null;
 
   return (
     <>
@@ -61,16 +29,23 @@ export default function MetaPixel() {
         }}
       />
       <noscript>
-        <div style={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden' }}>
+        <div
+          style={{
+            position: "absolute",
+            width: "1px",
+            height: "1px",
+            overflow: "hidden",
+          }}
+        >
           <Image
             src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
             alt="Facebook Pixel"
             width={1}
             height={1}
-            style={{ display: 'none' }}
+            style={{ display: "none" }}
           />
         </div>
       </noscript>
     </>
-  )
-} 
+  );
+}

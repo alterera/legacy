@@ -1,19 +1,15 @@
 import { Metadata } from "next";
-import { sanityClient } from "@/lib/sanity";
+import { getServiceMetadata } from "@/lib/queries";
 
-export async function generateMetadata({ params }: { params: Promise<{ service: string }> }): Promise<Metadata> {
-  const resolvedParams = await params;
-  const service = resolvedParams.service;
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ service: string }>;
+}): Promise<Metadata> {
+  const { service } = await params;
 
   try {
-    const query = `*[_type == "service" && slug.current == $service][0]{
-      title,
-      label,
-      whyChooseUs,
-    }`;
-
-    const serviceData = await sanityClient.fetch(query, { service });
-    // console.log("Service Data:", serviceData); // Debug log
+    const serviceData = await getServiceMetadata(service);
 
     if (!serviceData) {
       return {
@@ -22,7 +18,10 @@ export async function generateMetadata({ params }: { params: Promise<{ service: 
       };
     }
 
-    const description = serviceData.description || serviceData.whyChooseUs || "Explore our professional services and solutions.";
+    const description =
+      serviceData.description ||
+      serviceData.whyChooseUs ||
+      "Explore our professional services and solutions.";
 
     return {
       metadataBase: new URL("https://alterera.net"),
@@ -35,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ service: 
         siteName: "Alterera Networks",
         images: [
           {
-            url: serviceData.image || "/og.png",
+            url: serviceData.image || "https://alterera.net/og.png",
             width: 1200,
             height: 630,
             alt: serviceData.title,
@@ -48,7 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ service: 
         card: "summary_large_image",
         title: `${serviceData.title} | ${serviceData.label} | Alterera Networks`,
         description,
-        images: [serviceData.image || "/og.png"],
+        images: [serviceData.image || "https://alterera.net/og.png"],
       },
       alternates: {
         canonical: `https://alterera.net/services/${service}`,
@@ -61,4 +60,4 @@ export async function generateMetadata({ params }: { params: Promise<{ service: 
       description: "Explore our professional services and solutions.",
     };
   }
-} 
+}

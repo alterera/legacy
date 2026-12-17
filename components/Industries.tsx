@@ -1,56 +1,72 @@
-import React from "react";
-// import FlowingMenu from "@/components/ui/flowing-menu";
-// import GradientText from "./ui/gradient-text";
+import { Check } from "lucide-react";
+import { Icon3D, type Icon3DName } from "./site/Icon3D";
+import { SectionHeader } from "./site/SectionHeader";
+import { LazyVideo } from "./LazyVideo";
+import { media } from "@/lib/media";
+
+const industries: { name: string; note: string; icon: Icon3DName }[] = [
+  { name: "Technology", note: "SaaS & startups", icon: "computer" },
+  { name: "Education", note: "Schools & ERPs", icon: "graduation-cap" },
+  { name: "Transportation", note: "Rentals & fleets", icon: "truck" },
+  { name: "Healthcare", note: "Clinics & care", icon: "stethoscope" },
+  { name: "Finance", note: "Fintech & payments", icon: "bank" },
+];
+
+const reasons = [
+  "A human-centered approach that puts your needs first",
+  "Fast delivery without cutting corners on quality",
+  "Complex problems turned into simple, streamlined solutions",
+  "Support at every step of your digital journey",
+];
 
 const Industries = () => {
   return (
-    <section className="w-full bg-white px-6 py-10 md:py-14 md:px-28">
-      <h1 className="py-5 font-medium text-sm">
-          &#x2022; Why Choose Us
-      </h1>
-      <div className="flex flex-col md:flex-row w-full mb-10 md:mb-24 gap-5">
-        <h1 className="text-3xl md:text-4xl md:w-[40%]">
-          Why you should partner with Alterera Networks
-        </h1>
-        <p className="md:w-[60%] text-md md:text-lg font-light md:text-end">
-          Partner with us to benefit from our extensive industry expertise,
-          innovative solutions, and customer-focused approach. Together,
-          we&apos;ll help your business achieve its goals and flourish in a
-          competitive market.
-        </p>
-      </div>
-      <div className="flex gap-10">
-        <div className="w-full md:w-1/2">
-          <h1 className="text-2xl md:text-4xl font-semibold mb-5">
-            Industries we serve
-          </h1>
-          <div className="text-4xl" 
-          // style={{ height: "400px", position: "relative" }}
-          >
-            <h1 className="text-3xl py-5 md:py-8 hover:-translate-x-2 transition-all duration-200 cursor-pointer">Technology</h1>
-            <hr />
-            <h1 className="text-3xl py-5 md:py-8 hover:-translate-x-2 transition-all duration-200 cursor-pointer">Education</h1>
-            <hr />
-            <h1 className="text-3xl py-5 md:py-8 hover:-translate-x-2 transition-all duration-200 cursor-pointer">Transportation</h1>
-            <hr />
-            <h1 className="text-3xl py-5 md:py-8 hover:-translate-x-2 transition-all duration-200 cursor-pointer">Healthcare</h1>
-            <hr />
-            <h1 className="text-3xl pt-5 md:pt-8 hover:-translate-x-2 transition-all duration-200 cursor-pointer">Finance</h1>
-          </div>
+    <section className="relative isolate overflow-hidden bg-navy-900 py-16 text-white md:py-24">
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid opacity-50" />
+      <div className="container-page grid gap-14 lg:grid-cols-2 lg:items-center lg:gap-20">
+        <div>
+          <SectionHeader
+            tone="dark"
+            eyebrow="Why Alterera"
+            title="A partner that knows your industry."
+            description="Industry experience, practical solutions and a customer-first approach to help your business compete and grow."
+          />
+
+          <ul className="mt-10 flex flex-col gap-4">
+            {reasons.map((r) => (
+              <li key={r} className="flex items-start gap-3 text-slate-200">
+                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-brand text-navy-950">
+                  <Check className="size-3.5" aria-hidden="true" />
+                </span>
+                {r}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="hidden md:flex md:w-1/2">
-          <div className="relative flex h-full w-full overflow-hidden rounded-2xl border flex-col items-center justify-center">
-            <video
-              className="absolute top-0 left-0 w-full h-full object-cover"
-              autoPlay
-              loop
-              muted
-              playsInline
-            >
-              <source src="/assets/videos/industry.mp4" type="video/mp4" />
-            </video>
+        <div className="flex flex-col gap-4">
+          <div className="relative hidden aspect-[16/9] overflow-hidden rounded-3xl border border-white/10 md:block">
+            <LazyVideo src={media.industries.src} poster={media.industries.poster} mobileFallback />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy-900/70 to-transparent" />
           </div>
+
+          <h3 className="mt-2 text-sm font-semibold uppercase tracking-[0.16em] text-slate-400">
+            Industries we serve
+          </h3>
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {industries.map(({ name, note, icon }) => (
+              <li
+                key={name}
+                className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4"
+              >
+                <Icon3D name={icon} tone="dark" size="md" interactive={false} />
+                <span>
+                  <span className="block font-semibold">{name}</span>
+                  <span className="block text-sm text-slate-400">{note}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

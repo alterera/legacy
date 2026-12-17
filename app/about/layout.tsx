@@ -1,27 +1,33 @@
 import { Metadata } from "next";
-import ContactPage from "./page";
 
 export const metadata: Metadata = {
   title: "About Us | Alterera Networks",
-  description: "Get in touch with Alterera Networks. We're here to help with your software development needs. Contact us for web development, app development, and IT services in North East India.",
+  description:
+    "Learn about Alterera Networks — a software enterprise delivering personalized web, app, and SaaS solutions across North East India.",
   openGraph: {
-    title: "Contact Us | Alterera Networks",
-    description: "Get in touch with Alterera Networks. We're here to help with your software development needs. Contact us for web development, app development, and IT services in North East India.",
-    url: "https://alterera.net/contact",
+    title: "About Us | Alterera Networks",
+    description:
+      "Learn about Alterera Networks — a software enterprise delivering personalized web, app, and SaaS solutions across North East India.",
+    url: "https://alterera.net/about",
     siteName: "Alterera Networks",
     type: "website",
-    locale: "en_US"
+    locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Us | Alterera Networks",
-    description: "Get in touch with Alterera Networks. We're here to help with your software development needs.",
+    title: "About Us | Alterera Networks",
+    description:
+      "Learn about Alterera Networks — a software enterprise delivering personalized solutions.",
   },
   alternates: {
-    canonical: "https://alterera.net/contact"
-  }
+    canonical: "https://alterera.net/about",
+  },
 };
 
-export default function ContactLayout() {
-  return <ContactPage />;
-} 
+export default function AboutLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return children;
+}

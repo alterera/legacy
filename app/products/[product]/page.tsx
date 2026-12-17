@@ -1,23 +1,25 @@
 import { notFound } from "next/navigation";
 import ProductDetail from "./ProductDetail";
+import { getProductBySlug, getProductSlugs } from "@/lib/queries";
+
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  const slugs = await getProductSlugs();
+  return slugs.map((item) => ({ product: item.slug }));
+}
 
 interface PageProps {
   params: Promise<{ product: string }>;
 }
 
 export default async function ProductPage({ params }: PageProps) {
-  try {
-    const resolvedParams = await params;
-    // console.log('Resolved params:', resolvedParams); // Debug log
-    
-    if (!resolvedParams || !resolvedParams.product) {
-      // console.log('No portfolio found in params'); // Debug log
-      notFound();
-    }
+  const { product } = await params;
+  const productData = await getProductBySlug(product);
 
-    return <ProductDetail slug={resolvedParams.product} />;
-  } catch (error) {
-    console.error('Error in ProductPage:', error); // Debug log
+  if (!productData) {
     notFound();
   }
+
+  return <ProductDetail productData={productData} />;
 }

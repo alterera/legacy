@@ -1,23 +1,15 @@
 import { Metadata } from "next";
-import { sanityClient } from "@/lib/sanity";
+import { getProductMetadata } from "@/lib/queries";
 
-export async function generateMetadata({ params }: { params: Promise<{ product: string }> }): Promise<Metadata> {
-  const resolvedParams = await params;
-  const product = resolvedParams.product;
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ product: string }>;
+}): Promise<Metadata> {
+  const { product } = await params;
 
   try {
-    const query = `*[_type == "product" && slug.current == $product][0]{
-      name,
-      description,
-      category,
-      industry,
-      "image": image.asset->url,
-      price,
-      payLink
-    }`;
-
-    const productData = await sanityClient.fetch(query, { product });
-    // console.log("Product Data:", productData); // Debug log
+    const productData = await getProductMetadata(product);
 
     if (!productData) {
       return {
@@ -26,7 +18,9 @@ export async function generateMetadata({ params }: { params: Promise<{ product: 
       };
     }
 
-    const description = productData.description || `Explore our ${productData.category} product for ${productData.industry}. High-quality solution at an affordable price.`;
+    const description =
+      productData.description ||
+      `Explore our ${productData.category} product for ${productData.industry}.`;
 
     return {
       metadataBase: new URL("https://alterera.net"),
@@ -65,4 +59,4 @@ export async function generateMetadata({ params }: { params: Promise<{ product: 
       description: "Explore our professional products and solutions.",
     };
   }
-} 
+}

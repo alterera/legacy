@@ -1,12 +1,20 @@
 import { Metadata } from "next";
 import { sanityClient } from "@/lib/sanity";
 import PolicyPage from "@/components/PolicyPage";
-import { format } from "date-fns";
 
 export const metadata: Metadata = {
-  title: "Refund Policy | Alterera",
+  title: "Refund Policy | Alterera Networks",
   description:
     "Understand our refund policy and how we handle returns and refunds for our services.",
+  openGraph: {
+    title: "Refund Policy | Alterera Networks",
+    description:
+      "Understand our refund policy and how we handle returns and refunds for our services.",
+    url: "https://alterera.net/refund-policy",
+    siteName: "Alterera Networks",
+    type: "website",
+  },
+  alternates: { canonical: "https://alterera.net/refund-policy" },
 };
 
 async function getRefundData() {
@@ -23,29 +31,12 @@ async function getRefundData() {
 
 export default async function RefundPage() {
   const refundData = await getRefundData();
-
   return (
-    <section>
-      <div className="md:px-28 px-6 pt-36 pb-16 text-white">
-        <div className="flex flex-col justify-between gap-10 md:gap-48">
-          <p className="text-white/80 font-medium">Legal</p>
-          <div className="flex justify-between flex-col md:flex-row gap-10">
-            <div className="flex flex-col gap-4">
-              <h1 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl md:text-end">
-                {refundData.title}
-              </h1>
-              <p className="text-gray-400 text-sm md:text-base">
-                Last updated: {format(new Date(refundData.lastUpdated), "MMMM d, yyyy")}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <main>
-        <PolicyPage
-          content={refundData.content}
-        />
-      </main>
-    </section>
+    <PolicyPage
+      path="/refund-policy"
+      title={refundData?.title}
+      lastUpdated={refundData?.lastUpdated}
+      content={refundData?.content}
+    />
   );
 }
