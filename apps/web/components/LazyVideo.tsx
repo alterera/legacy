@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { useMediaQuery } from "@/lib/use-media-query";
 
 interface LazyVideoProps {
   src: string;
@@ -22,24 +23,10 @@ export function LazyVideo({
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const isMobile = useMediaQuery("(max-width: 767px)", mobileFallback);
 
   useEffect(() => {
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(motionQuery.matches);
-    const onMotionChange = (e: MediaQueryListEvent) =>
-      setReducedMotion(e.matches);
-    motionQuery.addEventListener("change", onMotionChange);
-
-    if (mobileFallback) {
-      const mobileQuery = window.matchMedia("(max-width: 767px)");
-      setIsMobile(mobileQuery.matches);
-      const onMobileChange = (e: MediaQueryListEvent) =>
-        setIsMobile(e.matches);
-      mobileQuery.addEventListener("change", onMobileChange);
-    }
-
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -54,11 +41,8 @@ export function LazyVideo({
       observer.observe(containerRef.current);
     }
 
-    return () => {
-      motionQuery.removeEventListener("change", onMotionChange);
-      observer.disconnect();
-    };
-  }, [mobileFallback]);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (shouldLoad && videoRef.current && !reducedMotion && !isMobile) {

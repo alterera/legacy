@@ -25,7 +25,8 @@ function components(tone: Tone, anchors: boolean): PortableTextComponents {
   const dark = tone === "dark";
   const heading =
     (Tag: "h2" | "h3" | "h4", cls: string): PortableTextBlockComponent =>
-    ({ children, value }) => (
+    function Heading({ children, value }) {
+      return (
       <Tag
         id={anchors ? headingId(blockText(value)) : undefined}
         className={cn(
@@ -36,7 +37,8 @@ function components(tone: Tone, anchors: boolean): PortableTextComponents {
       >
         {children}
       </Tag>
-    );
+      );
+    };
 
   return {
     block: {
