@@ -45,7 +45,12 @@ export function ChatView({
   onToggleContact: () => void;
 }) {
   const { data: conversation, error } = useConversation(conversationId);
-  const { data: messages, isLoading } = useMessages(conversationId);
+  const {
+    data: messages,
+    isLoading,
+    isError: messagesFailed,
+    refetch: refetchMessages,
+  } = useMessages(conversationId);
   const canReply = useCanReply();
   const updateStatus = useUpdateConversationStatus();
 
@@ -156,6 +161,16 @@ export function ChatView({
             <Skeleton className="h-12 w-2/3" />
             <Skeleton className="ml-auto h-10 w-1/2" />
             <Skeleton className="h-16 w-3/5" />
+          </div>
+        ) : messagesFailed && !messages ? (
+          <div
+            role="alert"
+            className="mx-auto mt-10 flex w-fit flex-col items-center gap-2 bg-card px-4 py-3 text-center text-xs shadow-sm"
+          >
+            <p className="text-muted-foreground">Couldn&apos;t load the messages.</p>
+            <Button size="sm" variant="outline" onClick={() => void refetchMessages()}>
+              Retry
+            </Button>
           </div>
         ) : items.length === 0 ? (
           <p className="mx-auto mt-10 w-fit bg-card px-3 py-1.5 text-xs text-muted-foreground shadow-sm">
