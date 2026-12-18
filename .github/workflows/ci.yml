@@ -13,6 +13,9 @@ jobs:
   checks:
     name: Lint, typecheck and test
     runs-on: ubuntu-latest
+    env:
+      # prisma generate only needs a well-formed URL; nothing connects to it.
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
     steps:
       - uses: actions/checkout@v4
         with:
