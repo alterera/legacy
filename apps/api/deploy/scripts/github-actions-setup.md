@@ -95,7 +95,7 @@ pm2 startup            # run the command it prints
 Verify:
 
 ```bash
-curl http://127.0.0.1:3000/health
+curl http://127.0.0.1:3003/health
 curl https://api.alterera.net/health
 ```
 
@@ -250,6 +250,6 @@ See [register-meta-webhook.md](./register-meta-webhook.md).
 | `git pull` fails on VPS | Set up deploy key (Part 3) |
 | SSH action fails | Verify `VPS_SSH_KEY`, firewall allows port 22 from GitHub |
 | PM2 not found | `npm install -g pm2` on VPS |
-| 502 from Nginx | `pm2 logs alterera-api`, check `curl localhost:3000/health` |
+| 502 from Nginx | `pm2 logs alterera-api`, check `curl localhost:3003/health` |
 
 GitHub Actions runners use dynamic IPs. If SSH is restricted by IP, allow GitHub’s IP ranges or use a self-hosted runner.

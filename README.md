@@ -63,7 +63,7 @@ The API currently deploys from the old `alterera/alterera-api` repo into `/var/w
    pnpm install --frozen-lockfile --filter "@alterera/api..."
    cd apps/api && pnpm run build          # no migrations yet; same schema as today
    pm2 delete alterera-api && pm2 start deploy/pm2/ecosystem.config.cjs && pm2 save
-   curl -fsS http://127.0.0.1:3000/health/ready
+   curl -fsS http://127.0.0.1:3003/health/ready   # port = PORT in apps/api/.env
    ```
    If the health check fails, roll back: `pm2 delete alterera-api && pm2 start /var/www/alterera/api/deploy/pm2/ecosystem.config.cjs`.
 4. **Turn on automatic deploys**: add the repository variable `API_DEPLOY_ENABLED=true`, then run **Actions → API · test and deploy** once by hand.
