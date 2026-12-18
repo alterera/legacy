@@ -13,3 +13,5 @@ onlyBuiltDependencies:
 # Usage-tracking postinstall; not needed.
 ignoredBuiltDependencies:
   - "@scarf/scarf"
+  - sharp
+  - unrs-resolver

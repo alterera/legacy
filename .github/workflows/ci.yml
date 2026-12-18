@@ -30,8 +30,8 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - name: Lint and typecheck
-        run: pnpm turbo run lint typecheck --filter=@alterera/web
+      - name: Lint and typecheck (frontends)
+        run: pnpm turbo run lint typecheck --filter=@alterera/web --filter=@alterera/whatsapp
 
       - name: API build, typecheck and test
         run: pnpm turbo run build typecheck test lint --filter=@alterera/api

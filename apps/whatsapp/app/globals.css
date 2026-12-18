@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./shadcn.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------
+   Alterera WhatsApp Manager tokens
+   Brand: deep navy (#192448) + signal green (#44D975), as on alterera.net.
+   Signal green always carries navy text, never white.
+   Type: Geist (UI and messages) + JetBrains Mono (headings, numbers, IDs).
+   ------------------------------------------------------------------ */
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-heading: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --color-navy-950: #0b1129;
+  --color-navy-900: #111a38;
+  --color-navy-800: #192448;
+  --color-navy-700: #22305c;
+  --color-signal-300: #8bf0ae;
+  --color-signal-400: #44d975;
+  --color-signal-500: #2fc862;
+  --color-signal-700: #1a7f45;
+
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-ink: var(--brand-ink);
+  --color-bubble-out: var(--bubble-out);
+  --color-bubble-in: var(--bubble-in);
+  --color-chat-wall: var(--chat-wall);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #f5f7fb;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #192448;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f9;
+  --secondary-foreground: #192448;
+  --muted: #eef2f9;
+  --muted-foreground: #526079;
+  --accent: #eef2f9;
+  --accent-foreground: #192448;
+  --destructive: #dc2626;
+  --border: #e2e8f0;
+  --input: #d5dce8;
+  --ring: #44d975;
+  --radius: 0.625rem;
+
+  --brand: #44d975;
+  --brand-foreground: #192448;
+  --brand-ink: #1a7f45; /* green text on light surfaces, 5:1 on white */
+
+  /* Chart series, validated with the dataviz palette checker (light, on #fff) */
+  --chart-1: #1a9a52; /* inbound */
+  --chart-2: #3b5bdb; /* outbound */
+  --chart-3: #94a3b8;
+  --chart-4: #64748b;
+  --chart-5: #334155;
+
+  --bubble-out: #dcf8e6;
+  --bubble-in: #ffffff;
+  --chat-wall: #eef2f7;
+
+  /* Navy sidebar in both modes */
+  --sidebar: #192448;
+  --sidebar-foreground: #c9d2e6;
+  --sidebar-primary: #44d975;
+  --sidebar-primary-foreground: #192448;
+  --sidebar-accent: #22305c;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #2a3866;
+  --sidebar-ring: #44d975;
+}
+
+.dark {
+  --background: #0b1129;
+  --foreground: #e6ebf5;
+  --card: #141a2e;
+  --card-foreground: #e6ebf5;
+  --popover: #172036;
+  --popover-foreground: #e6ebf5;
+  --primary: #44d975;
+  --primary-foreground: #192448;
+  --secondary: #1d2640;
+  --secondary-foreground: #e6ebf5;
+  --muted: #1d2640;
+  --muted-foreground: #94a3c0;
+  --accent: #1d2640;
+  --accent-foreground: #e6ebf5;
+  --destructive: #f05252;
+  --border: rgb(255 255 255 / 9%);
+  --input: rgb(255 255 255 / 14%);
+  --ring: #44d975;
+
+  --brand: #44d975;
+  --brand-foreground: #192448;
+  --brand-ink: #8bf0ae;
+
+  /* Validated for dark mode on the #141a2e card surface */
+  --chart-1: #28b45b; /* inbound */
+  --chart-2: #6f8cff; /* outbound */
+  --chart-3: #64748b;
+  --chart-4: #94a3b8;
+  --chart-5: #cbd5e1;
+
+  --bubble-out: #134b33;
+  --bubble-in: #1d2640;
+  --chat-wall: #0f162c;
+
+  --sidebar: #0f1631;
+  --sidebar-foreground: #aeb9d3;
+  --sidebar-primary: #44d975;
+  --sidebar-primary-foreground: #192448;
+  --sidebar-accent: #1b2547;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 8%);
+  --sidebar-ring: #44d975;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+@layer utilities {
+  /* Subtle dotted wallpaper behind the chat, like a messaging app. */
+  .chat-wallpaper {
+    background-color: var(--chat-wall);
+    background-image: radial-gradient(
+      color-mix(in oklch, var(--foreground) 7%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 18px 18px;
+  }
+}

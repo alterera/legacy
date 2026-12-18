@@ -12,7 +12,8 @@
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
     "dev:web": "turbo run dev --filter=@alterera/web",
-    "dev:api": "turbo run dev --filter=@alterera/api"
+    "dev:api": "turbo run dev --filter=@alterera/api",
+    "dev:whatsapp": "turbo run dev --filter=@alterera/whatsapp"
   },
   "devDependencies": {
     "turbo": "^2.5.0"
