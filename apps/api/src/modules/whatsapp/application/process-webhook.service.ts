@@ -134,6 +134,8 @@ export class ProcessWebhookService {
       lastMessageAt: new Date(),
       lastMessagePreview: preview,
       unreadCount: conversation.unreadCount + 1,
+      // A new message from the customer brings a closed or archived chat back.
+      status: 'open',
     });
   }
 

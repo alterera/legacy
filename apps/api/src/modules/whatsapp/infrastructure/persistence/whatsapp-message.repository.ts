@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import type { Prisma } from '../../../../generated/prisma/client.js';
 import { PrismaService } from '../../../../database/prisma.service.js';
+import { MessageDirection } from '../../domain/enums/message-direction.enum.js';
 
 @Injectable()
 export class WhatsAppMessageRepository {
@@ -25,6 +26,14 @@ export class WhatsAppMessageRepository {
     return this.prisma.whatsAppMessage.findUnique({
       where: { idempotencyKey },
       include: { statusEvents: { orderBy: { createdAt: 'asc' } } },
+    });
+  }
+
+  findLastInbound(conversationId: string) {
+    return this.prisma.whatsAppMessage.findFirst({
+      where: { conversationId, direction: MessageDirection.INBOUND },
+      orderBy: { createdAt: 'desc' },
+      select: { createdAt: true },
     });
   }
 

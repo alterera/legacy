@@ -23,7 +23,7 @@ class TemplateParameterDto {
   text?: string;
 }
 
-class TemplateComponentDto {
+export class TemplateComponentDto {
   @ApiProperty()
   @IsString()
   type!: string;

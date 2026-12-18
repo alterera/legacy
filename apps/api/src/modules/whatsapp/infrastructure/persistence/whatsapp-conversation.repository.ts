@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import type { Prisma } from '../../../../generated/prisma/client.js';
 import { PrismaService } from '../../../../database/prisma.service.js';
 
 @Injectable()
@@ -18,17 +19,26 @@ export class WhatsAppConversationRepository {
     });
   }
 
-  findMany(skip: number, take: number) {
+  findMany(
+    skip: number,
+    take: number,
+    where: Prisma.WhatsAppConversationWhereInput = {},
+  ) {
     return this.prisma.whatsAppConversation.findMany({
+      where,
       skip,
       take,
-      orderBy: { lastMessageAt: 'desc' },
+      // Postgres sorts NULLs first in DESC order; keep empty conversations last.
+      orderBy: [
+        { lastMessageAt: { sort: 'desc', nulls: 'last' } },
+        { createdAt: 'desc' },
+      ],
       include: { channelIdentity: true },
     });
   }
 
-  count() {
-    return this.prisma.whatsAppConversation.count();
+  count(where: Prisma.WhatsAppConversationWhereInput = {}) {
+    return this.prisma.whatsAppConversation.count({ where });
   }
 
   findOrCreate(channelIdentityId: string, phoneNumberId: string) {

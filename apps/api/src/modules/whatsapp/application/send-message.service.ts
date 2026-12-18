@@ -19,6 +19,11 @@ import { WhatsAppConversationRepository } from '../infrastructure/persistence/wh
 import { WhatsAppMessageRepository } from '../infrastructure/persistence/whatsapp-message.repository.js';
 import type { SendMessageDto } from '../dto/send-message.dto.js';
 
+export interface SendMessageOptions {
+  /** The staff member who sent it from the dashboard; stored with the message. */
+  sentBy?: { id: string; email: string };
+}
+
 @Injectable()
 export class SendMessageService {
   constructor(
@@ -31,7 +36,11 @@ export class SendMessageService {
     private readonly messageRepository: WhatsAppMessageRepository,
   ) {}
 
-  async send(dto: SendMessageDto, idempotencyKey?: string) {
+  async send(
+    dto: SendMessageDto,
+    idempotencyKey?: string,
+    options: SendMessageOptions = {},
+  ) {
     if (idempotencyKey) {
       const existing =
         await this.messageRepository.findByIdempotencyKey(idempotencyKey);
@@ -56,7 +65,10 @@ export class SendMessageService {
     );
 
     const messageType = dto.type;
-    const content = this.buildContent(dto);
+    const content = {
+      ...this.buildContent(dto),
+      ...(options.sentBy ? { sentBy: options.sentBy } : {}),
+    };
 
     const pendingMessage = await this.messageRepository.create({
       channelIdentity: { connect: { id: channelIdentity.id } },
