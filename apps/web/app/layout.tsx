@@ -1,62 +1,47 @@
-
 import Script from "next/script";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { Nav } from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import NextTopLoader from "nextjs-toploader";
-import { DM_Sans, Space_Grotesk } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
-import { Toaster } from "sonner";
-import MetaPixel from '@/components/MetaPixel'
+import { ThemedToaster } from "@/components/theme/theme";
+import MetaPixel from "@/components/MetaPixel";
 
-const body = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-body",
-  display: "swap",
-});
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
-const heading = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-heading",
-  display: "swap",
-});
+const description =
+  "Alterera Networks designs, builds and runs SaaS platforms, web and mobile apps, AI and cloud infrastructure for growing businesses, from Guwahati, India.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://alterera.net"),
   title: "Alterera Networks | A Software Enterprise",
-  description:
-    "Alterera Networks builds SaaS platforms, web and mobile apps, and cloud infrastructure for growing businesses, from Guwahati, India.",
-  icons: { icon: "/fav.png" },
+  description,
   openGraph: {
     title: "Alterera Networks | A Software Enterprise",
-    description:
-      "Providing top-notch software solutions in the North East region.",
+    description,
     url: "https://alterera.net",
     siteName: "Alterera Networks",
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "Alterera Networks Open Graph Image",
-      },
-    ],
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     title: "Alterera Networks | A Software Enterprise",
-    description:
-      "Providing top-notch software solutions in the North East region.",
-    images: ["/og.png"],
+    description,
   },
-  alternates: {
-    canonical: "https://alterera.net",
-  },
+  alternates: { canonical: "https://alterera.net" },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
+  viewportFit: "cover",
+  // On phones the keyboard resizes the layout, so the chat composer stays visible.
+  interactiveWidget: "resizes-content",
 };
 
 const organizationJsonLd = {
@@ -64,9 +49,8 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: "Alterera Networks",
   url: "https://alterera.net",
-  logo: "https://alterera.net/logo-black.svg",
-  description:
-    "Alterera Networks is a software enterprise providing web, app, and SaaS solutions in North East India.",
+  logo: "https://alterera.net/icon.svg",
+  description,
   sameAs: [],
 };
 
@@ -77,61 +61,42 @@ const websiteJsonLd = {
   url: "https://alterera.net",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+/**
+ * Runs before first paint: picks the theme (saved choice, else the system's)
+ * and marks that JS is available, so nothing flashes the wrong colours.
+ */
+const themeScript = `(function(){try{var d=document.documentElement,t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.classList.toggle("dark",t==="dark");d.classList.add("js")}catch(e){}})()`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${body.variable} ${heading.variable}`}>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(websiteJsonLd),
-          }}
-        />
-        <meta
-          name="facebook-domain-verification"
-          content="oakz53wo7omluah2anslt3n27cmsyn"
-        />
-        {/* Google Analytics */}
-        <Script
-          strategy="afterInteractive"
-          src="https://www.googletagmanager.com/gtag/js?id=G-1T09CC5G1X"
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
+        <meta name="facebook-domain-verification" content="oakz53wo7omluah2anslt3n27cmsyn" />
+        <Script strategy="afterInteractive" src="https://www.googletagmanager.com/gtag/js?id=G-1T09CC5G1X" />
         <Script
           id="google-analytics"
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-1T09CC5G1X');
-            `,
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1T09CC5G1X');`,
           }}
         />
       </head>
       <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-navy-800"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-inverse focus:px-4 focus:py-2 focus:text-inverse-fg"
         >
           Skip to content
         </a>
-        <NextTopLoader color="#44d975" showSpinner={false} />
-        <Nav />
+        <NextTopLoader color="#e0282e" showSpinner={false} height={2} />
         <MetaPixel />
         {children}
-        <Footer />
         <SpeedInsights />
         <Analytics />
-        <Toaster position="bottom-right" richColors />
+        <ThemedToaster />
       </body>
     </html>
   );

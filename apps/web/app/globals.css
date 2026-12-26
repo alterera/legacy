@@ -1,69 +1,140 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+/* Dark mode follows the .dark class on <html> (set before paint by the theme script in layout.tsx). */
+@custom-variant dark (&:where(.dark, .dark *));
 
-/* ------------------------------------------------------------------
-   Alterera design tokens
-   Brand: deep navy (#192448) + signal green accent (#44D975)
-   Type:  Space Grotesk (display) + DM Sans (body), loaded in layout.tsx
-   ------------------------------------------------------------------ */
+/* ==================================================================
+   ALTERERA DESIGN SYSTEM
+   Clean, monochrome, one red. Three layers:
+     1. Primitives  raw values, never used in components
+     2. Semantic    purpose (bg, fg, border, brand); switch per theme
+     3. Tailwind    @theme maps semantic tokens to utilities
+   Red rule: the logo mark, the single main action on a screen, focus
+   and tiny accents. Everything else is neutral.
+   Type: Geist (sans) + Geist Mono (labels), loaded in layout.tsx.
+   ================================================================== */
+
 :root {
-  /* Brand primitives */
-  --navy-950: #0b1129;
-  --navy-900: #111a38;
-  --navy-800: #192448; /* core brand navy */
-  --navy-700: #22305c;
-  --navy-600: #2e3f73;
-  /* Signal green: primary accent. Use navy text on it, never white. */
-  --signal-300: #8bf0ae; /* text/icons on navy */
-  --signal-400: #44d975; /* core brand accent */
-  --signal-500: #2fc862; /* hover */
-  --signal-700: #1a7f45; /* green text on light surfaces (5:1 on white) */
+  /* 1. Primitives ------------------------------------------------- */
+  --neutral-0: #ffffff;
+  --neutral-25: #fafafa;
+  --neutral-50: #f5f5f5;
+  --neutral-100: #efefef;
+  --neutral-200: #e5e5e5;
+  --neutral-300: #d4d4d4;
+  --neutral-400: #a3a3a3;
+  --neutral-500: #737373;
+  --neutral-600: #525252;
+  --neutral-700: #3a3a3a;
+  --neutral-800: #262626;
+  --neutral-850: #1c1c1c;
+  --neutral-900: #141414;
+  --neutral-925: #0f0f0f;
+  --neutral-950: #0a0a0a;
 
-  /* Semantic (light surfaces) */
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --card-foreground: #0f172a;
-  --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: var(--navy-800);
-  --primary-foreground: #ffffff;
-  --secondary: #eef2f9;
-  --secondary-foreground: var(--navy-800);
-  --muted: #eef2f9;
-  --muted-foreground: #475569;
-  --accent: #eef2f9;
-  --accent-foreground: var(--navy-800);
-  --destructive: #dc2626;
+  --red-300: #ff8a8d;
+  --red-400: #ff5b5f; /* red text on dark: 6.1:1 */
+  --red-500: #e0282e; /* Alterera red. White text on it: 4.7:1 */
+  --red-600: #c81e24; /* hover; red text on light: 6.0:1 */
+  --red-700: #a3171c;
+
+  /* 2. Semantic (light) ------------------------------------------- */
+  --bg: var(--neutral-0);
+  --bg-subtle: var(--neutral-25); /* alternating sections */
+  --surface: var(--neutral-0); /* cards */
+  --surface-hover: var(--neutral-50);
+  --muted: var(--neutral-100); /* chips, inputs at rest */
+  --border: var(--neutral-200);
+  --border-strong: var(--neutral-300);
+  --fg: var(--neutral-950);
+  --fg-muted: var(--neutral-600); /* 7.8:1 on bg */
+  --fg-subtle: var(--neutral-500); /* 4.7:1, captions only */
+  --inverse: var(--neutral-950); /* solid neutral buttons */
+  --inverse-fg: var(--neutral-0);
+
+  --brand: var(--red-500);
+  --brand-hover: var(--red-600);
+  --brand-fg: #ffffff;
+  --brand-text: var(--red-600);
+  --brand-tint: rgb(224 40 46 / 0.07);
+
+  --ring: var(--red-500);
+  --shadow-color: 0 0% 0%;
+  --radius: 0.875rem;
+
+  /* shadcn/ui names, so components/ui keeps working */
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card: var(--surface);
+  --card-foreground: var(--fg);
+  --popover: var(--surface);
+  --popover-foreground: var(--fg);
+  --primary: var(--inverse);
+  --primary-foreground: var(--inverse-fg);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--fg);
+  --accent: var(--muted);
+  --accent-foreground: var(--fg);
+  --muted-foreground: var(--fg-muted);
+  --destructive: var(--red-600);
   --destructive-foreground: #ffffff;
-  --border: #e2e8f0;
-  --input: #cbd5e1;
-  --ring: var(--signal-400);
-  --radius: 0.75rem;
+  --input: var(--border-strong);
 
-  /* Legacy magicui gradient colours */
-  --color-1: hsl(0 100% 63%);
-  --color-2: hsl(270 100% 63%);
-  --color-3: hsl(210 100% 63%);
-  --color-4: hsl(195 100% 63%);
-  --color-5: hsl(90 100% 63%);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: var(--neutral-950);
+  --bg-subtle: var(--neutral-925);
+  --surface: var(--neutral-900);
+  --surface-hover: var(--neutral-850);
+  --muted: var(--neutral-850);
+  --border: #222222;
+  --border-strong: #333333;
+  --fg: #f4f4f4;
+  --fg-muted: #a8a8a8; /* 8.4:1 */
+  --fg-subtle: #858585; /* 5.3:1 */
+  --inverse: #f4f4f4;
+  --inverse-fg: var(--neutral-950);
+
+  --brand-text: var(--red-400);
+  --brand-tint: rgb(255 91 95 / 0.1);
+  --shadow-color: 0 0% 0%;
+
+  color-scheme: dark;
+}
+
+/* 3. Tailwind theme ------------------------------------------------ */
+@theme {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
 @theme inline {
-  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-heading), var(--font-body), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
-  --color-navy-950: var(--navy-950);
-  --color-navy-900: var(--navy-900);
-  --color-navy-800: var(--navy-800);
-  --color-navy-700: var(--navy-700);
-  --color-navy-600: var(--navy-600);
-  --color-brand: var(--signal-400);
-  --color-brand-hover: var(--signal-500);
-  --color-brand-soft: var(--signal-300);
-  --color-brand-ink: var(--signal-700);
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-inverse: var(--inverse);
+  --color-inverse-fg: var(--inverse-fg);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-fg: var(--brand-fg);
+  --color-brand-text: var(--brand-text);
+  --color-brand-tint: var(--brand-tint);
+  --color-ring: var(--ring);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -75,37 +146,23 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-muted-foreground: var(--muted-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
   --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-color-1: var(--color-1);
-  --color-color-2: var(--color-2);
-  --color-color-3: var(--color-3);
-  --color-color-4: var(--color-4);
-  --color-color-5: var(--color-5);
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 16px);
+  --radius-3xl: calc(var(--radius) + 14px);
 
-  --animate-gradient: gradient 8s linear infinite;
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-marquee: marquee 50s linear infinite;
+  --animate-fade-up: fade-up 0.6s var(--ease-out-expo) both;
 
-  @keyframes gradient {
-    to {
-      background-position: var(--bg-size, 300%) 0;
-    }
-  }
   @keyframes marquee {
     from {
       transform: translateX(0);
@@ -117,7 +174,7 @@
   @keyframes fade-up {
     from {
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(12px);
     }
     to {
       opacity: 1;
@@ -126,25 +183,157 @@
   }
 }
 
-/* Page-width container shared by every section */
+/* Layout ------------------------------------------------------------ */
 @utility container-page {
   width: 100%;
-  max-width: 80rem;
+  max-width: 76rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
   @media (width >= 48rem) {
-    padding-inline: 2.5rem;
+    padding-inline: 2rem;
   }
 }
 
-/* Subtle grid backdrop used on dark sections */
-@utility bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
-  background-size: 56px 56px;
+/* Vertical rhythm for page sections */
+@utility section-y {
+  padding-block: 4.5rem;
+  @media (width >= 48rem) {
+    padding-block: 7rem;
+  }
 }
 
+/* Faint dot grid, faded at the edges. Decorative backdrops only. */
+@utility bg-dots {
+  background-image: radial-gradient(circle at 1px 1px, var(--border-strong) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Card: the one surface style used across the site */
+@utility card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Mono label: section eyebrows, metadata */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Entrance for above-the-fold content: CSS, so it never waits for JS.
+   Children set --i for their order. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.rise {
+  animation: rise 0.9s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 60ms);
+}
+[data-intro="short"] .rise {
+  animation-duration: 0.45s;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+[data-intro="skip"] .rise {
+  animation: none;
+}
+
+/* GSAP SplitText headlines: hidden only when JS runs, revealed by GSAP.
+   If the script never arrives, a CSS fallback shows the text after 1.5s. */
+@keyframes reveal-fallback {
+  to {
+    visibility: visible;
+  }
+}
+html.js [data-split]:not([data-split-ready]) {
+  visibility: hidden;
+  animation: reveal-fallback 0s 1.5s forwards;
+}
+
+/* SplitText line masks: a little room so descenders aren't clipped */
+.split-line {
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Bottom sheet / full-screen menu on <dialog> */
+dialog.sheet {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--fg);
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.3s var(--ease-out-quart),
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+dialog.sheet[open] {
+  opacity: 1;
+}
+@starting-style {
+  dialog.sheet[open] {
+    opacity: 0;
+  }
+}
+dialog.sheet::backdrop {
+  background: transparent;
+}
+/* The chat opens as its own full screen, rising slightly into place */
+dialog.sheet.chat {
+  transform: translateY(18px) scale(0.985);
+  transition:
+    opacity 0.35s var(--ease-out-quart),
+    transform 0.55s var(--ease-out-expo),
+    overlay 0.35s allow-discrete,
+    display 0.35s allow-discrete;
+}
+dialog.sheet.chat[open] {
+  transform: none;
+}
+@starting-style {
+  dialog.sheet.chat[open] {
+    transform: translateY(18px) scale(0.985);
+  }
+}
+/* No page scroll behind an open sheet */
+html:has(dialog.sheet[open]) {
+  overflow: hidden;
+}
+
+/* Base ------------------------------------------------------------- */
 @layer base {
   * {
     @apply border-border;
@@ -152,13 +341,15 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    background-color: var(--bg);
   }
   body {
-    /* Navy page base: inner pages draw white-on-navy headers over it */
-    background-color: var(--navy-800);
-    color: var(--foreground);
+    background-color: var(--bg);
+    color: var(--fg);
     font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
   h1,
@@ -166,22 +357,24 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.035em;
     text-wrap: balance;
   }
   p {
     text-wrap: pretty;
   }
-  /* Green ring + navy halo: visible on both light and dark sections */
   :focus-visible {
-    outline: 2px solid var(--signal-400);
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
-    box-shadow: 0 0 0 5px var(--navy-950);
-    border-radius: 4px;
+    border-radius: 6px;
   }
   ::selection {
-    background: var(--signal-400);
-    color: var(--navy-950);
+    background: var(--brand);
+    color: var(--brand-fg);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
 }
 
@@ -193,7 +386,11 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  html.js [data-split]:not([data-split-ready]) {
+    visibility: visible;
   }
 }

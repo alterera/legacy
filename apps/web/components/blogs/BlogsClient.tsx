@@ -5,8 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Search } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
+import { FilterChips } from "@/components/site/FilterChips";
+import { ctaClass } from "@/components/site/CtaLink";
 import Collab from "@/components/Collab";
-import { cn } from "@/lib/utils";
 
 export interface Blog {
   title: string;
@@ -54,55 +55,38 @@ export default function BlogsClient({ blogs }: { blogs: Blog[] }) {
         description="Engineering notes, product thinking and practical guides from the Alterera team."
       >
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2">
-            {categories.map((c) => (
-              <button
-                key={c}
-                type="button"
-                onClick={() => setCategory(c)}
-                aria-pressed={category === c}
-                className={cn(
-                  "min-h-10 rounded-full border px-4 text-sm font-medium transition-colors",
-                  category === c
-                    ? "border-brand bg-brand text-navy-950"
-                    : "border-white/15 text-slate-200 hover:border-white/30 hover:bg-white/10"
-                )}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
+          <FilterChips label="Filter by category" options={categories} value={category} onChange={setCategory} />
           <label className="relative block w-full lg:w-80">
             <span className="sr-only">Search articles</span>
-            <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+            <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-fg-subtle" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search articles"
-              className="h-11 w-full rounded-full border border-white/15 bg-white/[0.06] pl-11 pr-4 text-sm text-white placeholder:text-slate-400 focus-visible:border-brand focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/20"
+              className="h-11 w-full rounded-full border border-border bg-surface pl-11 pr-4 text-base text-fg placeholder:text-fg-subtle transition-[border-color,box-shadow] focus-visible:border-fg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-fg/10 sm:text-sm"
             />
           </label>
         </div>
       </PageHero>
 
-      <section className="bg-white py-14 md:py-20">
+      <section className="py-14 md:py-20">
         <div className="container-page">
           <p className="sr-only" aria-live="polite">
             {visible.length} article{visible.length === 1 ? "" : "s"} shown
           </p>
 
           {visible.length === 0 && (
-            <div className="rounded-3xl border border-dashed border-slate-300 px-6 py-20 text-center">
-              <p className="font-display text-xl font-semibold text-navy-900">No articles found</p>
-              <p className="mt-2 text-slate-600">Try another search or category.</p>
+            <div className="rounded-3xl border border-dashed border-border-strong px-6 py-20 text-center">
+              <p className="text-xl font-semibold tracking-tight text-fg">No articles found</p>
+              <p className="mt-2 text-fg-muted">Try another search or category.</p>
               <button
                 type="button"
                 onClick={() => {
                   setQuery("");
                   setCategory(ALL);
                 }}
-                className="mt-6 inline-flex min-h-11 items-center rounded-full border border-slate-300 px-5 text-sm font-semibold text-navy-800 hover:bg-slate-50"
+                className={ctaClass("outline", "md", "mt-6")}
               >
                 Clear filters
               </button>
@@ -112,15 +96,15 @@ export default function BlogsClient({ blogs }: { blogs: Blog[] }) {
           {featured && (
             <Link
               href={`/blogs/${featured.slug}`}
-              className="group mb-10 grid overflow-hidden rounded-3xl border border-slate-200 bg-white transition-colors hover:border-slate-300 lg:grid-cols-2"
+              className="card group mb-14 grid overflow-hidden transition-colors hover:bg-surface-hover lg:grid-cols-2"
             >
-              <div className="relative aspect-[16/10] bg-slate-100 lg:aspect-auto lg:min-h-[360px]">
+              <div className="relative aspect-[16/10] overflow-hidden bg-muted lg:aspect-auto lg:min-h-[380px]">
                 {featured.featuredImage && (
                   <Image
                     src={featured.featuredImage}
                     alt=""
                     fill
-                    priority
+                    preload
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
                   />
@@ -128,11 +112,11 @@ export default function BlogsClient({ blogs }: { blogs: Blog[] }) {
               </div>
               <div className="flex flex-col justify-center gap-4 p-7 md:p-10">
                 <Meta blog={featured} />
-                <h2 className="font-display text-2xl font-semibold leading-tight text-navy-900 md:text-4xl">
+                <h2 className="text-2xl font-semibold leading-tight tracking-tight text-fg md:text-4xl">
                   {featured.title}
                 </h2>
-                {featured.excerpt && <p className="line-clamp-3 text-slate-600 md:text-lg">{featured.excerpt}</p>}
-                <span className="mt-2 inline-flex items-center gap-2 font-semibold text-brand-ink">
+                {featured.excerpt && <p className="line-clamp-3 text-fg-muted md:text-lg">{featured.excerpt}</p>}
+                <span className="mt-2 inline-flex items-center gap-2 font-medium text-fg">
                   Read article
                   <ArrowUpRight aria-hidden="true" className="size-4 transition-transform motion-safe:group-hover:rotate-45" />
                 </span>
@@ -144,7 +128,7 @@ export default function BlogsClient({ blogs }: { blogs: Blog[] }) {
             {rest.map((b) => (
               <li key={b.slug}>
                 <Link href={`/blogs/${b.slug}`} className="group flex h-full flex-col">
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-slate-200 bg-slate-100">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-border bg-muted">
                     {b.featuredImage && (
                       <Image
                         src={b.featuredImage}
@@ -157,10 +141,10 @@ export default function BlogsClient({ blogs }: { blogs: Blog[] }) {
                   </div>
                   <div className="flex flex-1 flex-col gap-3 px-1 pt-5">
                     <Meta blog={b} />
-                    <h2 className="font-display text-xl font-semibold leading-snug text-navy-900 group-hover:underline group-hover:decoration-brand group-hover:decoration-2 group-hover:underline-offset-4">
+                    <h2 className="text-xl font-semibold leading-snug tracking-tight text-fg decoration-brand decoration-2 underline-offset-4 group-hover:underline">
                       {b.title}
                     </h2>
-                    {b.excerpt && <p className="line-clamp-2 text-sm text-slate-600">{b.excerpt}</p>}
+                    {b.excerpt && <p className="line-clamp-2 text-sm text-fg-muted">{b.excerpt}</p>}
                   </div>
                 </Link>
               </li>
@@ -176,9 +160,9 @@ export default function BlogsClient({ blogs }: { blogs: Blog[] }) {
 
 function Meta({ blog }: { blog: Blog }) {
   return (
-    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-slate-500">
+    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-fg-subtle">
       {blog.category && (
-        <span className="rounded-full bg-brand/15 px-2.5 py-1 font-semibold text-brand-ink">{toLabel(blog.category)}</span>
+        <span className="rounded-full border border-border px-2.5 py-1 font-medium text-fg-muted">{toLabel(blog.category)}</span>
       )}
       {blog.publishedAt && <time dateTime={blog.publishedAt}>{formatDate(blog.publishedAt)}</time>}
       {blog.readingTime ? <span>{blog.readingTime} min read</span> : null}

@@ -2,51 +2,67 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "light" | "ghost-dark" | "ghost-light" | "navy";
+/**
+ * Buttons and button-links. One red per screen: use "primary" for the main
+ * action only; "solid" (black/white) and "outline" carry everything else.
+ */
+export type CtaVariant = "primary" | "solid" | "outline" | "ghost";
+type Size = "sm" | "md" | "lg";
 
-const variants: Record<Variant, string> = {
-  primary:
-    "bg-brand text-navy-950 hover:bg-brand-hover shadow-[0_8px_24px_-8px_rgb(68_217_117/0.55)]",
-  navy: "bg-navy-800 text-white hover:bg-navy-700",
-  light: "bg-white text-navy-800 hover:bg-slate-100",
-  "ghost-dark":
-    "border border-white/20 text-white hover:bg-white/10 hover:border-white/40",
-  "ghost-light":
-    "border border-slate-300 text-navy-800 hover:bg-slate-100 hover:border-slate-400",
+const variants: Record<CtaVariant, string> = {
+  primary: "bg-brand text-brand-fg hover:bg-brand-hover shadow-[inset_0_1px_0_0_rgb(255_255_255/0.18)]",
+  solid: "bg-inverse text-inverse-fg hover:opacity-90",
+  outline: "border border-border-strong bg-transparent text-fg hover:bg-muted",
+  ghost: "text-fg-muted hover:bg-muted hover:text-fg",
 };
+
+const sizes: Record<Size, string> = {
+  sm: "h-9 px-4 text-[13px]",
+  md: "h-11 px-5 text-sm",
+  lg: "h-12 px-6 text-[15px]",
+};
+
+export function ctaClass(variant: CtaVariant = "solid", size: Size = "md", className?: string) {
+  return cn(
+    "group inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium",
+    "transition-[background-color,color,opacity,transform,box-shadow] duration-200 ease-out-quart active:scale-[0.97]",
+    "disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+    variants[variant],
+    sizes[size],
+    className,
+  );
+}
 
 interface CtaLinkProps {
   href: string;
   children: React.ReactNode;
-  variant?: Variant;
+  variant?: CtaVariant;
+  size?: Size;
   arrow?: boolean;
   className?: string;
+  external?: boolean;
 }
 
-/** Pill-shaped call-to-action link used across the site. */
-export function CtaLink({
-  href,
-  children,
-  variant = "primary",
-  arrow = true,
-  className,
-}: CtaLinkProps) {
-  return (
-    <Link
-      href={href}
-      className={cn(
-        "group inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors duration-200",
-        variants[variant],
-        className
-      )}
-    >
+export function CtaLink({ href, children, variant = "solid", size = "md", arrow = false, className, external }: CtaLinkProps) {
+  const content = (
+    <>
       {children}
       {arrow && (
-        <ArrowRight
-          aria-hidden="true"
-          className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
-        />
+        <ArrowRight aria-hidden="true" className="transition-transform duration-200 motion-safe:group-hover:translate-x-0.5" />
       )}
+    </>
+  );
+  const cls = ctaClass(variant, size, className);
+  if (external || /^(mailto:|tel:|https?:)/.test(href)) {
+    return (
+      <a href={href} className={cls} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+        {content}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={cls}>
+      {content}
     </Link>
   );
 }
