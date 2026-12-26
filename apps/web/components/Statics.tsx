@@ -1,35 +1,23 @@
-import { NumberTicker } from "./magicui/number-ticker";
+import { CountUp } from "@/components/motion/CountUp";
+import { Reveal } from "@/components/motion/Reveal";
+import { stats } from "@/lib/site";
 
-const stats = [
-  { value: 12, suffix: "+", label: "SaaS platforms launched" },
-  { value: 8, suffix: "+", label: "Enterprise systems delivered" },
-  { value: 32, suffix: "+", label: "Websites and web apps built" },
-  { value: 5, suffix: "", label: "Industries served" },
-];
-
-/** Key numbers. Shared by the homepage and inner pages. */
-const Statics = () => {
+/** Key numbers, counting up on scroll. Shared by the homepage and inner pages. */
+export default function Statics() {
   return (
-    <section id="stats" aria-label="Alterera in numbers" className="bg-white py-14 md:py-20">
-      <div className="container-page">
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 lg:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="flex flex-col gap-2 bg-white p-6 md:p-8">
-              <dt className="order-2 text-sm text-slate-600">{s.label}</dt>
-              <dd className="order-1 font-display text-4xl font-semibold text-navy-900 md:text-6xl">
-                <NumberTicker value={s.value} aria-hidden="true" />
-                <span aria-hidden="true">{s.suffix}</span>
-                <span className="sr-only">
-                  {s.value}
-                  {s.suffix}
-                </span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+    <section aria-label="Alterera in numbers" className="border-y border-border">
+      {/* 1px gaps over a border-coloured background draw the hairline grid */}
+      <Reveal as="div" stagger className="container-page grid grid-cols-2 gap-px bg-border !px-0 lg:grid-cols-4">
+        {stats.map((s) => (
+          <div key={s.label} className="flex flex-col gap-2 bg-bg px-6 py-10 md:px-10 md:py-14">
+            <p className="text-5xl font-semibold tracking-tighter text-fg tabular-nums md:text-6xl">
+              <CountUp value={s.value} />
+              <span className="text-brand">{s.suffix}</span>
+            </p>
+            <p className="text-sm text-fg-muted">{s.label}</p>
+          </div>
+        ))}
+      </Reveal>
     </section>
   );
-};
-
-export default Statics;
+}

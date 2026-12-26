@@ -2,8 +2,6 @@
  * Company facts and navigation used across the site.
  * Edit here instead of in components.
  */
-import type { Icon3DName } from "@/components/site/Icon3D";
-
 /** Year Alterera started delivering client work. Used for "X+ years". */
 export const FOUNDED_YEAR = 2023;
 export const yearsInBusiness = () =>
@@ -24,7 +22,6 @@ export interface ServiceLink {
   title: string;
   short: string;
   href: string;
-  icon: Icon3DName;
 }
 
 export const services: ServiceLink[] = [
@@ -32,47 +29,28 @@ export const services: ServiceLink[] = [
     title: "AI Solutions",
     short: "AI assistants, automation and insights built on your data.",
     href: "/services/ai-solutions",
-    icon: "robot",
   },
   {
     title: "SaaS Development",
     short: "Scalable, multi-tenant platforms built to grow with you.",
     href: "/services/saas-development",
-    icon: "laptop",
   },
   {
     title: "Web Development",
     short: "Fast, dynamic websites with full control in your hands.",
     href: "/services/web-development",
-    icon: "globe",
   },
   {
     title: "App Development",
     short: "High-performance, cross-platform mobile apps.",
     href: "/services/app-development",
-    icon: "mobile",
   },
   {
     title: "DevOps & Cloud",
     short: "Secure CI/CD, infrastructure and cloud operations.",
     href: "/services/devops-solutions",
-    icon: "cloud",
   },
 ];
-
-export const companyLinks = [
-  { title: "About us", short: "Our team, mission and how we work.", href: "/about", icon: "office" as Icon3DName },
-  { title: "Blog", short: "Engineering notes and product thinking.", href: "/blogs", icon: "memo" as Icon3DName },
-  { title: "Contact", short: "Talk to us about your project.", href: "/contact", icon: "envelope" as Icon3DName },
-];
-
-/** Plain top-level links (used by the footer and mobile menu). */
-export const navLinks = [
-  { title: "Case studies", href: "/case-studies" },
-  { title: "About", href: "/about" },
-  { title: "Blog", href: "/blogs" },
-  { title: "Contact", href: "/contact" },
-] as const;
 
 export const socialLinks = [
   { name: "LinkedIn", url: "https://linkedin.com/company/Alterera" },
@@ -81,3 +59,36 @@ export const socialLinks = [
   { name: "GitHub", url: "https://github.com/alterera" },
   { name: "WhatsApp", url: "https://wa.me/919906514212" },
 ] as const;
+
+/** Key numbers. Shared by the stats band and the chat homepage. */
+export const stats = [
+  { value: 12, suffix: "+", label: "SaaS platforms launched" },
+  { value: 8, suffix: "+", label: "Enterprise systems delivered" },
+  { value: 32, suffix: "+", label: "Websites and web apps built" },
+  { value: 5, suffix: "", label: "Industries served" },
+];
+
+/** Real client quotes. Shared by the testimonials section and the chat homepage. */
+export const testimonials = [
+  {
+    name: "Nipun Gupta",
+    role: "Director, St. Vivekanand School",
+    image: "/assets/testimonials/nipun.webp",
+    quote:
+      "Working with Alterera is smooth and productive. They did really well with our last two projects, which is why we are giving them our next project too.",
+  },
+  {
+    name: "Chandan Baruah",
+    role: "CEO & Founder, RentnGo",
+    image: "/assets/testimonials/chandan.png",
+    quote:
+      "It's been 2 years with Alterera, and they consistently give us better results. Their innovation in design, content, and lead generation sets them apart.",
+  },
+  {
+    name: "Karimul Islam",
+    role: "Founder, Al Haq Education",
+    image: "/assets/testimonials/karimul.png",
+    quote:
+      "Collaborating with Alterera, we are also getting new, innovative ideas that we could implement from our side to improve our business.",
+  },
+];
